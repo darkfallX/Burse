@@ -1,0 +1,23 @@
+QCAI audit, stage 1: BurseAdmin (flattened, SHA-256 3a47fda57a1384fe92b1c45ab51ccaf410bca4d554e150535f081a7915336898)
+Run: 2 Dec 2026, dashboard.qorechain.io/audit, chain "Ethereum (EVM/Solidity)", 150 QOR (testnet).
+Copied from the report page as shown.
+
+Security score 65 · Risk level HIGH · Quantum safe: Not scored
+
+Executive summary: The contract has several high-risk vulnerabilities including missing access control, potential integer overflows, and front-running risks. There are also medium-risk issues related to gas consumption and logic flaws. The contract requires significant improvements to ensure security and reliability.
+
+1. Missing Access Control on Critical Functions (HIGH) BurseAdmin.sol:270
+   The `comeOfAge` function allows the child to become guardian without proper access control checks. The function should ensure that only the child can call it after reaching adulthood.
+   Recommendation: Add a modifier to ensure that only the child can call this function.
+2. Potential Integer Overflow in `_days` Function (HIGH) BurseStorage.sol:174
+   The `_days` function performs arithmetic operations that could potentially overflow if `n` is large enough. Specifically, the multiplication `n * 1 days * secondsPerYear` might exceed the maximum value for uint64.
+   Recommendation: Use SafeMath or similar library to prevent integer overflow in arithmetic operations.
+3. Front-Running Vulnerability in `proposeInstitution` (MEDIUM) BurseAdmin.sol:121
+   The `proposeInstitution` function does not implement any anti-front-running mechanisms. An attacker could observe transactions and front-run them to manipulate the order of institution proposals.
+   Recommendation: Implement a commit-reveal scheme or use a more secure method to prevent front-running.
+4. Unbounded Loop in `_remove` Function (MEDIUM) BurseStorage.sol:285
+   The `_remove` function contains a loop that iterates through the entire `institutionList` array to find and remove an institution. This could lead to gas exhaustion if the list is very large.
+   Recommendation: Consider using a mapping instead of an array for faster lookups and removals.
+5. Missing ERC20 Interface Implementation (LOW) BurseStorage.sol:47
+   The contract uses IERC20 interface but does not implement any ERC20 standard functions directly. While it's used for interaction, it doesn't conform to full ERC20 compliance within the contract itself.
+   Recommendation: Ensure all necessary ERC20 functions are implemented if the contract is intended to be a token.

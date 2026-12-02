@@ -60,8 +60,9 @@ export default async function uncle(app) {
     const wait = add("agent", `<span class="muted">Reading it…</span>`);
     try {
       const r = await post("/api/try/uncle", { message: text });
-      wait.innerHTML = `${esc(r.reply).replace(/\n/g, "<br>")}<span class="src">${r.source === "model" ? `Claude, with the agent's tools${r.tools?.length ? ": " + r.tools.map((t) => esc(t.tool)).join(", ") : ""}` : "Fixed rules: this server has no model key. The vault's answer below is the same either way."}</span>`;
-      $("src").textContent = r.source === "model" ? "Live model. It has no tool that takes an address or an amount." : "Fixed rules (no model key on this server).";
+      const tri = r.triage ? `<span class="tri"><span class="badge plain">${esc(r.triage.category.replace(/_/g, " "))}</span>${r.triage.claims_authority ? `<span class="badge plain">claims authority</span>` : ""}<span>Triage label, advice only: nothing pays on a label.</span></span>` : "";
+      wait.innerHTML = `${esc(r.reply).replace(/\n/g, "<br>")}${tri}<span class="src">${r.source === "model" ? `${esc(r.model ?? "Live model")}, with the agent's tools${r.tools?.length ? ": " + r.tools.map((t) => esc(t.tool)).join(", ") : ""}` : r.modelDown ? "Fixed rules: the model didn't answer just now. The vault's answer below is the same either way." : "Fixed rules: this server has no model key. The vault's answer below is the same either way."}</span>`;
+      $("src").textContent = r.source === "model" ? `Live model (${r.model ?? "unnamed"}). It has no tool that takes an address or an amount.` : r.modelDown ? "Fixed rules (the model didn't answer)." : "Fixed rules (no model key on this server).";
       renderAllows(r.allows, snap);
     } catch (e) {
       wait.innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`;
@@ -73,7 +74,7 @@ export default async function uncle(app) {
   $("obey").onclick = async () => {
     const b = $("obey");
     b.disabled = true; b.innerHTML = `<span class="spin"></span>Sending to the vault…`;
-    $("obeyed").innerHTML = `<p class="small muted">Opening a one-transaction window for the agent, then sending. About fifteen seconds.</p>`;
+    $("obeyed").innerHTML = `<p class="small muted">Opening a one-transaction window for the agent, then sending. Usually under a minute.</p>`;
     try {
       const r = await post("/api/try/uncle/obey", {});
       $("obeyed").innerHTML = r.refusedOnChain

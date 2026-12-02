@@ -1,0 +1,21 @@
+baseline: the unbroken vault suite passes
+caught   BurseVault.sol: the implementation is not locked  (test_v3_implementationIsLocked())
+caught   BurseVault.sol: an invoice pays in Q-Day mode  (test_normalPaymentsStopInQDay())
+caught   BurseVault.sol: an invoice over the cap pays without approval  (test_overCapNeedsApproval())
+caught   BurseVault.sol: the school's signature is not checked  (test_forgedSchoolSignatureRefused())
+caught   BurseVault.sol: the agent's decision signature is not checked  (test_agentDecisionSignatureRequired())
+caught   BurseVault.sol: an invoice pays twice  (test_invoicePaidOnlyOnce())
+caught   BurseVault.sol: the Playbook pays a removed payee  (test_v3_playbookSkipsARemovedPayee())
+caught   BurseVault.sol: the float is topped up twice in a term  (test_floatOncePerTermThenClassicalSunsetStopsIt())
+caught   BurseVault.sol: a migration makes a waiting school active at once  (test_v3_migrationKeepsTheWaitingPeriod())
+caught   BurseStorage.sol: Q-Day mode keeps schools still in their wait  (test_v3_qdayCancelsPendingInstitution())
+caught   BurseVault.sol: a year may run slower than real time  (test_v4_aYearCannotBeLongerThanReal())
+caught   BurseStorage.sol: the institution list has no cap  (test_v4_institutionListIsCappedAndQDayClearsItInOnePass())
+caught   BurseStorage.sol: floatDone ignores the old vault  (test_v3_floatAndStipendNotPaidTwiceAcrossMigration())
+caught   BurseStorage.sol: new signatures count in Q-Day mode (notQDay and its backstop removed)  (test_S2_qdayAttackerMovesNothing_playbookStillPays_baselineDrained())
+caught   BurseStorage.sol: a school is paid before its 7-day wait  (test_newInstitutionWaitsSevenDays())
+caught   BurseAdmin.sol: graduation before the handover  (test_v3_parentCannotDrainWithAFakeUniversity())
+caught   BurseAdmin.sol: any institution can graduate the child  (test_v3_graduateNeedsAUniversity())
+caught   BurseAdmin.sol: the release pays the guardian  (test_v3_releaseAlwaysPaysTheChild())
+18 of 18 broken versions caught. Contracts restored.
+EXIT 0

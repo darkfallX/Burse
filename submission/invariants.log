@@ -1,0 +1,43 @@
+Warning: Failed to load C:\Users\sompt\Music\burse\.env: invalid syntax; remaining variables were not loaded
+No files changed, compilation skipped
+
+Ran 1 test for tests/foundry/BurseInvariant.t.sol:BurseInvariantTest
+[PASS]
+BurseInvariantTest invariants:
+[PASS] invariant_agentFixed
+[PASS] invariant_attackerGetsNothing
+[PASS] invariant_capsHold
+[PASS] invariant_conservation
+[PASS] invariant_noInvoicesInQDay
+ BurseInvariantTest invariants (runs: 16, calls: 320, reverts: 36)
+
+╭--------------+------------------------+-------+---------+----------╮
+| Contract     | Selector               | Calls | Reverts | Discards |
++====================================================================+
+| BurseHandler | attackerInvoice        | 25    | 0       | 0        |
+|--------------+------------------------+-------+---------+----------|
+| BurseHandler | enterQDay              | 28    | 0       | 0        |
+|--------------+------------------------+-------+---------+----------|
+| BurseHandler | forgedSchoolInvoice    | 35    | 0       | 0        |
+|--------------+------------------------+-------+---------+----------|
+| BurseHandler | init                   | 36    | 36      | 0        |
+|--------------+------------------------+-------+---------+----------|
+| BurseHandler | passTime               | 32    | 0       | 0        |
+|--------------+------------------------+-------+---------+----------|
+| BurseHandler | payPlaybook            | 30    | 0       | 0        |
+|--------------+------------------------+-------+---------+----------|
+| BurseHandler | paySchool              | 29    | 0       | 0        |
+|--------------+------------------------+-------+---------+----------|
+| BurseHandler | setUp                  | 24    | 0       | 0        |
+|--------------+------------------------+-------+---------+----------|
+| BurseHandler | stolenParentKeyRelease | 22    | 0       | 0        |
+|--------------+------------------------+-------+---------+----------|
+| BurseHandler | strangerPays           | 29    | 0       | 0        |
+|--------------+------------------------+-------+---------+----------|
+| BurseHandler | topUpFloat             | 30    | 0       | 0        |
+╰--------------+------------------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 478.01s (461.00s CPU time)
+
+Ran 1 test suite in 478.04s (478.01s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+INVARIANTS exit 0

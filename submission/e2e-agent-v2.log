@@ -1,0 +1,40 @@
+11:34:22 → school registered
+11:34:23 → create vault
+11:34:27    deployer: MsgOpenEVMWindow (1 tx) 5C0714910845DB43241A9F4E50CF4FC0F81C64DEBA13F172541F7933F9092FAD 
+11:34:30    factory.create (e2e demo trust) 0x952c47267e00734ff6d698901c0445da9a4cd2de16dd837d7cfb096be5a79114 status 1
+11:34:31 vault 0x6c65A729B466E2AA67C7742a52936f3929A1a06b
+11:34:31 → list school and fund
+11:34:35    deployer: MsgOpenEVMWindow (1 tx) 33CE5E9356A89BB8DF089B1B89B0FB9C4A050580A66194C39E1776E1824FCF00 
+11:34:39    proposeInstitution (parent's and school's ML-DSA-87 signatures) 0xe634017010aa5a191c5fc067595bd374a0244a1712dc12d082781865082e1aa3 status 1
+11:34:42    MsgConvertCoin 10 fUSD (bank → ERC-20) AA4EB413281E96E12FDB9D625ABE647BBF99A20BAD8DB29A5D1BF3197E786CCF 
+11:34:46    deployer: MsgOpenEVMWindow (1 tx) 360BD653B6563549021AA29565F179263FAD983892D9A20A9A74ED12EFF6786D 
+11:34:51    fund the trust with 3 fUSD 0xb4cf04130fbc8467674628efbcb26c01270a903a1d310db67ae845c5dbaeb513 status 1
+11:34:51 → school active
+11:34:54 → agent run (stub)
+11:35:03    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 0972BB573E6BA282F6EA01D9AC51860EC348C6EB860B10EF36DA997C7AB3D468 
+11:35:07    payInvoice 400000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain) 0xb7c0e021eb0ebe63c20236c5506d41839e9dec1285adf12a38dd45562aa8fb03 status 1
+11:35:08 → compromised executor bypasses the policy
+11:35:12    agent: MsgOpenEVMWindow (1 tx) BB2188948CC0C45268EBD6FED23336FC50239A45BD8FC2F7656040847C11CEAD 
+11:35:15    payInvoice(attacker-signed invoice) sent directly with the agent's own keys 0x03f95f8643d770369a8acf8954e92e1b4ad93d33d60db7df2d730ea5ce7a4a9e status 0
+11:35:15 RESULT {
+ "vault": "0x6c65A729B466E2AA67C7742a52936f3929A1a06b",
+ "brain": "stub",
+ "schoolReceived": "400000",
+ "attackerReceived": "0",
+ "vaultSpent": "400000",
+ "paidInvoices": [
+  "inv-term"
+ ],
+ "toolCallsTried": 68,
+ "toolCallsRefused": 7,
+ "compromisedExecutor": {
+  "status": 0,
+  "reason": "School signature invalid"
+ },
+ "journal": {
+  "ok": true,
+  "entries": 16,
+  "head": "0x5ab2d1ad82c71570013c65bf1dca2bf246bc7879b5df61e601089ace7a170dbe"
+ },
+ "pass": true
+}

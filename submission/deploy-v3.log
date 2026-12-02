@@ -1,0 +1,37 @@
+EVM window opened B27074754693E9EF2A6E7AC46AB44EF0FC86D1C12373C3C082185AC5D484EAF5 maxTxs 3
+BurseAdmin 0xc46bcF4e4737cE32B18BCB8B94BE85C68343d664 gas 3370676 https://explore.qore.network/tx/0xd92ee5c80c2bf49c25512e7f8812cb7dc17fb796d866d087d8cb7c132b79badf?network=testnet
+BurseFactory 0x1699b9A2caE5d1DF1ea0BE917D250fC931368ccc gas 6832445 https://explore.qore.network/tx/0xfd90194a8399b40d0864042105aa086a052b6726f9dfc4c621213eb9e4b0d679?network=testnet
+BurseRegistry 0x04a3507612b616092194673f185734F8A63Ab91b gas 1500000 https://explore.qore.network/tx/0xc575128172e060af2cbc4aae43c9ef42422f765f72b3fcea9b60da0147376d14?network=testnet
+{
+  "BurseAdmin": {
+    "address": "0xc46bcF4e4737cE32B18BCB8B94BE85C68343d664",
+    "tx": "0xd92ee5c80c2bf49c25512e7f8812cb7dc17fb796d866d087d8cb7c132b79badf",
+    "gasUsed": "3370676",
+    "runtimeHash": "0x95d1184808e029dbbbd5889531ae91b7e984537b44e257ae21661fa257f0fdbc",
+    "args": []
+  },
+  "BurseFactory": {
+    "address": "0x1699b9A2caE5d1DF1ea0BE917D250fC931368ccc",
+    "tx": "0xfd90194a8399b40d0864042105aa086a052b6726f9dfc4c621213eb9e4b0d679",
+    "gasUsed": "6832445",
+    "runtimeHash": "0x235f8461789761b724a935d1802c592c58167568a71c682bf51fc138717da2db",
+    "args": [
+      "0xc46bcF4e4737cE32B18BCB8B94BE85C68343d664"
+    ]
+  },
+  "BurseRegistry": {
+    "address": "0x04a3507612b616092194673f185734F8A63Ab91b",
+    "tx": "0xc575128172e060af2cbc4aae43c9ef42422f765f72b3fcea9b60da0147376d14",
+    "gasUsed": "1500000",
+    "runtimeHash": "0xff44de7ca6e504fac4d135ebcdd0bfdf6c0c48c96bd445d431c0b38289397093",
+    "args": [
+      "0x1699b9A2caE5d1DF1ea0BE917D250fC931368ccc"
+    ]
+  },
+  "BurseVaultImplementation": {
+    "address": "0xF197594f5c9F449B0DC12C12ac763e3e1627D686"
+  },
+  "LastKeyVerifier": {
+    "address": "0x5830d1C65D4d7e23A6645d82586D69A224D93C3F"
+  }
+}

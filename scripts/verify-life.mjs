@@ -29,7 +29,7 @@ for (const t of S.txs.filter((x) => x.hash)) {
     if (!ok) check(false, `${t.what} ${t.hash}: status ${r?.status} (recorded ${t.status})`);
     evm++;
   } else {
-    const r = await d.read("receipt", t.hash).catch((e) => ({ error: e.message }));
+    const r = await d.receipt(t.hash).then((tx_response) => ({ tx_response: tx_response ?? undefined, error: tx_response ? undefined : "not found" }), (e) => ({ error: e.message }));
     const code = r.tx_response?.code;
     // A refusal recorded as such must have been refused: a non-zero code, or a landed smart-account
     // call that emitted abstractaccount_execution_failed. Everything else must have succeeded.

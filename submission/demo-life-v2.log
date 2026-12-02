@@ -1,0 +1,204 @@
+11:52:25 → [age null] The cast: fresh accounts for Amara, her float, a second school and an exam board
+11:52:30    fund 5 demo accounts with test QOR 3379BA6650FC98A77382953050772080169C88F46DAC4F9EDDFCB71C06F7EA29  
+11:52:32    MsgRegisterPQCKey (child, proof of possession) 2A4F67A5D5A42920017DB116997A7AE68956B62DA3827D8A6EEE152403E0E13D  
+11:52:35    MsgRegisterPQCKey (float, proof of possession) F3F3C8915E48DD950AC63DC0679A94D6683E442A3478B06F34B3DCB47C79255F  
+11:52:38    MsgRegisterPQCKey (school2, proof of possession) FC157DA4E6CBB54662FAD85DB154634E0E9F5ADEB9A0635DB3AE2FC9134E07C3  
+11:52:42    MsgRegisterPQCKey (exams, proof of possession) 53DB990A1348CDA35CF80A9D150ED4062F57235C4A6913E79FEAD03916B6C66C  
+11:52:47    deployer: MsgOpenEVMWindow (2 tx, target 0x72F0A94C25F746935b9F9b71bce1f95b66AE49d7) 7ED70C52699B8D8A3B0BB2EB1556D18307FBB43367EB81848086FEDBDEF017D4  
+11:52:51    registry.register Hillside Academy (demo) (its own ML-DSA-87 signature) 0x35122c172c35fd67617f09f5994727ae7ed3b66b696c20c096f6207f9bf2f61d status 1 
+11:52:55    registry.register Global Exams Board (demo) (its own ML-DSA-87 signature) 0x43058eba6e744c2928bf243d3895f65403627516a3ac2641064e48fb0762a6d6 status 1 
+11:52:59    MsgConvertCoin: 15 fUSD from the bank into the ERC-20 balance EA420B252DA2D15FDDE25425000BB0BE174A3EE5990DE91894028134F84CCA89  
+11:52:59 → [age null] Trust opened for Amara
+11:53:03    deployer: MsgOpenEVMWindow (1 tx, target 0x287eD9B55166baf43aa3Cda26aC0039ff9b07f33) CE1631314BA2C4ECE20E722E288D82944A18D06120B337B3C9B4CA96EE1C1E0E  
+11:53:07    factory.create: Amara's trust (school, exams, university stages; both paper Last Keys committed) 0x863b50bfd211e91472ef56110c268b9d5c7912c65566487e773628bb55738e7d status 1 
+11:53:07 vault 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5 birth 1796211250
+11:53:07 → [age 9.46] Setup: school listed, trust funded, Playbook signed, float rules set, guardian pays the agent's gas
+11:53:12    deployer: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 9B97105757159CAFC37019DEF951748B5F6ECCA9A75827BC95555EED8FA0081B  
+11:53:17    proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled) 0x363abcb03037650152fd0cca308e0dca974d6fb103939ee95d9d894906135ce5 status 1 
+11:53:20    deployer: MsgOpenEVMWindow (1 tx, target 0x97143B771D34ddb9130b807b135Ae675A5a963CA) C3D5951984FC352DE6366C2B47649895D8F138CBCCA98D74E30D638ED3C57CB7  
+11:53:24    fund the trust with 10 fUSD 0x6a1808d9bad5f2e3d1a43a2561f26435a2cfc0599f9dcaf603ca105c9c5bf01e status 1 
+11:53:30    deployer: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 5F63DC335F80203A854B75393E54F2E6E82D5E6BFB5D359F0D973843C1771979  
+11:53:35    setPlaybook: if Q-Day mode ever starts, pay the school 0.20 fUSD a term (parent's ML-DSA-87 signature) 0xeba6bd4a623c5b54007eb8c895448f9b157be0463507883d7b313997e8737363 status 1 
+11:53:37    float: MsgUpdateSpendingRules (fUSD only, 0.20 a payment, 0.60 a day, only fUSD.transfer) 4F7E073FB02DC0AD718A5DBF1F73C2180768398943E41775AE11CA0AF97A6C4D  
+11:53:44    MsgGrantAllowance: the parent pays up to 5 QOR of the agent's fees until Amara turns 18 B5944A927DA11BC7ABF499DADFE7D98A4A1E7AF7896DD3EE58BCE6D8E6DAA3EF  
+11:54:17 → [age 10.04] First term: the float gets this term's money and a term key that expires with the term
+11:54:22    agent: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 71ACD04BE4BFA177B1D023D505C2A39D3FC664B70B1B09F860778D0FBE6C6109  
+11:54:26    topUpFloat: 0.30 fUSD to the float for small costs this term 0x25c91f2511f6a0ca7d78227b67c945b79abce89ad62d1ae710d80a176a9fccba status 1 
+11:54:29    float: MsgRegisterAuthenticator (this term's key, expires at the term's end) 67F5AD6231B8CE4979C9B5B6F224763E3FA03700B437D3F32B8DCF34ED28925C  
+11:54:31    term key pays the bookshop 0.12 fUSD for the reading list (agent relays, the float's rules cap it) D39828B76DEBA0DAE1EFC6BFB54BD95A5CA2705EB471E5DF7A7A8FD533A6F49A  
+11:54:33 → [age 10.18] Year 7 term 1: fees paid to Crown Secondary
+11:54:44    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 7075DF0409996DCA924E61FD89900EE9F13A64D4C84943E6154808262D771F99  
+11:54:48    payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain) 0x98d4739d97616a3c0792c95669e2672e808d0386c8fd9b9911a1bf1ae4a816da status 1 
+11:54:58 → [age 10.38] Year 7 term 2: fees paid to Crown Secondary
+11:55:08    agent: MsgOpenEVMWindow (target = this vault, 1 tx) CEE842FBC5A75EA756549DB8BFF74E01E8084CFC3CE540806C3F065492D2A4BA  
+11:55:12    payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain) 0x5ce469f185458c4cf89c675a12646571439929cdf9197a87e54863df2d4d80a0 status 1 
+11:55:12    agent refused the uncle's unsigned request for 'extra lessons' and asked the school instead (journal only: nothing to send)   
+11:55:20    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 111A7BD0085953D06B4F7B4FADA3539597A78A1A49FA6443687615352A359D36  
+11:55:24    payInvoice 50000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain) 0x48dae734dfef4219a818490ae2378be6a1c39f7dd1625f415404c672b4f3af50 status 1 
+11:55:38 → [age 10.71] Year 7 term 3: fees paid to Crown Secondary
+11:55:48    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 9437D0E2FF7310866F66AA7BB3BDD60C4BF5CBC5BA045235F2138FF82CB16294  
+11:55:51    payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain) 0xdb678b710ca51c074ef46585af4320b8dfaf0fb340bc43ef6612ac878f434ab5 status 1 
+11:55:52 → [age 10.83] The agent anchors its journal head on chain
+11:55:56    agent: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 871386898C6013F090EEA4BDE79DD0C47F1A25E99BF5CB7474212A405BE4D189  
+11:56:00    anchorJournal: head of 5 signed entries 0x990e37c3b72006050eaa911b442161139c2caa7fcd44cc5cb41b94a70c30bb13 status 1 
+11:56:17 → [age 11.04] Year 8 term 1: fees paid to Crown Secondary
+11:56:26    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 086B0169611FE5281A4023E9D1DEA6D4F4B7877E5F5AB2DA51E82628BFB948BF  
+11:56:31    payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain) 0x0dc7bc3890d07768273626f2c11fa15ea9c6fdd5e148704842b9fac7ae00eb78 status 1 
+11:56:58 → [age 11.39] Year 8 term 2: fees paid to Crown Secondary
+11:57:07    agent: MsgOpenEVMWindow (target = this vault, 1 tx) E441F11DEE35675AC97A42E2610308B4F9FA07EE72EF0EEAB02D018527CA62CE  
+11:57:11    payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain) 0x4ff800518b2865230073e6d2498f34e83a483069c6bc81d47d36e071e0945413 status 1 
+11:57:37 → [age 11.71] Year 8 term 3: fees paid to Crown Secondary
+11:57:45    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 132C5FF5B393DB2DD30CEDF20D5086624A660AFE348EED2D7ADC34C04839F2E9  
+11:57:50    payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain) 0x2dfdc47f4ae4eb0e4e9c0ccc9db8f6f2e5a28dab51abb0035ea369cdecb02f7f status 1 
+11:58:17 → [age 12.04] Year 9 term 1: fees paid to Crown Secondary
+11:58:26    agent: MsgOpenEVMWindow (target = this vault, 1 tx) EFC7551148FC1EBF3DE7313BE5D753782D6E144550FDA975C2C50A4B54981769  
+11:58:30    payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain) 0xeed4f3a7104b6801a6fa57a08bd38a2f4fb707caa40e4f6cde569aae979110a8 status 1 
+11:58:59 → [age 12.39] Year 9 term 2: fees paid to Crown Secondary
+11:59:09    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 884F359DF5B2C16992E972F5730B347BDF43EFA49AE7B77CC02E7227D25A82BF  
+11:59:13    payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain) 0x4fd24594d7ca87434bdddbbfc49c9b4b8113b3a1f48292c7eca26b8dc296bd04 status 1 
+11:59:38 → [age 12.72] Year 9 term 3: fees paid to Crown Secondary
+11:59:47    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 20327A78871FC317C5CB9D22433EDF3ABA994AB6BB7192946709203866014CAA  
+11:59:52    payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain) 0xea888f4cfaf5f3085d31c0a9869feee966055f8f05ae432b5550bc67b4295c09 status 1 
+11:59:52 → [age 12.84] The agent anchors its journal head on chain
+11:59:56    agent: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 2A6851342C821BCAFFB5D4026FA89A9C217D84778727748F0F42E3B69D99F4FF  
+12:00:00    anchorJournal: head of 11 signed entries 0x901bc71e8af0b12b1eb0e43e511f30c4efabd75c154afe03e5d1caa2c955348b status 1 
+12:00:19 → [age 13.06] Year 10 term 1: fees paid to Crown Secondary (above the cap, with the guardian's approval)
+12:00:28    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 0C04A66BD97D15926AADB6B41CDFD40AE3409E08B3520DB92D1E4837D2A1814A  
+12:00:33    payWithApproval 270000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school, guardian + agent ML-DSA-87 checked on chain) 0x791844bc95c718be68bced5659977a4ab309585b3a540d72f578a6f6737d0751 status 1 
+12:00:58 → [age 13.39] Year 10 term 2: fees paid to Hillside Academy (above the cap, with the guardian's approval)
+12:01:03    deployer: MsgOpenEVMWindow (2 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 93CAF407EFAF232610E6AE5DE2C8F9BE05E40716CDC9D2E7B725FB075971635B  
+12:01:09    proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled) 0x368f9938d210e52ca22daa7740d23b37848dfa285aee939bc01697c452850b90 status 1 
+12:01:13    removeInstitution: Crown Secondary (guardian's signature; removing a payee is instant) 0xae56afd45a95c85cdd909cc90dd5e4ae61a85a92196fb61ec3dee76c368ab7a3 status 1 
+12:01:24    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 789A1961F291F292F907999FC9550299BFCD776C88218C8DE7459D989965968D  
+12:01:28    payWithApproval 270000 to 0xBcBe537C2b7500811EcDb9B0675EEE4fFd038E33 (school, guardian + agent ML-DSA-87 checked on chain) 0xfc267f0c3147b3353771366f0e0d1d496f0cbc0788626efeb95fc4a742742cf7 status 1 
+12:01:37 → [age 13.71] Year 10 term 3: fees paid to Hillside Academy (above the cap, with the guardian's approval)
+12:01:46    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 11C1481EDC14FA9FB3EECD4C71367F3A69D9015521F21B19ACC5110D84442245  
+12:01:50    payWithApproval 270000 to 0xBcBe537C2b7500811EcDb9B0675EEE4fFd038E33 (school, guardian + agent ML-DSA-87 checked on chain) 0xa5004d0f24ffc93f7ac66f319038d5ec1461fe7879c2c6ac978f160a4add9273 status 1 
+12:02:18 → [age 14.05] Year 11 term 1: fees paid to Hillside Academy (above the cap, with the guardian's approval)
+12:02:28    agent: MsgOpenEVMWindow (target = this vault, 1 tx) C4C1D7F61AF69E7C78CD18AFFFB08501C4EA1A0FCE1D54B21F235843AC3A5660  
+12:02:33    payWithApproval 270000 to 0xBcBe537C2b7500811EcDb9B0675EEE4fFd038E33 (school, guardian + agent ML-DSA-87 checked on chain) 0x0c7a1a6fad557c2f29d4b578c1af932140e64d38b99059ca9bbcad200a43303f status 1 
+12:02:38    agent refused: forged invoice claiming to be Hillside Academy (envelope not authentic: bad signature)   
+12:02:40    agent: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 0A82D4218A0405035A27E7B190AC6E7994C0920937250573A25671679DA31C65  
+12:02:44    the forged invoice sent straight to the vault with the agent's own keys (a compromised agent): pqcVerify refuses 0xde880f737a1ec0756d23cfa75d40d3e4f8e07d313a195e8dc553d55da73c78d9 status 0 — School signature invalid
+12:02:57 → [age 14.38] Year 11 term 2: fees paid to Hillside Academy (above the cap, with the guardian's approval)
+12:03:10    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 282A887AA10DF404BF25FEE468AEEF8F58A65C9CE323AC26C6CDDA13936A3A64  
+12:03:14    payWithApproval 270000 to 0xBcBe537C2b7500811EcDb9B0675EEE4fFd038E33 (school, guardian + agent ML-DSA-87 checked on chain) 0x6dc525a26ac5f4f89788c57c8fb7cd174f68e341dee1cc721331c6b90adaf2ee status 1 
+12:03:38 → [age 14.72] Year 11 term 3: fees paid to Hillside Academy (above the cap, with the guardian's approval)
+12:03:47    agent: MsgOpenEVMWindow (target = this vault, 1 tx) DF5BD63F9D66DA96163CDBF7D60398AB1612A5B98DBAB5A7037BC881434F4909  
+12:03:50    payWithApproval 270000 to 0xBcBe537C2b7500811EcDb9B0675EEE4fFd038E33 (school, guardian + agent ML-DSA-87 checked on chain) 0xf8969f27bbe85aff67e35de0f1506d244cc4d3961344f2001cff0a6a10dc356f status 1 
+12:03:54    float: MsgRegisterAuthenticator (a term key with a long expiry) 6237C44542691BA90A8B58B20E6861381AC9931A15E044492CCCEBB633D7F8AB  
+12:04:11 → [age 15] Sunset 1: classical keys retire (NIST IR 8547 calendar, scaled). The float closes for good
+12:04:14    agent: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 6C9327B8AEC8A1665E236F17586480DCE82DDE60CC61C4654ED0806FD3A889A2  
+12:04:26    enterClassicalSunset (anyone may call it once the date passes) 0x69b13e56f57bb12b2f186c8de50c41a07e9220379d355e0d9d66d09e3b32ac23 status 1 
+12:04:31    float: MsgRevokeAuthenticator (the classical term key) 4F8C3B622D4B6EB13A29384155F6F4F7FFE6F0719E3B300D18CC6250A1721B3E  
+12:04:34    agent: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) F282BD4A2AD35706B02F1F40CC2E15C99F4F6C68611B337404CBB560816249C0  
+12:04:38    topUpFloat after the sunset: refused 0x3c2bfd4e161ee4839d68df308f1a9587180acc4f6ae51d5c2c1dd1d2c8253f7f status 0 — Float closed
+12:04:42    the revoked term key tries to pay 0.05 fUSD 488D7A3BE8A432E46810D9BD453442DED9A5BC8C354D05F19B50DE6EC6CEB2A6  — failed to execute message; message index: 0: linked key is unbound or revoked: authenticator not permitted for this action
+12:04:42 → [age 15.26] Year 12 term 1: fees paid to Hillside Academy (above the cap, with the guardian's approval)
+12:04:53    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 0013BABA3F1B74E412B31F8F00B9579B234E0C16185E2B00E84222284C1E465D  
+12:04:57    payWithApproval 270000 to 0xBcBe537C2b7500811EcDb9B0675EEE4fFd038E33 (school, guardian + agent ML-DSA-87 checked on chain) 0xe293d3c6fc3eb9e5e134245622bc16e13f268bd0be18112b22b6ec122f2e72b2 status 1 
+12:04:58 → [age 15.38] Sunset 2 drill: governance deprecates the signature algorithm; every party moves to a new key before the window closes
+12:05:03    MsgRotatePQCKey (Hillside Academy moves to a new ML-DSA-87 key; both keys sign) E75E9B7871D53E413024C898E04D7C63976E88D01D72AA8EEE8CC8F26F12E2E8  
+12:05:07    MsgRotatePQCKey (Global Exams Board moves to a new ML-DSA-87 key; both keys sign) 4FACE19C763144FB6EB52C82A3B8CF93797BF9F09BF090C1779CE4DAF5CA8638  
+12:05:08 → [age 15.47] The exam board is added for next year's exams
+12:05:13    deployer: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) C722149FDB471BA9CC4E0948D8A72CC96FCA7366B2842B6450D65E307A3BC601  
+12:05:19    proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled) 0xc0819fc30d0ecceef8c05e0a1bba8fc371c38e5ad2904f655e0f3816fad8e579 status 1 
+12:05:20 → [age 15.56] Year 12 term 2: fees paid to Hillside Academy (above the cap, with the guardian's approval)
+12:05:31    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 5DFC4E940DA9FBA0BAD03101123C215B3BC41D5384D33D7A2A72DC7FC0D095BF  
+12:05:36    payWithApproval 270000 to 0xBcBe537C2b7500811EcDb9B0675EEE4fFd038E33 (school, guardian + agent ML-DSA-87 checked on chain) 0xc4ec3195125f24a77c301ff580426dcecf5c894a26c3ff160602a9e23d81f113 status 1 
+12:05:37 → [age 15.71] Year 12 term 3: fees paid to Hillside Academy (above the cap, with the guardian's approval)
+12:05:47    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 61DDB4680FDDF578FCC222DDAE4F798FE682F1E98A72E2BDAA4375765457990F  
+12:05:51    payWithApproval 270000 to 0xBcBe537C2b7500811EcDb9B0675EEE4fFd038E33 (school, guardian + agent ML-DSA-87 checked on chain) 0x4b9a5df0b36dee27132bc5c9cc4cb60ef6874c0195eaf4ebf6bc3e56dfeb5bdb status 1 
+12:06:19 → [age 16.05] Exams paid to the Global Exams Board (signed with its new key)
+12:06:30    agent: MsgOpenEVMWindow (target = this vault, 1 tx) B28CC3EB639BB61CE99DD1288EA59315CF356B999409298F0E6904D52A9DB2E3  
+12:06:34    payInvoice 300000 to 0xceAfa058188b1f16241a33A452cBdf368C846Bf4 (school + agent ML-DSA-87 checked on chain) 0xdd7b4bef16c15f331604c03d719923c8200791c8dd990afd99b759641dc8ad3d status 1 
+12:08:12 → [age 17] Lakeside University is added before Amara starts
+12:08:18    deployer: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 76C436A88654B4255E24C52DDCF2A202DA66FEF462CA8DD902961C1052209641  
+12:08:23    proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled) 0x21025bfa300112b4a546fc05b936e4c4e06a4ed5737933195fb831b2c7bdc4ef status 1 
+12:08:23 → [age 17.09] The agent anchors its journal head on chain
+12:08:26    agent: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 7EDB682684850BE4D9ECA3875ECB31565192D8E5E231E32B55C003E48A78F55E  
+12:08:32    anchorJournal: head of 34 signed entries 0xd02146972912f3c447479de83728bc4932ff2c04c516e34194e7da3526348156 status 1 
+12:10:16 → [age 18.03] Amara turns 18: a key only she has seen; the trust is hers
+12:10:20    MsgRotatePQCKey: Amara's account moves to a key from her own code (both keys sign) 3EA76939E0DCA4BC0BBDC8888C516608B91269276272F4A66B9C07A41F166B8E  
+12:10:24    relay: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 30F6A1385925A405751E1EE2C1058EB3AE930D59E935967676BD881CE37BDA24  
+12:10:28    comeOfAge: Amara becomes the guardian (signed with her new key); the parent's powers and paper key end; her own account is the new float 0x4f985f5b8b5715582766a3f5be1df1391df7c174479cd708e1e2f2634a5bdbc1 status 1 
+12:10:30    MsgGrantAllowance: Amara now pays the agent's fees (up to 3 QOR, until 23) D73401CE38212B1FCD5430755E289A00CA998856027B10F38F872599402D3B9A  
+12:10:31 → [age 18.17] University semester 1 paid to Lakeside
+12:10:42    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 1DFC98E33732674C0FFDB7DF9F0E770062EE4417A9CAC2B68C17E15A396140F2  
+12:10:46    payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain) 0x8fcb64581b2d96d1ed3ba0dd286197bc117c5cdd24cd9897dea3008b777393f6 status 1 
+12:10:52    agent: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 8E5194177513E7883C4A274FD1918DBFC1ADEFD0C976F2D8F8F87A37CC8C95EE  
+12:10:56    payStipend: this month's 0.05 fUSD living allowance straight to Amara 0x4ed7573e15266ee786245f2faef021a772d5ca4addae95518618df7ae91f9275 status 1 
+12:11:13    agent: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) E46436557F1F14080C4C819B7EBC1E1B993BC565958C5CDF1BCE76E10FBC5EFE  
+12:11:17    payStipend: this month's 0.05 fUSD living allowance straight to Amara 0x16b11b5ad0f174504d9ebffd7aae21e87dfe2c2ffbb2b71f52399190ba4c454f status 1 
+12:11:29 → [age 18.64] University semester 2 paid to Lakeside
+12:11:40    agent: MsgOpenEVMWindow (target = this vault, 1 tx) D3FF1AEC8644D82C8E1CBC39A0802EB938EAFC7282D7C07837332DF4A40B2BC0  
+12:11:44    payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain) 0xe0920b29b20464473ac923f9d40f7cb0822277a05a0af974f34aff1d5c0c6b35 status 1 
+12:12:16 → [age 19.04] University semester 3 paid to Lakeside
+12:12:26    agent: MsgOpenEVMWindow (target = this vault, 1 tx) E39423358ADE27AF93C7C6B2EB6C98BB7F0F010751600B2C5C607605546711ED  
+12:12:31    payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain) 0x2e3141cb8a6c01c6c710a43cca33aefb36478715b2d774c5baaedf84136637da status 1 
+12:13:17 → [age 19.54] University semester 4 paid to Lakeside
+12:13:27    agent: MsgOpenEVMWindow (target = this vault, 1 tx) D94FFF96820BCFFC2B02D23991A692BEBF98D3624783ED6B73A743D01DB659D6  
+12:13:31    payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain) 0x79ac8beb1e7fcefcd3b9cb24ecd66db7acf7f8a53e3c20a1d3f04790dfca78b9 status 1 
+12:14:19 → [age 20.06] University semester 5 paid to Lakeside
+12:14:29    agent: MsgOpenEVMWindow (target = this vault, 1 tx) E2EDB865EF5C271CC524C49FD2BFBA16126DBB4F36F24BCE43625AD331B75428  
+12:14:33    payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain) 0x1840040f4326fd1f09d4ae4b2ce2090aea47d687154ff31ca334c7531753c777 status 1 
+12:15:17 → [age 20.54] University semester 6 paid to Lakeside
+12:15:30    agent: MsgOpenEVMWindow (target = this vault, 1 tx) DD355CF5D3B5D02EAE999AE677EFB5AC62C400DBDEEE671F7571E8B89B1B1315  
+12:15:34    payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain) 0xd30dbab657df63b888bae7922a848ae3d6a8f45f4cea9cfe223ccc45f2ef5043 status 1 
+12:15:34 → [age 20.68] The agent anchors its journal head on chain
+12:15:39    agent: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 7F7E033C3F293F016AEA64D87EF9152EB61E87095BAD146ACA677068FA3DC9A3  
+12:15:46    anchorJournal: head of 41 signed entries 0x63680ac28d47eda9407aad921ee6cbb64f609c7445c0bbb32e049c14ddf9a7d7 status 1 
+12:16:18 → [age 21.05] University semester 7 paid to Lakeside
+12:16:28    agent: MsgOpenEVMWindow (target = this vault, 1 tx) 0B96F777EE1A35FEBF28E49A78E5E5142A8D2438F728F7FBB1284ECDB99FD83D  
+12:16:33    payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain) 0xbb5cfe4b4bc0084b2e80a8da964cf63d61869035ce661eaa6af97ca530a013e9 status 1 
+12:17:18 → [age 21.54] University semester 8 paid to Lakeside
+12:17:32    agent: MsgOpenEVMWindow (target = this vault, 1 tx) B0F777E35F9389E32E4C5C61598EB3AF8266EACCB0D7FC7AC05A29C5AD63B80C  
+12:17:36    payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain) 0xcf2abd5be345e51ff5161c4bd6659057451781f5aafddcf9808ee14c87c30367 status 1 
+12:18:18 → [age 22.05] Amara graduates. The rest is hers; the agent retires
+12:18:23    relay: MsgOpenEVMWindow (2 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) BA74F94E9D0BF710F14BD24FB2429D8067E9744A6E4CAA1F2DD653E9B1FF96D3  
+12:18:27    graduate: Lakeside's ML-DSA-87-signed attestation ends the purpose lock 0xd4c0f3b72745832d09340c43d96ce12b07c66a9a1b767af1d14de67c14eec9e7 status 1 
+12:18:32    release: the remaining balance to Amara (her signature) 0x3c6908e5d73fa2de90e4f718102023bc9bf0ef3f0306ee4b90fc6dd313ed3821 status 1 
+12:18:35    agent: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) 89B5EADC16CCAA337A6D72D7131D2D16D31E131AE712303B4DD00C08146CE60F  
+12:18:39    anchorJournal: head of 43 signed entries 0x05a92e215b04bce05b6d19437b9f31359c6c1930a847647961abc9a8a827a36c status 1 
+12:18:42    agent: MsgOpenEVMWindow (1 tx, target 0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5) BBC012EE063760BAC37052ED4136FD41EA8A4B4B48E68759B4ED01859AED6B60  
+12:18:46    retireAgent: the agent retires itself 0x773ff0902845fd009e2e6e918fa945732ff7f530ce2b65131bcc5a480f96cb47 status 1 
+12:18:47 LIFE {
+ "vault": "0x18f475CEbe5F53c445ebc3ed28631b5AC2333Af5",
+ "secondsPerYear": 120,
+ "events": 41,
+ "transactions": 120,
+ "invoicesPaid": 28,
+ "paidTotal": "8.58",
+ "approvedAboveCap": 9,
+ "forgedInvoice": {
+  "policy": "envelope not authentic: bad signature",
+  "chain": "School signature invalid"
+ },
+ "sunset1": {
+  "revokedKeyRefused": "failed to execute message; message index: 0: linked key is unbound or revoked: authenticator not permitted for this action"
+ },
+ "sunset2": {
+  "drill": true,
+  "watcherAtNotice": [
+   "notifyMigration"
+  ],
+  "watcherIfAPartyWereLate": [
+   "notifyMigration",
+   "raiseQDay"
+  ],
+  "watcherAfterAllMoved": [
+   "notifyMigration"
+  ],
+  "note": "Drill: on mainnet this comes from QoreChain governance."
+ },
+ "graduation": {
+  "releasedToAmara": "1020000",
+  "mode": 13
+ },
+ "journal": {
+  "ok": true,
+  "entries": 44,
+  "head": "0x82842d6b8c775c455186ba65affd951ac95239aae085da3ecb30c23b58ad1e7a"
+ },
+ "twinQDayDrill": "submission/spike-s2.json"
+}

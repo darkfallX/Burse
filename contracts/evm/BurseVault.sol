@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
 
-import {BurseStorage, IFactory, IERC20, IRegistry} from "./BurseStorage.sol";
+import {BurseStorage, IFactory, IERC20, IRegistry, IPredecessor} from "./BurseStorage.sol";
 import "./BurseTypes.sol";
 
 /// @title BurseVault: a parent's money for a child's education, paid straight to the school.
@@ -20,10 +20,17 @@ import "./BurseTypes.sol";
 ///              30 days earlier, and only a hash-based Last Key (keccak256 only) can move the trust.
 contract BurseVault is BurseStorage {
 
+    /// @dev The implementation behind every clone is locked at deployment, so nobody can initialize it
+    ///      and point its delegatecall fallback at their own module. Clones run no constructor.
+    constructor() {
+        factory = address(1);
+    }
+
     function initialize(Config calldata c, Inherit calldata inh) external {
         require(factory == address(0), "Already initialized");
         require(c.parent != address(0) && c.child != address(0) && c.token != address(0), "Bad config");
-        require(c.secondsPerYear > 0 && c.purposeUntilAge >= ADULT_AGE && c.stages.length > 0, "Bad config");
+        // A trust may run faster than real time (the demos do), never slower, so _days(n) is at most n days.
+        require(c.secondsPerYear > 0 && c.secondsPerYear <= YEAR && c.purposeUntilAge >= ADULT_AGE && c.stages.length > 0, "Bad config");
         factory = msg.sender;
         token = IERC20(c.token);
         registry = IRegistry(c.registry);
@@ -45,8 +52,9 @@ contract BurseVault is BurseStorage {
             (playbookSetAt, playbookTextHash) = (inh.playbookSetAt, inh.playbookTextHash);
             for (uint256 i; i < inh.playbook.length; ++i) playbook.push(inh.playbook[i]);
             for (uint256 i; i < inh.institutions.length; ++i) {
-                listings[inh.institutions[i]] = Listing(uint64(block.timestamp), true);
-                institutionList.push(inh.institutions[i]);
+                // Keep each school's original activation time: a migration never skips the 7-day wait.
+                (uint64 activeFrom,) = IPredecessor(inh.predecessor).listings(inh.institutions[i]);
+                _list(inh.institutions[i], activeFrom);
             }
         }
     }
@@ -118,7 +126,7 @@ contract BurseVault is BurseStorage {
         require(mode & (MODE_QDAY | MODE_CLASSICAL_SUNSET) == 0, "Float closed");
         require(block.timestamp < classicalSunset, "Classical sunset: no more float");
         require(!isPaused() && !purposeEnded, "Paused or ended");
-        require(term == termIndex() && !floatToppedUp[term], "Wrong term or already done");
+        require(term == termIndex() && !floatDone(term), "Wrong term or already done");
         require(floatAccount != address(0) && floatPerPeriod > 0, "No float");
         floatToppedUp[term] = true;
         _send(floatAccount, floatPerPeriod);
@@ -130,7 +138,7 @@ contract BurseVault is BurseStorage {
         require(mode & MODE_QDAY == 0, "Q-Day mode: use the Playbook");
         require(handedOver && !isPaused(), "Only after the handover");
         require(!purposeEnded && ageAt(block.timestamp) < purposeUntilAge, "Purpose lock ended");
-        require(month == monthIndex() && !stipendPaid[month] && stipendPerMonth > 0, "Wrong month or already paid");
+        require(month == monthIndex() && !stipendDone(month) && stipendPerMonth > 0, "Wrong month or already paid");
         stipendPaid[month] = true;
         _send(child, stipendPerMonth);
         emit StipendPaid(child, month, stipendPerMonth);
@@ -146,6 +154,7 @@ contract BurseVault is BurseStorage {
         require(mode & MODE_QDAY != 0, "Only in Q-Day mode");
         require(playbookEligible(), "Playbook under 30 days old");
         PlaybookRule storage r = playbook[ruleIndex];
+        require(r.payee == child || isActiveInstitution(r.payee), "Payee not an active institution");
         require(period >= r.firstPeriod && period <= r.lastPeriod, "Period outside the rule");
         require(_periodPayable(r.stageIndex, period), "Period not payable");
         bytes32 key = keccak256(abi.encode(playbookSetAt, ruleIndex, period));

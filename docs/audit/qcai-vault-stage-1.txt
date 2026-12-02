@@ -1,0 +1,26 @@
+QCAI audit, stage 1: BurseVault (flattened, 809 lines, SHA-256 e7688ea38d69a63bc3c4c72fb58047a98fe56d53b89af86829d6b9215bcbed67)
+Run: 2 Dec 2026, dashboard.qorechain.io/audit, chain "Ethereum (EVM/Solidity)", 150 QOR (testnet).
+Copied from the report page as shown; locations and recommendations for 5 and 6 from the PDF (qcai-vault-stage-1-2026-12-02.pdf).
+
+Security score 65 · Risk level HIGH · Quantum safe: Not scored
+
+Executive summary: This audit identified several high-risk issues including missing access controls, potential integer overflows, and unchecked external calls. Medium-risk concerns include potential front-running in migration processes and inefficient data structures. The contract requires significant improvements to ensure security and reliability.
+
+1. Missing Access Control on Critical Functions (HIGH) BurseVault.sol:100
+   The `initialize` function lacks proper access control checks. Any address can call it, potentially allowing unauthorized initialization of the vault.
+   Recommendation: Add a modifier to restrict `initialize` to only be callable by the factory contract.
+2. Potential Integer Overflow in `_days` Function (HIGH) BurseStorage.sol:204
+   The `_days` function performs arithmetic operations that could overflow if `n` is large enough, leading to incorrect day calculations.
+   Recommendation: Use SafeMath or similar library to prevent integer overflow in arithmetic operations.
+3. Unchecked Return Values from External Calls (MEDIUM) BurseStorage.sol:312
+   The `_send` function calls `token.transfer` without checking the return value, which could silently fail and result in lost funds.
+   Recommendation: Check the return value of `token.transfer` and handle failures appropriately.
+4. Potential Front-Running in Migration Process (MEDIUM) BurseVault.sol:430
+   The migration process allows scheduling a migration with a delay but does not prevent front-running attacks where an attacker might try to execute the migration before the intended time.
+   Recommendation: Implement additional checks to ensure that migrations cannot be front-run.
+5. Unbounded Loop in `_remove` Function (LOW) BurseStorage.sol:322
+   The `_remove` function contains a loop that iterates through the entire `institutionList` array to find and remove an element, which could be expensive for large arrays.
+   Recommendation (from the PDF): Consider using a mapping for faster lookups or a more efficient data structure.
+6. Missing ERC20 Interface Compliance (INFO) BurseStorage.sol:312
+   The contract uses IERC20 interface but does not explicitly implement all required methods or checks for standard compliance.
+   Recommendation (from the PDF): Ensure full compliance with ERC20 standard and add appropriate checks.

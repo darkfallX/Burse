@@ -34,7 +34,7 @@ export default async function qday(app) {
       <aside class="keys">
         <h3>The parent's Last Key</h3>
         <div class="slip" id="lk"><span class="gen">LAST KEY · GENERATION 1 · 67 HASH CHAINS</span><b>Printed on paper, in a drawer</b><span class="badge key" id="lk-badge">Unused</span>${chainCells(0)}</div>
-        <p class="note">A Lamport-style one-time key over keccak256. A quantum computer that breaks lattices doesn't break it.</p>
+        <p class="note">A Winternitz one-time key (w = 16, 67 hash chains) over keccak256. A quantum computer that breaks lattices doesn't break it.</p>
         ${live.error ? `<p class="note">${esc(live.error)}</p>` : live.readAt ? `<p class="note">Balances read from Diana at ${esc(new Date(live.readAt).toLocaleTimeString())}.</p>` : ""}
         ${Q.successor ? `<dl class="kv"><dt>New vault</dt><dd>${addrLink(Q.successor)}</dd><dt>Its balance</dt><dd>${live.successor != null ? money(live.successor) : "—"}</dd></dl>` : ""}
       </aside>

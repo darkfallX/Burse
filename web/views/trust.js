@@ -5,6 +5,7 @@ import { stateAt, lanes, journalAt, eventsAt, lastKeyState, START, END } from ".
 import { setMode } from "../app.js";
 
 export default async function trust(app) {
+  loadProof(app);
   app.innerHTML = `<div class="fade">${intro()}<div class="grid"><div class="keys">${loading(320)}</div><div class="col">${loading(90)}${loading(260)}${loading(200)}</div></div></div>`;
   let L;
   try { L = await get("/api/life", { ttl: 60_000 }); }
@@ -104,8 +105,24 @@ function intro(L) {
   return `<div class="intro">
     <div class="lede"><h1>School fees that reach the school. For eighteen years, and past Q-Day.</h1>
       <p>${L ? `This is Amara's trust, replayed from a real run on QoreChain's testnet: ${esc(L.totals.events)} events and ${esc(L.totals.transactions)} transactions, each one linked.` : "Loading Amara's trust from the saved run on QoreChain's testnet."} Drag the years, or try it yourself.</p></div>
-    <div class="doors"><a class="btn sec small" href="/try/uncle" data-link>Be the uncle</a><a class="btn sec small" href="/try/school" data-link>Be the school</a><a class="btn sec small" href="/try/qday" data-link>Q-Day drill</a></div>
-  </div>`;
+    <div class="doors"><a class="btn sec small" href="/try/uncle" data-link>Be the uncle</a><a class="btn sec small" href="/try/school" data-link>Be the school</a><a class="btn sec small" href="/try/float" data-link>Spend the float</a><a class="btn sec small" href="/try/qday" data-link>Q-Day drill</a></div>
+  </div>
+  <div class="proof" id="proof" aria-label="Three figures from saved runs">${proofTiles(proofData)}</div>`;
+}
+
+// Three headline figures, each read from a saved run on Diana (GET /api/proof), each one a door.
+let proofData = null;
+function proofTiles(P) {
+  if (!P) return `<a href="/try/qday" data-link><b>…</b><span>Reading the saved Q-Day drill.</span></a><a href="/agent" data-link><b>…</b><span>Reading the agent's attack cases.</span></a><a href="/try/float" data-link><b>…</b><span>Reading the float's rules.</span></a>`;
+  const q = P.qday, e = P.evals, l = P.live;
+  return `<a href="/try/qday" data-link>${q ? `<b>${esc(fusd(q.attackerMoved))} <small>fUSD taken</small></b><span>An attacker held the parent's post-quantum key and tried ${esc(String(q.theftsRefused).split("/")[1] ?? "5")} thefts. All refused. An ordinary vault lost ${esc(fusd(q.baselineDrained))} of ${esc(fusd(BigInt(q.baselineDrained) + BigInt(q.baselineLeft ?? 0)))} fUSD.</span>` : `<b>Q-Day</b><span>The drill hasn't been saved on this server yet. Open it to see the steps.</span>`}</a>
+    <a href="/agent" data-link>${e ? `<b>${esc(e.wrong)} <small>wrong payments</small></b><span>In ${esc(e.cases)} injection and forgery cases. The vault checks every payment, whatever the model says.${l ? ` The live model (${esc(l.model)}) chose the right action in ${esc(l.correct)}.` : ""}</span>` : `<b>Agent</b><span>The attack cases haven't been run on this server yet.</span>`}</a>
+    <a href="/try/float" data-link>${P.float ? `<b>${esc(fusd(P.float.perTx))} <small>fUSD a payment</small></b><span>The most Amara's float can spend at once. QoreChain's own spending rules refuse the rest. Try to break them.</span>` : `<b>Float</b><span>The sandbox float isn't set up on this server.</span>`}</a>`;
+}
+async function loadProof(app) {
+  try { proofData = await get("/api/proof", { ttl: 60_000 }); } catch { return; }
+  const el = app.querySelector("#proof");
+  if (el) el.innerHTML = proofTiles(proofData);
 }
 
 function laneHTML(L, a) {

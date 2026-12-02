@@ -25,8 +25,7 @@ contract BurseAdmin is BurseStorage {
         nonces[institution]++;
         _guardianAuth("ADD_INSTITUTION", deadline, keccak256(abi.encode(institution)), guardianSig);
         uint64 activeFrom = uint64(block.timestamp) + _days(INSTITUTION_DELAY_DAYS);
-        listings[institution] = Listing(activeFrom, true);
-        institutionList.push(institution);
+        _list(institution, activeFrom);
         emit InstitutionProposed(institution, activeFrom);
     }
 
@@ -103,8 +102,13 @@ contract BurseAdmin is BurseStorage {
         emit HandedOver(child, newFloat);
     }
 
+    /// @notice Graduation ends the purpose lock, so it needs the adult child to be in charge (after the
+    ///         handover) and a listed institution that the registry records as a university. A school or
+    ///         an exam body can't end it, and neither can anyone before the child is 18.
     function graduate(Attestation calldata att, bytes calldata universitySig) external notQDay live {
+        require(handedOver, "Only after the handover");
         require(att.vault == address(this) && isActiveInstitution(att.university), "Not this trust's university");
+        require(registry.kindOf(att.university) == KIND_UNIVERSITY, "Not a university");
         require(stages.length > 0, "No stages");
         _requireSigned(att.university, attestationDigest(att), type(uint64).max, universitySig, "University signature invalid");
         purposeEnded = true;
@@ -115,9 +119,10 @@ contract BurseAdmin is BurseStorage {
         require(purposeEnded || ageAt(block.timestamp) >= purposeUntilAge, "Purpose lock still on");
         _guardianAuth("RELEASE", deadline, bytes32(0), guardianSig);
         mode |= MODE_RELEASED;
+        // The money is the child's: it always goes to the child, whoever the guardian is.
         uint256 amount = token.balanceOf(address(this));
-        _send(guardian, amount);
-        emit Released(guardian, amount);
+        _send(child, amount);
+        emit Released(child, amount);
     }
 
     function retireAgentByGuardian(uint64 deadline, bytes calldata guardianSig) external notQDay {

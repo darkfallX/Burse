@@ -1,0 +1,156 @@
+{
+  "txs": [
+    {
+      "what": "fund the sandbox school with test QOR",
+      "hash": "34A635D160164682CF94B7EC92D5E14A98B51F649E04F5075010336F484839D2"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "1BD16040FF64C022CAF48B81E46DBCAD72D2229704520AE418942485CADD8599"
+    },
+    {
+      "what": "registry.register the sandbox school",
+      "hash": "0x74b0ca45be6621708ec00255804bf70738763688ab5dadf1917afde65c7bff88"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "211E4B80487847F7A684BD62C17E2DB79C6A926D400ED3F5296CCF9B2756DA03"
+    },
+    {
+      "what": "factory.create the judges' sandbox trust",
+      "hash": "0xe18e7069ecd477ba3b5b610e2cea432902e4ddb1e95cccba8d2349c7179bd2d3"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "5D3BFA114E8B2BE006D8101C490EC936902D71CC652BF31B72F254CA71521232"
+    },
+    {
+      "what": "proposeInstitution: the sandbox school (parent's and school's ML-DSA-87 signatures)",
+      "hash": "0xeb2eb068c51b254e855bc9e9f2b56cec444efee4b8104d1434f24fc2551c9e12"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "7B2DB491232C2820DFBCCCDAD725AB47D8A1662620CEFC281D18DC7091DEC18E"
+    },
+    {
+      "what": "fund the sandbox trust with 15 fUSD",
+      "hash": "0xcf55f6319c315d8ad117ba89e247a7f1287c8e86d91d42f614e3d622b39addde"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "4E4FC3F0ECB668A040EA78FB86A620F5438779CAECFA17D5F844924F00913831"
+    },
+    {
+      "what": "factory.create the judges' sandbox trust",
+      "hash": "0x3ece8fad67186b60fd3060e1374c6f38157c84c748b7ba9d9595853f8caf58cf"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "1F4D21A3A05BD632A361A136C5413C0D3A0282E80A6F77CE7DDEB40363220B22"
+    },
+    {
+      "what": "proposeInstitution: the sandbox school (parent's and school's ML-DSA-87 signatures)",
+      "hash": "0xf4ce6c5c26058c55252b16b0bff54ae9af3ab9335f640467288c0320cfbe9ef2"
+    },
+    {
+      "what": "MsgConvertCoin 20 fUSD",
+      "hash": "01C1FC90B080E290A1C0D280A0D42B1B1F55A377D4411AF0C147DF290333F5AB"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "5F205055EBC53DA32C5C8AA0AAAF6C63D11367179B07BD2E892F393BFEED8806"
+    },
+    {
+      "what": "fund the sandbox trust with 15 fUSD",
+      "hash": "0x111e8b517dc4670d014b9127ca55defafe9fd0e09b4a246fc25318bf16eddca9"
+    },
+    {
+      "what": "fund the sandbox float with test QOR",
+      "hash": "1695F3AE7414FF2C4293898ED3DFCFE531AF18B18F9EF9FD85A0A374A87ABF1A"
+    },
+    {
+      "what": "MsgRegisterPQCKey (sandbox float owner)",
+      "hash": "CDCD79BC8401059B25EB07B2F0A6FE7D0122A5E1F5F01299E5FE6F2885A6705D"
+    },
+    {
+      "what": "MsgUpdateSpendingRules (fUSD.transfer only, 100000/payment, 300000/day)",
+      "hash": "4D72656EEC696B68CF438D800521CD948FF94220CE02196458A4ADD83703F572"
+    },
+    {
+      "what": "--- new sandbox vault ---"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "956645996464E166A0894F6720D9D1F66A3A5B54DF8A3F4C6C36F56BF6299F4B"
+    },
+    {
+      "what": "factory.create the judges' sandbox trust",
+      "hash": "0x2009b1301633cb64379fe50ccc02821860f9de9563e6acda7e0f835a17afe422"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "5A04DBC14EF360FC81B09F7F5190FF3E6B8EE5C400E06169659CA4DC3E8719AF"
+    },
+    {
+      "what": "proposeInstitution: the sandbox school (parent's and school's ML-DSA-87 signatures)",
+      "hash": "0x6497b46e1921f98818e79c8c13ad14249d60ac9e97a724b39b9bc8bd58966b2a"
+    },
+    {
+      "what": "MsgConvertCoin 20 fUSD",
+      "hash": "9941AFC14ACEBAA7EBE8E9D2576E580A441E3A49E23C3A8AEC4E9CB12A25529A"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "FC69F3288069091AF2A56B53611D94932C2D97E355AA05B1F001D9F450080764"
+    },
+    {
+      "what": "fund the sandbox trust with 15 fUSD",
+      "hash": "0x8e3fd5e228bccacdbb353cbab34ebff95d7bb14bdc851c021af40be280b4a66c"
+    },
+    {
+      "what": "MsgUpdateSpendingRules (fUSD.transfer only, 100000/payment, 1000000/day)",
+      "hash": "FA77D5C7AF61361828692614E052AC1814B97AC365C44AC94101532EB35B4A2E"
+    }
+  ],
+  "school": {
+    "evm": "0x4C6a9865877f5406daBF2857b911bad58F851EC5",
+    "qor": "qor1f34fsev80a2qdk4l9ptmjyd66k8c28k96gs224",
+    "name": "Sandbox School (judges' demo)",
+    "pqSeed": "0xd7799ea31241ab99104f9b20d899294146db5a7aa6a5cb2f390381cf19c086a1"
+  },
+  "superseded": [
+    {
+      "vault": "0x01D575D4543001518487261991De5535F7b3aCBb",
+      "why": "created without a float by a script slip on 2 Dec; replaced by the vault below. Holds 15 fUSD of test money it cannot release (irrevocable, purpose lock).",
+      "fromBlock": 11157382
+    },
+    {
+      "vault": "0x5F0f3f9B6E2472e6D881B93916fb4d41eA333C42",
+      "why": "its classical sunset was at age 15 (19:45 UTC on 2 Dec), which would have closed the float door for good before judging; replaced by the vault below with the sunset at age 1000. Holds what is left of its 15 fUSD, which it cannot release (irrevocable, purpose lock).",
+      "fromBlock": 11157433
+    }
+  ],
+  "float": {
+    "evm": "0x1ED347c152EE57ddB260998559Adb76FD9804A47",
+    "qor": "qor1rmf50s2jaetamvnqnxz4ntdhdlvcqjj8kptd6y",
+    "perTx": "100000",
+    "daily": "1000000",
+    "perTerm": "500000"
+  },
+  "vault": "0xfF751F1bD453f8E3Ad0b122c5567a940547bB875",
+  "fromBlock": 11163186,
+  "config": {
+    "secondsPerYear": 3600,
+    "birthTime": 1796195123,
+    "child": "0x00000000000000000000000000000000000005a4",
+    "capPerTerm": "2000000",
+    "stage": "school, ages 10 to 1000 (sandbox), 3 terms a year",
+    "float": "0x1ED347c152EE57ddB260998559Adb76FD9804A47",
+    "floatPerTerm": "500000",
+    "classicalSunset": 1799795123
+  },
+  "ready": {
+    "balance": "15000000",
+    "activeFrom": "1796239078"
+  }
+}

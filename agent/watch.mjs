@@ -43,11 +43,12 @@ export function drillProposal({ now, windowSeconds = 600 }) {
 }
 
 /** Read the live part of the snapshot from Diana. */
-export async function observeChain({ floatQor }) {
-  const props = await d.read("gov", "?pagination.limit=200&pagination.reverse=true").catch(() => ({ proposals: [] }));
+export async function observeChain({ floatQor, proposals: known }) {
+  // Diana's REST is slow for long proposal lists; a caller that keeps its own crawl passes `proposals`.
+  const props = known ? { proposals: known } : await d.read("gov", "?pagination.limit=20&pagination.reverse=true").catch((e) => ({ proposals: [], error: e.message }));
   const proposals = (props.proposals ?? []).map((p) => ({ id: p.id, status: p.status, types: (p.messages ?? []).map((m) => m["@type"]) }))
     .filter((p) => p.types.some((t) => t.includes("qorechain.pqc")));
   const auth = floatQor ? await d.read("authenticators", floatQor).catch(() => ({ authenticators: [] })) : { authenticators: [] };
   const params = await d.read("params").catch(() => ({}));
-  return { proposals, termKeys: (auth.authenticators ?? []).filter((a) => a.scheme === "secp256k1"), pqcParams: params.params ?? params };
+  return { govError: props.error, proposals, termKeys: (auth.authenticators ?? []).filter((a) => a.scheme === "secp256k1"), pqcParams: params.params ?? params };
 }

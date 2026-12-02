@@ -1,7 +1,8 @@
 // "Play 18 years" (spec section 15): one demo trust lives from age 10 to graduation on Diana, with
-// a real transaction for every event. secondsPerYear = 120, so a year is two minutes, a school term
-// 40 seconds and the whole life about 27 minutes. (The spec said 60; each Diana payment takes about
-// 12 seconds, and a term must stay payable long enough to pay it. See docs/DECISIONS.md.)
+// a real transaction for every event. secondsPerYear = 300, so a year is five minutes, a school term
+// 100 seconds and the whole life about 90 minutes. (The spec said 60; a Diana payment took 12 seconds
+// on a good day and up to a minute on 2 Dec, and a term must stay payable long enough to pay it.
+// See docs/DECISIONS.md.)
 //
 // Every payment goes through the agent's real path: the school's invoice is sealed to the agent's
 // on-chain ML-KEM key, the deterministic policy decides, the decision is journaled and ML-DSA-87
@@ -30,7 +31,7 @@ import { decide, drillProposal } from "../agent/watch.mjs";
 
 const STATE = "submission/demo-life.json";
 const JOURNAL = "submission/demo-life-journal.jsonl";
-const SPY = 120;
+const SPY = 300; // five minutes a year: Diana was slow on 2 Dec; 120 and 180 left no slack (docs/DECISIONS.md)
 const TERM = SPY / 3;
 const fresh = process.argv.includes("--fresh");
 if (fresh && fs.existsSync(JOURNAL)) fs.unlinkSync(JOURNAL);
@@ -144,7 +145,7 @@ await event("cast", undefined, "The cast: fresh accounts for Amara, her float, a
 // ---------- 1. the trust opens (Amara is 9, nearly 10) ----------
 const vaultAddr = await event("open", undefined, "Trust opened for Amara", async () => {
   const t = await now();
-  S.birth = t - Math.round(9.4 * SPY); // she turns 10 in about 70 seconds
+  S.birth = t - Math.round(9.3 * SPY); // she turns 10 in about 3.5 minutes: setup takes 2 to 3 on a slow day
   const g = B.lk.keygen(lkSeed("guardian"), 0, 1), c = B.lk.keygen(lkSeed("child"), 1, 1);
   S.config = {
     secondsPerYear: SPY, birthTime: S.birth, classicalSunset: S.birth + 15 * SPY, purposeUntilAge: 25, floatPerPeriod: 300_000, stipendPerMonth: 50_000,
@@ -239,7 +240,8 @@ for (let t = 0; t < 18; t++) {
     await event("float-term-0", age, "First term: the float gets this term's money and a term key that expires with the term", async () => {
       await inWindow(A.agent, "agent", [vaultAddr], [{ what: "topUpFloat: 0.30 fUSD to the float for small costs this term", to: vaultAddr, gasLimit: 400_000n, expect: 1, data: async () => B.iface.vault.encodeFunctionData("topUpFloat", [await vault.termIndex()]) }], { granter: granter() });
       termKey = Wallet.createRandom();
-      const expiry = S.birth + Math.ceil((10 + 1 / 3) * SPY);
+      // The term's end, or 2 minutes from now if the term is nearly over: a slow block must not land after it.
+      const expiry = Math.max(S.birth + Math.ceil((10 + 1 / 3) * SPY), (await now()) + 120);
       const proof = await termKey.signMessage(F.linkText(A.float.qor, termKey.address));
       await native(A.float, `float: MsgRegisterAuthenticator (this term's key, expires at the term's end)`, [F.registerTermKeyMsg({ account: A.float.qor, termKey: termKey.address, expiry, label: "term key", proof })], 500000n);
       const data = B.iface.erc20.encodeFunctionData("transfer", [bookshop, 120_000n]);

@@ -1,0 +1,116 @@
+===== v3 life attempt (fail2), 2 Dec 2026 =====
+18:27:09 → [age null] The cast: fresh accounts for Amara, her float, a second school and an exam board
+18:27:17    fund 1 demo accounts with test QOR 8229A6D6E57CEF9E4C5E55E363F648071F5BD7CB5787BC05C132B483E8B66FC4  
+18:27:23 → [age null] Trust opened for Amara
+18:27:33    deployer: MsgOpenEVMWindow (1 tx, target 0x1699b9A2caE5d1DF1ea0BE917D250fC931368ccc) 705E0F57395B02C2E99ED08D4C504951EC95CD514F85DF1FA6F6A2AEAF5C25BA  
+18:27:52    factory.create: Amara's trust (school, exams, university stages; both paper Last Keys committed) 0x68693a52b7682a5450eac0663b5c8b46d5f3e1a15edf76c6b39e473b3f32e356 status 1 
+18:27:53 vault 0x043BCF00d98A99219713a3A9345f0B8e02Db5962 birth 1796234349
+18:27:57 → [age 9.57] Setup: school listed, trust funded, Playbook signed, float rules set, guardian pays the agent's gas
+18:28:22    deployer: MsgOpenEVMWindow (1 tx, target 0x043BCF00d98A99219713a3A9345f0B8e02Db5962) 57CA961A4346ECFD1F73AFB8863E3A8580A357112014302C973F044DDB9105F3  
+18:28:31    proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled) 0x04cbdcb6039e224400e9a7129b2a65a808c735418e1b4d5e129b09e83e2028df status 1 
+18:28:44    deployer: MsgOpenEVMWindow (1 tx, target 0x97143B771D34ddb9130b807b135Ae675A5a963CA) C885FF2CC9EF125945FB98A54A6B475E783CDA57105C9EE7EF7110F9A8C96EC1  
+18:28:54    fund the trust with 10 fUSD 0xd7800b74b5eac9dc2de34f478faaefa392597d619eb2983b95772bcb84a71370 status 1 
+18:29:03    deployer: MsgOpenEVMWindow (1 tx, target 0x043BCF00d98A99219713a3A9345f0B8e02Db5962) 0308CDE1AFADFBE76621C0CBBDD6E2E018C5EEF6E49C5EBB6F6D70902AB68875  
+18:29:10    setPlaybook: if Q-Day mode ever starts, pay the school 0.20 fUSD a term (parent's ML-DSA-87 signature) 0x76f684f6c14a29c74700bea06b71fe502aa62ce5b3731b82b81f0bfa07e026ef status 1 
+18:29:22    float: MsgUpdateSpendingRules (fUSD only, 0.20 a payment, 0.60 a day, only fUSD.transfer) 6FE8125025D1546226DF2CF7A60BA19C4D388223CED59A168FC4229E786DCFED  
+18:29:43    MsgGrantAllowance: the parent pays up to 5 QOR of the agent's fees until Amara turns 18 EABCFCDB0689764E67A9B67928E7D3100F7F72DD6BC27FF55DE05ABF40DA880B  
+18:30:04 → [age 10.29] First term: the float gets this term's money and a term key that expires with the term
+18:30:19    agent: MsgOpenEVMWindow (1 tx, target 0x043BCF00d98A99219713a3A9345f0B8e02Db5962) 759460216789A9F7496E6A857E70F725601B29704D806AC4DFF01334BB0F49FD  
+18:30:34    topUpFloat: 0.30 fUSD to the float for small costs this term 0x0141f2d21fab3c1af936da81d5151413769edd6d32eba77ddb205604fd444ccd status 1 
+file:///C:/Users/sompt/Music/burse/packages/chain/diana.mjs:119
+      if (Number(r.code) !== 0) throw Error(`Native tx ${hash} failed: ${r.raw_log}`);
+                                      ^
+
+Error: Native tx 9B6330A1E151AB7B5D52950A054CD13812CAD731EE727CFC4B6F817535F58749 failed: failed to execute message; message index: 0: authenticator expiry 2026-12-02 18:30:09 +0000 UTC is not after the block time 2026-12-02 18:30:36.683869719 +0000 UTC
+    at waitNative (file:///C:/Users/sompt/Music/burse/packages/chain/diana.mjs:119:39)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async native (file:///C:/Users/sompt/Music/burse/scripts/demo-life.mjs:115:13)
+    at async file:///C:/Users/sompt/Music/burse/scripts/demo-life.mjs:244:7
+    at async event (file:///C:/Users/sompt/Music/burse/scripts/demo-life.mjs:89:16)
+    at async file:///C:/Users/sompt/Music/burse/scripts/demo-life.mjs:239:5
+
+Node.js v22.21.0
+LIFE exit 1
+
+===== v3 life attempt (fail3), 2 Dec 2026 =====
+18:31:31 → [age null] The cast: fresh accounts for Amara, her float, a second school and an exam board
+18:31:41    fund 1 demo accounts with test QOR 5113152F1E82925265396208FD17F1C067CEAD6373CA0B35F35E436532C99DE4  
+18:31:54    MsgConvertCoin: 15 fUSD from the bank into the ERC-20 balance B4E961745E096229794B4448C0C234BCA86B9F00B4B1302BCFBA94DF256DCCE1  
+18:31:54 → [age null] Trust opened for Amara
+18:32:00    deployer: MsgOpenEVMWindow (1 tx, target 0x1699b9A2caE5d1DF1ea0BE917D250fC931368ccc) B10A422140F469E8B8510F6A718941855AE8E98A7285EAA0ECD338D02E38F4A7  
+18:32:07    factory.create: Amara's trust (school, exams, university stages; both paper Last Keys committed) 0xc1c53921a1dc53a347dd765848984fedec247c7329febb219deb62dff9fc1c8a status 1 
+18:32:07 vault 0xBF04301E791dEDEB2C43F0DC64Eb0317211Dc5D4 birth 1796234728
+18:32:08 → [age 8.87] Setup: school listed, trust funded, Playbook signed, float rules set, guardian pays the agent's gas
+18:32:16    deployer: MsgOpenEVMWindow (1 tx, target 0xBF04301E791dEDEB2C43F0DC64Eb0317211Dc5D4) 7BB96E184136749A3DACDD1ED95AFFEC3B71D142A873D01E92FB65F5389074E7  
+18:32:27    proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled) 0x25b367055c0b8e87d3b7d7a4ec99601c0906bb593e8b31de19b34c3713ab9d28 status 1 
+18:32:32    deployer: MsgOpenEVMWindow (1 tx, target 0x97143B771D34ddb9130b807b135Ae675A5a963CA) 488E8B051AF928647E5BE1300692A38ABAD570AFA97AF2F0C7553D2E9959FFAF  
+18:32:37    fund the trust with 10 fUSD 0x4b465eabb8aec64d9a90c261253680c2c02447c9375e8d2ed211d25176de6c73 status 1 
+18:32:47    deployer: MsgOpenEVMWindow (1 tx, target 0xBF04301E791dEDEB2C43F0DC64Eb0317211Dc5D4) 2712355B8C0CF61317DC2A40D183F6A1287EB405E046A7D0F151718DC3A60612  
+18:32:57    setPlaybook: if Q-Day mode ever starts, pay the school 0.20 fUSD a term (parent's ML-DSA-87 signature) 0xbfa3a7d468c8e5d42f25d35dd59812e9bf10696d3d759f5e495c8f7dc2de8c5a status 1 
+18:33:07    float: MsgUpdateSpendingRules (fUSD only, 0.20 a payment, 0.60 a day, only fUSD.transfer) 52F78F19A9F33947BBDD6DEB518325C0FF9EC8E95CDC6AD6CDFA0E4736929919  
+18:33:13    MsgGrantAllowance: the parent pays up to 5 QOR of the agent's fees until Amara turns 18 7058E16807B2995FE4F3D8FA2B64C2DC077DDA7E4896F6776588267DCF981257  
+18:35:41 → [age 10.06] First term: the float gets this term's money and a term key that expires with the term
+18:36:28    agent: MsgOpenEVMWindow (1 tx, target 0xBF04301E791dEDEB2C43F0DC64Eb0317211Dc5D4) BC6B9E9C67C16E9AF2C947653EA271D53D1F7344F5CDBEC5AD8C06EEF2F49FC0  
+18:36:49    topUpFloat: 0.30 fUSD to the float for small costs this term 0x38c5778d24e8ccdf0bd453a5de180ed7371cd59768ec9b9ab3a878ae1160c1c4 status 1 
+18:36:59    float: MsgRegisterAuthenticator (this term's key, expires at the term's end) D2FF4AE22672CF7993D0D7732F9FB473F5C5108E9072A6B3A1D1F0B0B656DCF3  
+18:37:28    term key pays the bookshop 0.12 fUSD for the reading list (agent relays, the float's rules cap it) 3CA941ABE24768636ADAC8A6B841BBFB1E017D3DA238E0C0D2DDAC44AA40D1FC  
+18:37:46 → [age 10.73] Year 7 term 1: fees paid to Crown Secondary
+18:38:21    agent refused: Year 7 term 1 fees (not a payable period for this stage)   
+18:38:26 → [age 10.96] Year 7 term 2: fees paid to Crown Secondary
+
+===== v3 life attempt (fail4), 2 Dec 2026 =====
+18:40:56 → [age null] The cast: fresh accounts for Amara, her float, a second school and an exam board
+18:41:08    fund 1 demo accounts with test QOR 9FB7E0409071691DD0A46C42ACBB64BE2E779A3876264EF6730EF12404FB6FEB  
+18:41:24    MsgConvertCoin: 15 fUSD from the bank into the ERC-20 balance E495B5F26E83B439EF4F82B453884D7E333F5337F171CDCDC6A942BCB11DC050  
+18:41:24 → [age null] Trust opened for Amara
+18:41:39    deployer: MsgOpenEVMWindow (1 tx, target 0x1699b9A2caE5d1DF1ea0BE917D250fC931368ccc) F42AD41A6AFEFD408543E2309ACE7C7AA61B3FD6BF7CE82C315EA91AFC07DF3D  
+18:41:50    factory.create: Amara's trust (school, exams, university stages; both paper Last Keys committed) 0x41218cc182ddec71eebc0ba92de22464e751590b68873f3def5349738e479baf status 1 
+18:41:51 vault 0x9c9D36d397007678187A58c48dd82F3BCA53d30E birth 1796234091
+18:41:51 → [age 9.39] Setup: school listed, trust funded, Playbook signed, float rules set, guardian pays the agent's gas
+18:42:06    deployer: MsgOpenEVMWindow (1 tx, target 0x9c9D36d397007678187A58c48dd82F3BCA53d30E) 2968AB08318662A761B841822EE109AF1A619BC1DD2A1F8F933D545F0ED8350F  
+18:42:11    proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled) 0x0eb44e0e0948c95825bb6cd505e15a3998588e287501f39a7ac5811959e74bb9 status 1 
+18:42:15    deployer: MsgOpenEVMWindow (1 tx, target 0x97143B771D34ddb9130b807b135Ae675A5a963CA) 7DE050DD3560F04583ACD3FF6D6EB62AB4F4A56A1BCBD1550DD22A0726250012  
+18:42:21    fund the trust with 10 fUSD 0x1f1f308d34b1bccce0c44e47bda9ab72c209fde3a05445e817fc1c2cfa85ee4e status 1 
+18:42:29    deployer: MsgOpenEVMWindow (1 tx, target 0x9c9D36d397007678187A58c48dd82F3BCA53d30E) 159F9A5367AC9FCC919456AFB1A3CAD52914AB01C4C5891E58F1A24945ECEC9F  
+18:42:37    setPlaybook: if Q-Day mode ever starts, pay the school 0.20 fUSD a term (parent's ML-DSA-87 signature) 0xfc98a507908550a0f0c40d9377ae730de7b2c5ae1b5109d0343ab43c17ca2f34 status 1 
+18:42:44    float: MsgUpdateSpendingRules (fUSD only, 0.20 a payment, 0.60 a day, only fUSD.transfer) FC941C170A763A7DCF42EA4CFB04DE3E3DD54DCB19783600B4E6FDE297B927C1  
+18:42:52    MsgGrantAllowance: the parent pays up to 5 QOR of the agent's fees until Amara turns 18 2F765139A9A1A2DC7435BD8F7F01518FC43F58633BBE1119244D73691217A8D3  
+18:46:59 → [age 10.42] First term: the float gets this term's money and a term key that expires with the term
+18:47:10    agent: MsgOpenEVMWindow (1 tx, target 0x9c9D36d397007678187A58c48dd82F3BCA53d30E) ADE07CA3436438A49F1DD2F81E0B66EFC969614480D7D88D316FA511058E0273  
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+DOMException [TimeoutError]: The operation was aborted due to timeout
+    at new DOMException (node:internal/per_context/domexception:76:18)
+    at Timeout._onTimeout (node:internal/abort_controller:155:9)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+
+Node.js v22.21.0
+LIFE exit 1
+
+===== v3 life attempt (last, stopped at 19:14 UTC: Year 7 term 1 paid 2.7 years late, refused) =====
+18:55:13 → [age null] The cast: fresh accounts for Amara, her float, a second school and an exam board
+18:55:29    fund 1 demo accounts with test QOR 10472EA6245B257B37EF6CAC6F9F50E8973487483B857924067703D757EFCFF1  
+18:56:10 → [age null] Trust opened for Amara
+18:56:38    deployer: MsgOpenEVMWindow (1 tx, target 0x1699b9A2caE5d1DF1ea0BE917D250fC931368ccc) 1E450A0C6C4B023227705702F68B8C017E742E4B7471F827F6A5AAE1E5BFF0FC  
+18:56:52    factory.create: Amara's trust (school, exams, university stages; both paper Last Keys committed) 0x8b695a45d261b6a23d158f5fbf704061884e47fe4bb26a6e774ecb9565f4563d status 1 
+18:56:53 vault 0xeb8750e0aF0A75436F8846b9b8fb51dBd705cbA6 birth 1796234978
+18:56:54 → [age 9.44] Setup: school listed, trust funded, Playbook signed, float rules set, guardian pays the agent's gas
+18:57:05    deployer: MsgOpenEVMWindow (1 tx, target 0xeb8750e0aF0A75436F8846b9b8fb51dBd705cbA6) DA6E20A3CCD11B3692671D40A7075A839A24EB383D25EB0C37FEAC80B1F7238E  
+18:57:12    proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled) 0x9f6c8ad0a6da9f0af9d13f41aaf68350b36307c8ba0e163c03bd414262f7ee4f status 1 
+18:57:21    deployer: MsgOpenEVMWindow (1 tx, target 0x97143B771D34ddb9130b807b135Ae675A5a963CA) D34E995F2C5F14BA1AE63D7E97F22F3AC1262C7D3B612D63FDC1AF2A665DD609  
+18:57:33    fund the trust with 10 fUSD 0x28db76b6562585bcd3f9da8e570c02ddeec1663aebb15af0c7e589f52ce3b4d1 status 1 
+18:57:42    deployer: MsgOpenEVMWindow (1 tx, target 0xeb8750e0aF0A75436F8846b9b8fb51dBd705cbA6) 4770696FAE126A664ADF351890EA1C5D3127153F4209E4FCE7137A14E4C41519  
+18:57:51    setPlaybook: if Q-Day mode ever starts, pay the school 0.20 fUSD a term (parent's ML-DSA-87 signature) 0xe335e5f3833dcd7680a5a393b6625abc61f1b36be8cacc810554013669372c26 status 1 
+18:58:01    float: MsgUpdateSpendingRules (fUSD only, 0.20 a payment, 0.60 a day, only fUSD.transfer) 46CD0A318B58CE5CF221CE89A80C293039A936778A8C94BB41587B3941FDD2F1  
+18:58:11    MsgGrantAllowance: the parent pays up to 5 QOR of the agent's fees until Amara turns 18 C449DB2786AF69566810852F3D5E0CAEC7E700AEA8CB6A8DB26FADA2A4A4906F  
+18:59:54 → [age 10.04] First term: the float gets this term's money and a term key that expires with the term
+19:10:40    agent: MsgOpenEVMWindow (1 tx, target 0xeb8750e0aF0A75436F8846b9b8fb51dBd705cbA6) C1075BC5E13D5B6F8843D61CC2B077F3D6784C7C2AC5337E45F8E3C293E60489  
+19:11:10    topUpFloat: 0.30 fUSD to the float for small costs this term 0x43813e7831797e4b15f2aad7935bb08fe7d699abce2c5179ec4041d0b707b3ad status 1 
+19:12:47    float: MsgRegisterAuthenticator (this term's key, expires at the term's end) 65095277FAAC433E29EAE793A0B23029EBC1EA05099215DB610F9FA55D2D8C9F  
+19:13:26    term key pays the bookshop 0.12 fUSD for the reading list (agent relays, the float's rules cap it) 58F325A9975890B02EA9031B7A6777EA16C30EF4169B2B63FB3A08730A8391D1  
+19:13:41 → [age 12.79] Year 7 term 1: fees paid to Crown Secondary
+19:14:14    agent refused: Year 7 term 1 fees (not a payable period for this stage)   
+19:14:17 → [age 12.91] Year 7 term 2: fees paid to Crown Secondary

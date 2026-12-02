@@ -1,0 +1,59 @@
+16:58:18 → fund accounts
+16:58:21    fund demo accounts with test QOR (one hybrid-signed tx) 83465A7D3472B00F250B8F135E9B7A5B4649145793B257F277977E462062E9B1 
+16:58:21 → register ML-DSA-87 keys
+16:58:26 → register institutions
+16:58:33    deployer: MsgOpenEVMWindow (2 tx, targets 0x04a3507612b616092194673f185734F8A63Ab91b) 25B6ED4FD3B91B8B56B60B4382ABE3DCD68F11E4E01DC373297A0CD4ECBA9EBC 
+16:58:38    registry.register Crown Secondary School (demo) (signed with its ML-DSA-87 key) 0xaa2145458a832c56e45777bcb75c893c61b9a489e5404f8f777c81f994fca748 status 1
+16:58:44    registry.register Lakeside University (demo) (signed with its ML-DSA-87 key) 0x067211a9f6793c7764b84791bad5fe73729445255e36b29ae199cf4fe4b832f9 status 1
+16:58:44 → create vault
+16:58:50    deployer: MsgOpenEVMWindow (1 tx, targets 0x1699b9A2caE5d1DF1ea0BE917D250fC931368ccc) 21473A2668BAAB32F41CE7FA0DBBFAF4DFE613E23419D12AF6B2B084536AD90E 
+16:58:53    factory.create (demo trust for Amara) 0x397df738ad31214b8d9b4f301385d2bef3f39b669d10d4ccda14f4e3a85b3eae status 1
+16:58:54 vault 0xCd0E6063CB9fa8883Ae07a85Af0De59DC79362C0
+16:58:54 → add school and fund vault
+16:58:58    deployer: MsgOpenEVMWindow (1 tx, targets 0xCd0E6063CB9fa8883Ae07a85Af0De59DC79362C0) 0E97A133D39ADEBFDC2E7D86364FE74AED43C3BC819F4A70DAF9D3A368F6B298 
+16:59:02    proposeInstitution(school): parent's and school's ML-DSA-87 signatures, 7-day (scaled) wait 0xa9ba8376640aca73bf04515dcb5f7abe8629326982744aafb448fba66e4428bb status 1
+16:59:07    deployer: MsgOpenEVMWindow (1 tx, targets 0x97143B771D34ddb9130b807b135Ae675A5a963CA) 0042D23483C7A22D45CC88E3F87BAC4A911B220F867593587BD3C7B9AC4C6645 
+16:59:11    fund the vault with 5 fUSD 0x31a4caf7b20e414dfceac70b20dcaa4daa5cab93a803308faaf6d341bd29930a status 1
+16:59:11 → agent pays invoice
+16:59:17    agent: MsgOpenEVMWindow (1 tx, targets 0xCd0E6063CB9fa8883Ae07a85Af0De59DC79362C0) 41BCAE95BFBF228D5A70D07B861E4ECADD67A3756D98691A6CC1D2007C7FC21F 
+16:59:21    agent payInvoice 0.40 fUSD (school + agent ML-DSA-87 checked on chain) 0x301f4636d22bd7afa64c57d4b04f6dde7ced0e24c67c82333deee4776a83cbe5 status 1
+16:59:21 → set playbook
+16:59:25    deployer: MsgOpenEVMWindow (1 tx, targets 0xCd0E6063CB9fa8883Ae07a85Af0De59DC79362C0) 03AE8EEC103A536B48BAB8BBDB015FCFE9CDDAB35AAA68A451CF9EBD631A3682 
+16:59:31    setPlaybook: pay the school 0.50 fUSD a term if Q-Day mode starts (parent's ML-DSA-87 signature) 0x2ab17e171ec3e58d009e8491db6c95ea6747dfaf85114b3f3bb31e344e9e5725 status 1
+16:59:31 → enter q-day
+17:00:25    agent: MsgOpenEVMWindow (1 tx, targets 0xCd0E6063CB9fa8883Ae07a85Af0De59DC79362C0) 97A64D76B15B21BF11F1D4ABD1294696F00A7D72924B9220F96D0F0639ADC7FF 
+17:00:31    agent enterQDay (only removes powers; no signature needed) 0x39c00192137605d010f1f01fdca0d7b8d8b5fdb9a337d349cc97668b60a5246d status 1
+17:00:32 → balance before attack
+17:00:32 → five thefts with the parent's key
+17:00:41    attacker: MsgOpenEVMWindow (5 tx, targets 0xCd0E6063CB9fa8883Ae07a85Af0De59DC79362C0) 2185C52208D46921BA2471D16A5630622D837477BED71073DF7B8D6251EEBBEF 
+17:00:46    THEFT 1: add the attacker as a 'school' with the parent's key 0xca499feca3bd678fe86d8a34d312c5a33dbe348616857539391cbbadbb9200d1 status 0
+17:00:52    THEFT 2: replace the Playbook so it pays the attacker 0x91199d0f17b2bdd9baf0f64cee57d582b7015ecd894331f1fdb4da4cb94f7460 status 0
+17:00:57    THEFT 3: release the whole balance to the guardian account 0xdd09c94219ae64ed6057a47999c73d2164b610c5d4b707c619578236d5570007 status 0
+17:01:01    THEFT 4: remove the real school so the Playbook can't pay it 0xd8767ef5c44e92ae1126031c39923a52af1cf21e5d4720e7cc5a7e96722847fc status 0
+17:01:06    THEFT 5: claw the whole balance back to the parent's account 0x89ec12c9dde717c33be51296c419e3fdcfc5dff9e9a9af1009eb39acdfad5b52 status 0
+17:01:08 → balance after attack
+17:01:09 → playbook pays school
+17:01:14    keeper: MsgOpenEVMWindow (1 tx, targets 0xCd0E6063CB9fa8883Ae07a85Af0De59DC79362C0) BE4FD670800E535CB80519D7B2BF334F3FE791592E83D004E33AA8E3329D4D40 
+17:01:17    payPlaybook(rule 0, term 1): no new signature, school paid from the pre-Q-Day Playbook 0x324fa628bad17617f92a32a47555b73d20fa8dd26decbf114ca7bfd504cf5b7c status 1
+17:01:18 → deploy baseline
+17:01:23    deployer: MsgOpenEVMWindow (deploy baseline) F196973D749CFBB250E0D788A18D2FC5ACD35384741EDCA40EFED314F1C7CABD 
+17:01:31    deploy BaselineVault (pqcVerify-only, the comparison) 0xa6ebc6c99d7157bbdf1ca231d64278775d331b8e27000c66bcf3d78f80a921fd status 1
+17:01:35    deployer: MsgOpenEVMWindow (1 tx, targets 0x97143B771D34ddb9130b807b135Ae675A5a963CA) DC91D9EB450F966B12467DC3AC16ECBD5A864D315A94818F2721E775EFCDD567 
+17:01:41    fund the baseline vault with 5 fUSD 0xd56e4dd6226d6dde2262c13fbaac345410497b0a593bafcb2fa6efec5609bab2 status 0
+file:///C:/Users/sompt/Music/burse/scripts/spikes/s2-qday.mjs:59
+    if (c.expect !== undefined && receipt.status !== c.expect) throw Error(`${c.what}: expected status ${c.expect}, got ${receipt.status}`);
+                                                                     ^
+
+Error: fund the baseline vault with 5 fUSD: expected status 1, got 0
+    at inWindow (file:///C:/Users/sompt/Music/burse/scripts/spikes/s2-qday.mjs:59:70)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///C:/Users/sompt/Music/burse/scripts/spikes/s2-qday.mjs:257:3
+    at async step (file:///C:/Users/sompt/Music/burse/scripts/spikes/s2-qday.mjs:25:16)
+    at async file:///C:/Users/sompt/Music/burse/scripts/spikes/s2-qday.mjs:250:22
+
+Node.js v22.21.0
+S2 exit 1
+S2 exit 1
+S2 exit 1
+S2 exit 0
+S2 --next-term exit 1

@@ -524,6 +524,177 @@ contract BurseVaultTest is BurseFixture {
         VM.warp(block.timestamp + 14 days);
         require(registry.payoutOf(school) == evil, "change not effective");
     }
+
+    // ---------------- v3 fixes (from the 2 Dec audit) ----------------
+
+    /// The shared implementation can't be initialized by anyone, so its delegatecall fallback can't be aimed.
+    function test_v3_implementationIsLocked() public {
+        BurseVault impl = BurseVault(payable(factory.implementation()));
+        Inherit memory none;
+        VM.expectRevert(bytes("Already initialized"));
+        impl.initialize(_config(), none);
+    }
+
+    /// Graduation can't end the purpose lock before the handover, even with a real university.
+    function test_v3_graduateNeedsHandover() public {
+        Attestation memory att = Attestation(address(vault), uni, bytes32("ref"), uint64(block.timestamp), 1);
+        bytes memory us = _sign(UNI_SEED, keccak256(abi.encode("BURSE-GRADUATION-V1", block.chainid, att)));
+        VM.expectRevert(bytes("Only after the handover"));
+        admin.graduate(att, us);
+    }
+
+    /// A school (kind 0) can't sign a graduation.
+    function test_v3_graduateNeedsAUniversity() public {
+        _comeOfAge();
+        Attestation memory att = Attestation(address(vault), school, bytes32("ref"), uint64(block.timestamp), 1);
+        bytes memory ss = _sign(SCHOOL_SEED, keccak256(abi.encode("BURSE-GRADUATION-V1", block.chainid, att)));
+        VM.expectRevert(bytes("Not a university"));
+        admin.graduate(att, ss);
+    }
+
+    /// Release always pays the child, even when the parent is still guardian at the end of the purpose lock.
+    function test_v3_releaseAlwaysPaysTheChild() public {
+        VM.warp(birth + 25 * YEAR + 1);
+        uint256 bal = token.balanceOf(address(vault));
+        (uint64 dl, bytes memory g) = _guardianSig(PARENT_SEED, parent, "RELEASE", bytes32(0));
+        admin.release(dl, g);
+        require(token.balanceOf(child) == bal && token.balanceOf(parent) == 0, "release did not go to the child");
+    }
+
+    /// The old drain: a parent lists a fake "university", graduates the child at 10, releases to themselves.
+    function test_v3_parentCannotDrainWithAFakeUniversity() public {
+        keys.set(address(0xFA4E), Pqc.key(EVIL_SEED));
+        _register(address(0xFA4E), EVIL_SEED, "Fake University", 2, evil);
+        _addInstitution(address(0xFA4E), EVIL_SEED);
+        VM.warp(block.timestamp + 8 * DAY);
+        Attestation memory att = Attestation(address(vault), address(0xFA4E), bytes32("ref"), uint64(block.timestamp), 1);
+        bytes memory fs_ = _sign(EVIL_SEED, keccak256(abi.encode("BURSE-GRADUATION-V1", block.chainid, att)));
+        VM.expectRevert(bytes("Only after the handover"));
+        admin.graduate(att, fs_);
+        (uint64 dl, bytes memory g) = _guardianSig(PARENT_SEED, parent, "RELEASE", bytes32(0));
+        VM.expectRevert(bytes("Purpose lock still on"));
+        admin.release(dl, g);
+    }
+
+    /// Q-Day mode cancels a school still in its waiting period; it never becomes active.
+    function test_v3_qdayCancelsPendingInstitution() public {
+        _addInstitution(evil, EVIL_SEED);
+        require(vault.institutions().length == 3, "not proposed");
+        VM.prank(agent);
+        vault.enterQDay(3, 0, "");
+        VM.warp(block.timestamp + 8 * DAY);
+        require(!vault.isActiveInstitution(evil), "pending school survived Q-Day");
+        require(vault.institutions().length == 2, "pending school still listed");
+    }
+
+    /// QCAI stage 1 (unbounded loop): a stolen guardian key can't flood the list to block Q-Day mode.
+    /// The list stops at 16, and entering Q-Day mode clears every waiting school in one pass.
+    function test_v4_institutionListIsCappedAndQDayClearsItInOnePass() public {
+        for (uint256 i; i < 14; ++i) {
+            bytes32 seed = keccak256(abi.encode("flood", i));
+            address a = address(uint160(0xF100 + i));
+            keys.set(a, Pqc.key(seed));
+            _register(a, seed, "Flood Academy", 0, a);
+            _addInstitution(a, seed);
+        }
+        require(vault.institutions().length == 16, "not at the cap");
+        bytes32 extraSeed = keccak256("one too many");
+        address extra = address(uint160(0xF1FF));
+        keys.set(extra, Pqc.key(extraSeed));
+        _register(extra, extraSeed, "One Too Many", 0, extra);
+        uint64 dl = uint64(block.timestamp + 1 hours);
+        bytes memory accept = _sign(extraSeed, vault.actionDigest(extra, "ACCEPT", dl, keccak256(abi.encode(vault.guardian()))));
+        bytes memory g = _sign(PARENT_SEED, vault.actionDigest(parent, "ADD_INSTITUTION", dl, keccak256(abi.encode(extra))));
+        VM.expectRevert(bytes("Too many institutions"));
+        admin.proposeInstitution(extra, dl, g, accept);
+
+        uint256 gasBefore = gasleft();
+        VM.prank(agent);
+        vault.enterQDay(3, 0, "");
+        uint256 used = gasBefore - gasleft();
+        require(used < 1_000_000, "Q-Day entry too expensive with a full list");
+        address[] memory left = vault.institutions();
+        require(left.length == 2, "waiting schools survived Q-Day");
+        require(vault.isActiveInstitution(school) && vault.isActiveInstitution(uni), "an active school was removed");
+    }
+
+    /// QCAI stage 1 (initialize access): a live vault (a clone the factory created and initialized in the
+    /// same transaction) can't be initialized again by anyone, the factory included.
+    function test_v4_aCloneCannotBeInitializedAgain() public {
+        Inherit memory none;
+        Config memory c = _config();
+        c.parent = evil;
+        VM.prank(evil);
+        VM.expectRevert(bytes("Already initialized"));
+        vault.initialize(c, none);
+        VM.prank(address(factory));
+        VM.expectRevert(bytes("Already initialized"));
+        vault.initialize(c, none);
+        require(vault.guardian() == parent, "guardian changed");
+    }
+
+    /// QCAI stage 1 (_days overflow): a year may be shorter than real time, never longer, so a period in
+    /// days always fits. A slower-than-real year is refused at creation.
+    function test_v4_aYearCannotBeLongerThanReal() public {
+        Config memory c = _config();
+        c.secondsPerYear = uint64(YEAR) + 1;
+        VM.expectRevert(bytes("Bad config"));
+        factory.create(c);
+        c.secondsPerYear = uint64(YEAR);
+        require(factory.create(c) != address(0), "a real-time trust was refused");
+    }
+
+    /// A Playbook rule for a school that is no longer listed pays nothing.
+    function test_v3_playbookSkipsARemovedPayee() public {
+        _setPlaybook();
+        VM.warp(block.timestamp + 31 * DAY);
+        (uint64 dl, bytes memory g) = _guardianSig(PARENT_SEED, parent, "REMOVE_INSTITUTION", keccak256(abi.encode(school)));
+        admin.removeInstitution(school, dl, g);
+        VM.prank(agent);
+        vault.enterQDay(3, 0, "");
+        (uint32 p,) = vault.currentPeriod(0);
+        VM.expectRevert(bytes("Payee not an active institution"));
+        vault.payPlaybook(0, p);
+        require(token.balanceOf(schoolPayout) == 0, "paid a removed payee");
+    }
+
+    function _migrateNormally() internal returns (BurseVault next) {
+        bytes memory params = abi.encode(_migrateParams());
+        (bytes32 nc, bytes32 ns, bytes32[67] memory sig) = _lastKey(LK_PARENT, ROLE_GUARDIAN, 1, LK_MIGRATE, params, keccak256("v3"));
+        vault.lastKeyAction(ROLE_GUARDIAN, LK_MIGRATE, params, nc, ns, sig);
+        VM.warp(block.timestamp + 7 * DAY + 1);
+        vault.executeMigration();
+        next = BurseVault(payable(vault.successor()));
+    }
+
+    /// A migration keeps each school's original activation time: it never skips the 7-day wait.
+    function test_v3_migrationKeepsTheWaitingPeriod() public {
+        bytes memory params = abi.encode(_migrateParams());
+        (bytes32 nc, bytes32 ns, bytes32[67] memory sig) = _lastKey(LK_PARENT, ROLE_GUARDIAN, 1, LK_MIGRATE, params, keccak256("v3w"));
+        vault.lastKeyAction(ROLE_GUARDIAN, LK_MIGRATE, params, nc, ns, sig);
+        VM.warp(block.timestamp + 6 * DAY);
+        _addInstitution(evil, EVIL_SEED); // active only 7 days from now
+        VM.warp(block.timestamp + 1 * DAY + 1);
+        vault.executeMigration();
+        BurseVault next = BurseVault(payable(vault.successor()));
+        require(next.isActiveInstitution(school), "active school lost");
+        require(!next.isActiveInstitution(evil), "migration skipped the waiting period");
+        VM.warp(block.timestamp + 7 * DAY);
+        require(next.isActiveInstitution(evil), "waiting school never activated");
+    }
+
+    /// The float and the stipend can't be paid twice for the same term or month across a migration.
+    function test_v3_floatAndStipendNotPaidTwiceAcrossMigration() public {
+        uint32 t = vault.termIndex();
+        VM.prank(agent);
+        vault.topUpFloat(t);
+        BurseVault next = _migrateNormally();
+        require(next.termIndex() == t, "test needs the same term");
+        VM.prank(agent);
+        VM.expectRevert(bytes("Wrong term or already done"));
+        next.topUpFloat(t);
+        require(next.floatDone(t) && next.isActiveInstitution(school), "counters or listing lost");
+    }
 }
 
 /// Mirror of BurseStorage.MigrateParams for abi.encode in tests (same field order and types).

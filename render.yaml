@@ -1,0 +1,28 @@
+# Render blueprint for the public demo (not deployed yet: the builder creates the service).
+# The server is plain Node with no build step; ABIs are committed, so no Foundry is needed.
+# Secrets are set in Render's dashboard (sync: false), never in this file.
+services:
+  - type: web
+    name: burse
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.13.0"
+      # Without the keys below the site still runs read-only: the saved runs, live reads from Diana,
+      # and every Try door explains that writes are off.
+      - key: AGENT_MNEMONIC          # the sandbox agent (pays invoices, relays the float)
+        sync: false
+      - key: JUDGE_FLOAT_MNEMONIC    # the sandbox float's owner (links term keys)
+        sync: false
+      - key: ATTACKER_MNEMONIC       # the Q-Day drill's published attacker, for the live balance read
+        sync: false
+      - key: BURSE_LLM_BASE_URL      # the uncle chat's model; fixed rules (labelled) when unset
+        sync: false
+      - key: BURSE_LLM_KEY
+        sync: false
+      - key: BURSE_LLM_MODEL
+        sync: false

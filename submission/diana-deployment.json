@@ -1,60 +1,62 @@
 {
   "chain": "qorechain-diana",
   "evmChainId": 9800,
+  "version": "v4",
+  "note": "v4: institution cap (16) and one-pass Q-Day clean-up, secondsPerYear <= a real year, after the QCAI audit of 2 Dec 2026. v3 is in diana-deployment-v3.json.",
   "contracts": {
     "BurseAdmin": {
-      "address": "0x2634BE77788a7FeB2a683896d0C6Ae6600F6D2b9",
-      "tx": "0xa4238067e801886687dd68f82e23c172c9a8e64c38ad43bb112217ea013c74bd",
-      "gasUsed": "3234371",
-      "runtimeHash": "0x92e360dcc3f7b98825e9d8d2f055c01940d5d84ca4c56ae729a2ff8ec4bbe8e2",
+      "address": "0x31cC0116777F523eE089C068C02D42adDa94a944",
+      "tx": "0x3faabeb3b5c4dd36fdbef9b020bc070ff37d5f6667d02c6b3e1d16700cb34a07",
+      "gasUsed": "3386056",
+      "runtimeHash": "0x33738888c0c5fa2e6e977f2478c217733fa38baa851628b69ddd8febdd5d2a47",
       "args": []
     },
     "BurseFactory": {
-      "address": "0x287eD9B55166baf43aa3Cda26aC0039ff9b07f33",
-      "tx": "0x63a694671492da68f9ef193871926a924108ac5894d816271ab353521349dae4",
-      "gasUsed": "6638763",
-      "runtimeHash": "0xf5a9466375cab74eb0e1a409edc3ee10010bf11bab933be0201468b892c96570",
+      "address": "0xf4484e3990F7B4b83677301fbBf76D4d3c3ef983",
+      "tx": "0x452c3a5a35a9ae453f54b478cb1bfbb3e61162880fe43fe5f336e52fabc16227",
+      "gasUsed": "6869595",
+      "runtimeHash": "0xc0d189dd021f415db1e2b435059d71905598070ab5db26098ac6cc06086f97f8",
       "args": [
-        "0x2634BE77788a7FeB2a683896d0C6Ae6600F6D2b9"
+        "0x31cC0116777F523eE089C068C02D42adDa94a944"
       ]
     },
     "BurseRegistry": {
-      "address": "0x72F0A94C25F746935b9F9b71bce1f95b66AE49d7",
-      "tx": "0x668000186b7d9526469f85b0c084d7e354ea8a98c50ac828e592a3486b35d8ff",
+      "address": "0xCeB1D7f037859B73382C0eccA3a92d97805e02Cd",
+      "tx": "0xe405ca1c74d7d349408203e48511db53f08355c7bcb89cbf5c537b885a8857f1",
       "gasUsed": "1500000",
-      "runtimeHash": "0x3bd2c3a0d88084f5e7eb452fdae498a5bc6e8691cb9b35bfc0508f9f9b8f0d2d",
+      "runtimeHash": "0x60b3194b6dff63ca535bf9ef93140dc2ef9963675f4ad961ef3713e1aed357ef",
       "args": [
-        "0x287eD9B55166baf43aa3Cda26aC0039ff9b07f33"
+        "0xf4484e3990F7B4b83677301fbBf76D4d3c3ef983"
       ]
     },
     "BurseVaultImplementation": {
-      "address": "0xF192BccA25551109271f3Bff49faF57D28DcEec0"
+      "address": "0xeB90f9d67ed0c26EAF2ef0f92bc9C3474943148F"
     },
     "LastKeyVerifier": {
-      "address": "0xa4F4dB010c51bc40911141C89473944fe4BF10dA"
+      "address": "0x25DDfc98e0d5C2A93286a5397c726Cf66a741F32"
     }
   },
   "txs": [
     {
       "what": "MsgOpenEVMWindow for 3 deployments",
-      "hash": "FCFFD953A783ECE0750535AC1FC1F346E41A758AC6B64424E67670B440BFE6B5",
+      "hash": "3EE22645B4BBAA1DE15E885B4DB051DDF6F18FC85C82D29287AA1C7C121D0C66",
       "kind": "native"
     },
     {
       "what": "deploy BurseAdmin",
-      "hash": "0xa4238067e801886687dd68f82e23c172c9a8e64c38ad43bb112217ea013c74bd",
+      "hash": "0x3faabeb3b5c4dd36fdbef9b020bc070ff37d5f6667d02c6b3e1d16700cb34a07",
       "kind": "evm",
-      "gasUsed": "3234371"
+      "gasUsed": "3386056"
     },
     {
       "what": "deploy BurseFactory",
-      "hash": "0x63a694671492da68f9ef193871926a924108ac5894d816271ab353521349dae4",
+      "hash": "0x452c3a5a35a9ae453f54b478cb1bfbb3e61162880fe43fe5f336e52fabc16227",
       "kind": "evm",
-      "gasUsed": "6638763"
+      "gasUsed": "6869595"
     },
     {
       "what": "deploy BurseRegistry",
-      "hash": "0x668000186b7d9526469f85b0c084d7e354ea8a98c50ac828e592a3486b35d8ff",
+      "hash": "0xe405ca1c74d7d349408203e48511db53f08355c7bcb89cbf5c537b885a8857f1",
       "kind": "evm",
       "gasUsed": "1500000"
     }

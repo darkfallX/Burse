@@ -100,6 +100,12 @@ contract BurseRegistry is PqAuth {
         emit Suspended(institution, suspended);
     }
 
+    /// @notice What the institution registered as: 0 school, 1 exam body, 2 university. Self-declared at
+    ///         registration (there is no accreditor on chain); a vault uses it as a sanity check only.
+    function kindOf(address institution) external view returns (uint8) {
+        return institutions[institution].kind;
+    }
+
     /// @notice The address that receives payments for `institution` right now (0 if none).
     function payoutOf(address institution) public view returns (address) {
         Institution storage i = institutions[institution];

@@ -1,0 +1,36 @@
+[
+ {
+  "type": "function",
+  "name": "verify",
+  "inputs": [
+   {
+    "name": "commitment",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "pkSeed",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "msgHash",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "sig",
+    "type": "bytes32[67]",
+    "internalType": "bytes32[67]"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bool",
+    "internalType": "bool"
+   }
+  ],
+  "stateMutability": "pure"
+ }
+]

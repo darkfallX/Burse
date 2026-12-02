@@ -1,0 +1,15 @@
+{
+  "what": "lock the v2 BurseVault implementation (audit finding 5)",
+  "implementation": "0xF192BccA25551109271f3Bff49faF57D28DcEec0",
+  "factoryBefore": "0x0000000000000000000000000000000000000000",
+  "factoryAfter": "0xEA7D02768Ea21c6C59Ed4Ca81C39492a6EB620D4",
+  "status": 1,
+  "window": {
+    "hash": "8D2B8212CEC590B26EA4B118B6A432A02EC2A3B0FEF4179BE3B0192751B4B2E2",
+    "explorer": "https://explore.qore.network/tx/8D2B8212CEC590B26EA4B118B6A432A02EC2A3B0FEF4179BE3B0192751B4B2E2?network=testnet"
+  },
+  "tx": {
+    "hash": "0x7f3fc7a822e25b217381bd564d8a6525c247f7d5470cd58dda71293569d34594",
+    "explorer": "https://explore.qore.network/tx/0x7f3fc7a822e25b217381bd564d8a6525c247f7d5470cd58dda71293569d34594?network=testnet"
+  }
+}

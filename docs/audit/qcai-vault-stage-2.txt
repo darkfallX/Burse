@@ -1,0 +1,26 @@
+QCAI audit, stage 2: BurseVault v4 (flattened, SHA-256 48492b152f537f11f3464a7015c93bcbfed6064a0a513da74627bf8ee3762aa2)
+Run: 2 Dec 2026, dashboard.qorechain.io/audit, chain "Ethereum (EVM/Solidity)", 150 QOR (testnet).
+Copied from the report page as shown.
+
+Security score 65 · Risk level HIGH · Quantum safe: Not scored
+
+Executive summary: This audit identified several high-risk issues including missing access controls, potential race conditions, and unchecked external calls. Medium-risk concerns involve integer safety and gas inefficiencies. The contract requires careful review and fixes to ensure secure operation.
+
+1. Missing Access Control on Critical Functions (HIGH) BurseVault.sol:670
+   The `executeMigration()` function can be called by anyone, which allows unauthorized execution of migrations. Additionally, the `retireAgent()` function only checks if the sender is the agent but doesn't validate that the agent is not already retired.
+   Recommendation: Add proper access controls to `executeMigration()` to ensure only authorized parties can trigger it. Also, add a check in `retireAgent()` to prevent retiring an already retired agent.
+2. Potential Overflow in Period Calculation (MEDIUM) BurseStorage.sol:153
+   In `_periodPayable()` function, calculations involving `st.toAge`, `st.fromAge`, and `st.periodsPerYear` might overflow if values are extremely large, although the contract uses `uint256` for intermediate results.
+   Recommendation: Ensure all arithmetic operations are bounded and validated to prevent unexpected behavior.
+3. Unchecked Return Values from External Calls (MEDIUM) BurseStorage.sol:260
+   The `_send()` function calls `token.transfer()` without checking its return value, which can silently fail and result in funds being lost.
+   Recommendation: Check the return value of `token.transfer()` and handle failures appropriately.
+4. Race Condition in Migration Execution (HIGH) BurseVault.sol:675
+   There's a potential race condition in `executeMigration()` where multiple parties could attempt to execute the migration before the delay expires, leading to inconsistent state.
+   Recommendation: Implement a reentrancy guard or ensure atomic execution of migration logic.
+5. Unbounded Loop in Institution Removal (MEDIUM) BurseStorage.sol:280
+   The `_enterQDay()` function contains a loop that iterates through `institutionList` to remove institutions, which could cause gas exhaustion if the list is very large.
+   Recommendation: Limit the number of institutions allowed or implement a more efficient removal mechanism.
+6. Missing ERC20 Interface Compliance (LOW) BurseStorage.sol:30
+   The contract does not explicitly implement all required ERC20 functions, such as `approve()` and `transferFrom()`, which might be needed for full compatibility.
+   Recommendation: Consider implementing additional ERC20 functions if they are required for intended use cases.

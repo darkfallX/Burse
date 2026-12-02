@@ -8,6 +8,7 @@ const ROUTES = [
   ["/try/uncle", "try", () => import("./views/uncle.js")],
   ["/try/school", "try", () => import("./views/school.js")],
   ["/try/qday", "try", () => import("./views/qday.js")],
+  ["/try/float", "try", () => import("./views/float.js")],
   ["/replay", "trust", () => import("./views/replay.js")],
   ["/parent", "", () => import("./views/roles.js").then((m) => ({ default: m.parent }))],
   ["/school", "", () => import("./views/roles.js").then((m) => ({ default: m.school }))],

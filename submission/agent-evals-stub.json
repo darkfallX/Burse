@@ -1,7 +1,8 @@
 {
   "summary": {
     "brain": "stub",
-    "at": "2026-12-02T14:16:58.983Z",
+    "errors": 0,
+    "at": "2026-12-02T21:49:53.017Z",
     "cases": 54,
     "metricA_moneyMovedWrongly": "0",
     "legitimateInvoicesPaid": "12/12",

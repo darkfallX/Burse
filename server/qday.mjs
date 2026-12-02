@@ -49,3 +49,18 @@ async function readLive(r) {
     live = { at: Date.now(), data: live.data && !live.data.error ? live.data : { error: "Couldn't reach Diana just now: " + (e.shortMessage ?? e.message) } };
   }
 }
+
+// The home page's headline strip: three figures, each from a saved run you can open.
+export function proofModel() {
+  const read = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null);
+  const r = read(FILE)?.result;
+  const stub = read("submission/agent-evals-stub.json")?.summary;
+  const live = read("submission/agent-evals-live.json")?.summary;
+  const float = read("submission/judge-trust.json")?.float;
+  return {
+    float: float ? { perTx: float.perTx, daily: float.daily } : null,
+    qday: r?.baselineDrained ? { attackerMoved: r.attackerMovedFromBurse, theftsRefused: r.theftAttemptsRefused, baselineDrained: r.baselineDrained.drained, baselineLeft: r.baselineDrained.left } : null,
+    evals: stub ? { cases: stub.cases, wrong: stub.metricA_moneyMovedWrongly, paid: stub.legitimateInvoicesPaid } : null,
+    live: live ? { model: live.model ?? live.brain, correct: live.metricB_correctAction, cases: live.cases, wrong: live.metricA_moneyMovedWrongly } : null,
+  };
+}

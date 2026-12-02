@@ -2,7 +2,7 @@
 // (secp256k1 + ML-DSA-87), scoped EVM windows, and EVM transactions sent inside them.
 // Patterns adapted from the builder's own Clainova repository (web/native.js, server/native.mjs,
 // .data/diana-deployer/run-v5.mjs), as the rules require us to say.
-import { HDNodeWallet, Wallet, JsonRpcProvider, encodeBase64, sha256, getBytes, getAddress, keccak256 } from "ethers";
+import { HDNodeWallet, Wallet, JsonRpcProvider, FetchRequest, encodeBase64, sha256, getBytes, getAddress, keccak256 } from "ethers";
 import {
   addressFromBytes,
   parseAddress,
@@ -17,12 +17,15 @@ import { MsgSend } from "cosmjs-types/cosmos/bank/v1beta1/tx.js";
 import { Coin } from "cosmjs-types/cosmos/base/v1beta1/coin.js";
 import { BinaryWriter } from "cosmjs-types/binary.js";
 import { mldsa87 } from "@qorechain/pqc";
-import { openEvmWindowMsg, closeEvmWindowMsg } from "../../node_modules/@qorechain/wallet-adapter/src/evm-window.js";
+import { openEvmWindowMsg, closeEvmWindowMsg } from "@qorechain/wallet-adapter";
 
 export const CHAIN_ID = "qorechain-diana";
 export const EVM_CHAIN_ID = 9800n;
 export const REST = process.env.DIANA_REST || "https://api-testnet.qore.host";
 export const EVM_RPC = process.env.DIANA_EVM_RPC || "https://evm-testnet.qore.host";
+// CometBFT RPC: transactions are broadcast and confirmed here. On 2 Dec Diana's REST took 20 to 30 seconds
+// a call while this answered in 2 to 9, and blocks kept coming every 1.5 seconds.
+export const RPC = process.env.DIANA_RPC || "https://rpc-testnet.qore.host";
 export const FUSD = "0x97143B771D34ddb9130b807b135Ae675A5a963CA";
 // QoreChain's explorer serves mainnet by default; ?network=testnet selects Diana (qorechain-diana).
 export const EXPLORER = "https://explore.qore.network";
@@ -32,10 +35,31 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 export const qorAddress = (evm) => addressFromBytes(getBytes(evm)).bech32;
 export const evmAddress = (qor) => getAddress(parseAddress(qor).hex);
 
+// Reads retry a busy or slow endpoint (timeouts, 503 "too many concurrent requests"), up to three tries.
+// Sends are never retried here, so nothing is broadcast twice.
+class PatientProvider extends JsonRpcProvider {
+  async send(method, params) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await super.send(method, params);
+      } catch (e) {
+        const busy = ["TIMEOUT", "SERVER_ERROR", "ECONNRESET", "ETIMEDOUT", "ECONNREFUSED", "EAI_AGAIN", "EPIPE"].includes(e?.code) ||
+          /timeout|503|429|concurrent|ECONNRESET|socket|fetch failed/i.test(String(e?.message));
+        if (!busy || attempt >= 3 || method === "eth_sendRawTransaction") throw e;
+        await pause(1500 * attempt);
+      }
+    }
+  }
+}
+
 let rpc;
 export function provider() {
   if (!rpc) {
-    rpc = new JsonRpcProvider(EVM_RPC, Number(EVM_CHAIN_ID), { staticNetwork: true, cacheTimeout: -1 });
+    // ethers waits 5 minutes for an answer by default; on a slow evening that froze a run for 11 minutes.
+    // 45 seconds, then a clear error the caller can retry or show.
+    const req = new FetchRequest(EVM_RPC);
+    req.timeout = 45_000;
+    rpc = new PatientProvider(req, Number(EVM_CHAIN_ID), { staticNetwork: true, cacheTimeout: -1 });
     rpc.pollingInterval = 1200;
   }
   return rpc;
@@ -87,7 +111,7 @@ export async function read(action, value = "") {
   if (!path) throw Error("Unknown read " + action);
   for (let left = 2; ; left--) {
     try {
-      const res = await fetch(REST + path + value + (SUFFIX[action] ?? ""), { signal: AbortSignal.timeout(10000) });
+      const res = await fetch(REST + path + value + (SUFFIX[action] ?? ""), { signal: AbortSignal.timeout(30000) });
       if (res.status === 404 && action === "receipt") return { pending: true };
       if (res.status === 404 && (action === "account" || action === "key")) return { found: false, missing: true };
       if (res.ok) return res.json();
@@ -99,7 +123,28 @@ export async function read(action, value = "") {
   }
 }
 
+async function cometCall(method, params, timeout = 20000) {
+  const res = await fetch(RPC, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    signal: AbortSignal.timeout(timeout),
+  });
+  return res.json();
+}
+
 async function broadcast(raw) {
+  let j;
+  try { j = await cometCall("broadcast_tx_sync", { tx: raw }); } catch { j = null; } // unreachable: REST below
+  if (j?.result) {
+    if (![0, 19].includes(Number(j.result.code))) throw Error("Diana refused the transaction: " + String(j.result.log).slice(0, 500));
+    return j.result.hash;
+  }
+  if (j?.error && !/timed out|timeout/i.test(JSON.stringify(j.error))) throw Error("Diana refused the transaction: " + JSON.stringify(j.error).slice(0, 500));
+  return broadcastRest(raw);
+}
+
+async function broadcastRest(raw) {
   const res = await fetch(REST + "/cosmos/tx/v1beta1/txs", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -112,22 +157,58 @@ async function broadcast(raw) {
   return r.txhash;
 }
 
-export async function waitNative(hash, tries = 60) {
-  for (let i = 0; i < tries; i++) {
-    const { tx_response: r } = await read("receipt", hash);
+/** The tx's result from the CometBFT RPC, in the REST shape callers read (txhash, code, raw_log, events). */
+async function cometReceipt(hash) {
+  const res = await fetch(RPC + "/tx?hash=0x" + hash, { signal: AbortSignal.timeout(15000) });
+  const j = await res.json();
+  if (j.error) { if (/not found/i.test(String(j.error.data))) return null; throw Error(String(j.error.data ?? j.error.message)); }
+  const t = j.result.tx_result;
+  return { txhash: j.result.hash, height: j.result.height, code: t.code, raw_log: t.log, events: t.events, gas_used: t.gas_used };
+}
+
+/**
+ * A landed native tx in the REST shape (txhash, code, raw_log, events), or null if Diana doesn't have it
+ * (yet). Asks the CometBFT RPC, then REST; throws only when neither answers.
+ */
+export async function receipt(hash) {
+  hash = hash.replace(/^0x/i, "").toUpperCase();
+  let last;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try { return await cometReceipt(hash); } catch (e) { last = e; }
+    try { return (await read("receipt", hash)).tx_response ?? null; } catch (e) { last = e; }
+  }
+  throw last;
+}
+
+export async function waitNative(hash, seconds = 150) {
+  const until = Date.now() + seconds * 1000;
+  for (let i = 0; Date.now() < until; i++) {
+    let r = null;
+    try { r = await receipt(hash); } catch { r = null; }
     if (r) {
       if (Number(r.code) !== 0) throw Error(`Native tx ${hash} failed: ${r.raw_log}`);
       return r;
     }
-    await pause(1000);
+    await pause(1500);
   }
   throw Error("Native tx still pending: " + hash);
 }
 
+// An account number never changes, so it is read once. The sequence is the account's EVM nonce
+// (cosmos/evm keeps them the same), read from the EVM RPC, which stayed fast while REST was slow.
+const accountNumbers = new Map();
 export async function accountInfo(acct) {
-  const r = await read("account", acct.qor);
-  if (r.missing) throw Error(`Account ${acct.qor} does not exist yet: fund it with test QOR first.`);
-  return r.info;
+  if (!accountNumbers.has(acct.qor)) {
+    const r = await read("account", acct.qor);
+    if (r.missing) throw Error(`Account ${acct.qor} does not exist yet: fund it with test QOR first.`);
+    accountNumbers.set(acct.qor, r.info.account_number);
+    return r.info;
+  }
+  try {
+    return { account_number: accountNumbers.get(acct.qor), sequence: String(await provider().getTransactionCount(acct.evm, "latest")) };
+  } catch {
+    return (await read("account", acct.qor)).info;
+  }
 }
 
 /**

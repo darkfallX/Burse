@@ -254,6 +254,11 @@ const baselineAddr = await step("deploy baseline", async () => {
   record("deployer: MsgOpenEVMWindow (deploy baseline)", w.txhash, { kind: "native" });
   const { hash, receipt } = await d.evmTx(A.deployer, { data: req.data, gasLimit: 1_500_000n });
   record("deploy BaselineVault (pqcVerify-only, the comparison)", hash, { kind: "evm", status: receipt.status });
+  const t = new Contract(d.FUSD, B.ABI.erc20, rpc);
+  if ((await t.balanceOf(A.deployer.evm)) < 5_000_000n) {
+    const h = await d.nativeTx(A.deployer, [d.convertMsg(A.deployer.qor, A.deployer.evm, 20_000_000n)], { gas: 800000n });
+    record("MsgConvertCoin: 20 fUSD from the bank into the deployer's ERC-20 balance", h.txhash, { kind: "native" });
+  }
   await inWindow(A.deployer, "deployer", [d.FUSD], [
     { what: "fund the baseline vault with 5 fUSD", to: d.FUSD, gasLimit: 200_000n, expect: 1, data: B.iface.erc20.encodeFunctionData("transfer", [receipt.contractAddress, 5_000_000n]) },
   ]);

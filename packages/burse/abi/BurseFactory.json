@@ -1,0 +1,394 @@
+[
+ {
+  "type": "constructor",
+  "inputs": [
+   {
+    "name": "adminModule_",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "adminModule",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "create",
+  "inputs": [
+   {
+    "name": "c",
+    "type": "tuple",
+    "internalType": "struct Config",
+    "components": [
+     {
+      "name": "token",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "registry",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "parent",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "child",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "agent",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "birthTime",
+      "type": "uint64",
+      "internalType": "uint64"
+     },
+     {
+      "name": "secondsPerYear",
+      "type": "uint64",
+      "internalType": "uint64"
+     },
+     {
+      "name": "classicalSunset",
+      "type": "uint64",
+      "internalType": "uint64"
+     },
+     {
+      "name": "purposeUntilAge",
+      "type": "uint16",
+      "internalType": "uint16"
+     },
+     {
+      "name": "revocable",
+      "type": "bool",
+      "internalType": "bool"
+     },
+     {
+      "name": "floatAccount",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "floatPerPeriod",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "stipendPerMonth",
+      "type": "uint128",
+      "internalType": "uint128"
+     },
+     {
+      "name": "stages",
+      "type": "tuple[]",
+      "internalType": "struct Stage[]",
+      "components": [
+       {
+        "name": "kind",
+        "type": "uint8",
+        "internalType": "uint8"
+       },
+       {
+        "name": "fromAge",
+        "type": "uint16",
+        "internalType": "uint16"
+       },
+       {
+        "name": "toAge",
+        "type": "uint16",
+        "internalType": "uint16"
+       },
+       {
+        "name": "periodsPerYear",
+        "type": "uint16",
+        "internalType": "uint16"
+       },
+       {
+        "name": "capPerPeriod",
+        "type": "uint128",
+        "internalType": "uint128"
+       }
+      ]
+     },
+     {
+      "name": "guardianKey",
+      "type": "tuple",
+      "internalType": "struct LastKeyState",
+      "components": [
+       {
+        "name": "commitment",
+        "type": "bytes32",
+        "internalType": "bytes32"
+       },
+       {
+        "name": "pkSeed",
+        "type": "bytes32",
+        "internalType": "bytes32"
+       },
+       {
+        "name": "generation",
+        "type": "uint32",
+        "internalType": "uint32"
+       }
+      ]
+     },
+     {
+      "name": "childKey",
+      "type": "tuple",
+      "internalType": "struct LastKeyState",
+      "components": [
+       {
+        "name": "commitment",
+        "type": "bytes32",
+        "internalType": "bytes32"
+       },
+       {
+        "name": "pkSeed",
+        "type": "bytes32",
+        "internalType": "bytes32"
+       },
+       {
+        "name": "generation",
+        "type": "uint32",
+        "internalType": "uint32"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "vault",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "implementation",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "isBurse",
+  "inputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bool",
+    "internalType": "bool"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "lastKeyVerifier",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "contract LastKeyVerifier"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "migrate",
+  "inputs": [
+   {
+    "name": "newGuardian",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "newAgent",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "newFloat",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "guardianKey",
+    "type": "tuple",
+    "internalType": "struct LastKeyState",
+    "components": [
+     {
+      "name": "commitment",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     },
+     {
+      "name": "pkSeed",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     },
+     {
+      "name": "generation",
+      "type": "uint32",
+      "internalType": "uint32"
+     }
+    ]
+   },
+   {
+    "name": "childKey",
+    "type": "tuple",
+    "internalType": "struct LastKeyState",
+    "components": [
+     {
+      "name": "commitment",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     },
+     {
+      "name": "pkSeed",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     },
+     {
+      "name": "generation",
+      "type": "uint32",
+      "internalType": "uint32"
+     }
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "vault",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "vaultCount",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "vaults",
+  "inputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "event",
+  "name": "BurseCreated",
+  "inputs": [
+   {
+    "name": "vault",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "parent",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "child",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "configHash",
+    "type": "bytes32",
+    "indexed": false,
+    "internalType": "bytes32"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "SuccessorCreated",
+  "inputs": [
+   {
+    "name": "predecessor",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "vault",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "mode",
+    "type": "uint8",
+    "indexed": false,
+    "internalType": "uint8"
+   }
+  ],
+  "anonymous": false
+ }
+]

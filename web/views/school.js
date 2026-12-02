@@ -54,7 +54,7 @@ export default async function school(app) {
   const STEPS = (forged) => [
     ["The server fills in this term and a fresh invoice number", ""],
     [forged ? "Your browser signs the on-chain fields with a key you just made up" : "Your browser signs the on-chain fields with the school's key", ""],
-    ["The details are sealed to the agent's ML-KEM-1024 key, read from chain", ""],
+    ["Your browser seals the line items to the agent's ML-KEM-1024 key, read from Diana", ""],
     ["Your browser signs the sealed envelope", ""],
     ["The agent checks it, then pays through the vault", ""],
   ];
@@ -68,25 +68,35 @@ export default async function school(app) {
     $("go").disabled = $("forge").disabled = true;
     $("progress").hidden = false;
     $("after").innerHTML = "";
-    $("p-sub").textContent = forged ? "A forgery: right fields, wrong key." : "Five steps, about fifteen seconds.";
+    $("p-sub").textContent = forged ? "A forgery: right fields, wrong key." : "Five steps, usually under a minute. Steps 2 to 4 run in this browser.";
     const list = STEPS(forged), st = ["run"];
     const set = (i, state, detail) => { st[i] = state; if (detail !== undefined) list[i][1] = detail; if (state === "done" && i + 1 < list.length) st[i + 1] = "run"; paint(list, st); };
     paint(list, st);
     $("progress").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
     try {
-      const S = await import("../lib/sign.js");
-      const prep = await post("/api/try/school/prepare", { amount, note: $("note").value });
+      const [S, E, { keccak256, toUtf8Bytes, getBytes }] = await Promise.all([import("../lib/sign.js"), import("/pkg/envelope.mjs"), import("ethers")]);
+      // The line items never leave this browser in the clear: the server only gets their hash.
+      const note = $("note").value.trim().slice(0, 60) || "School costs";
+      const units = String(Math.round(Number(amount) * 1e6));
+      const items = [{ name: note, amount: units }];
+      const itemsHash = E.itemsHashOf(items);
+      const prep = await post("/api/try/school/prepare", { amount, itemsHash });
       set(0, "done", `Term ${esc(prep.invoice.periodIndex)} · invoice ${esc(short(prep.invoice.nonce, 6))} · ${esc(fusd(prep.invoice.amount))} fUSD`);
+      if (prep.invoice.itemsHash !== itemsHash || prep.invoice.amount !== units) throw new Error("The server changed the amount or the items. Nothing was signed.");
       const digest = S.invoiceDigest(prep.invoice, prep.chainId);
       if (digest !== prep.chainDigest) throw new Error("The server's digest doesn't match the fields. Nothing was signed.");
       const key = forged ? S.forgerKey() : S.schoolKey(prep.schoolKeySeed);
       const chainSig = S.sign(key.secretKey, digest);
       set(1, "done", `Digest <code>${esc(short(digest, 10))}</code> recomputed here, then signed: a ${esc((chainSig.length - 2) / 2)}-byte ML-DSA-87 signature.`);
-      const seal = await post("/api/try/school/seal", { id: prep.id, chainSig });
-      set(2, "done", `${esc(seal.sealedBytes)} sealed bytes. Only the agent can open them.`);
-      const envSig = S.sign(key.secretKey, seal.envelopeDigest);
-      set(3, "done", `Envelope <code>${esc(short(seal.envelopeDigest, 10))}</code> signed.`);
-      const r = await post("/api/try/school/submit", { id: prep.id, envSig });
+      const sealed = E.createEnvelope({
+        type: "INVOICE", vault: prep.envelope.vault, from: prep.envelope.from, to: prep.envelope.to, expiresAt: prep.envelope.expiresAt,
+        body: { invoice: prep.invoice, chainSig }, secret: { items, pdfHash: keccak256(toUtf8Bytes(note)), note },
+        recipients: [{ mlkemPublicKey: getBytes(prep.agentKem) }],
+      });
+      set(2, "done", `${esc((sealed.seal.length - 2) / 2)} bytes sealed here. Only the agent's ML-KEM-1024 key can open them; the server never saw "${esc(note)}".`);
+      const env = E.signEnvelope(sealed, key.secretKey);
+      set(3, "done", `Envelope <code>${esc(short(E.envelopeDigest(env), 10))}</code> signed with ML-DSA-87.`);
+      const r = await post("/api/try/school/submit", { id: prep.id, env });
       if (r.paid) {
         set(4, "done", `Paid ${esc(fusd(r.amount))} fUSD to the school. The vault checked the school's and the agent's ML-DSA-87 signatures on chain first. ${r.txs.map((t) => txLink(t.hash, /Window/.test(t.what) ? "window" : "payment")).join(" ")}`);
         $("after").innerHTML = `<div class="state"><p><span class="badge ok">Paid on Diana</span> Now try the other button: the same kind of invoice, signed with a key that isn't the school's.</p></div>`;

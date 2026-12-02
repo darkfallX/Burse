@@ -12,6 +12,7 @@ interface IERC20 {
 
 interface IRegistry {
     function payoutOf(address institution) external view returns (address);
+    function kindOf(address institution) external view returns (uint8);
     function recordReceipt(address institution, uint256 amount) external;
 }
 
@@ -31,6 +32,9 @@ interface IPredecessor {
     function spentOf(uint8 stage, uint32 period) external view returns (uint256);
     function isPaid(bytes32 key) external view returns (bool);
     function playbookPaid(bytes32 key) external view returns (bool);
+    function floatDone(uint32 term) external view returns (bool);
+    function stipendDone(uint32 month) external view returns (bool);
+    function listings(address institution) external view returns (uint64 activeFrom, bool listed);
 }
 
 /// @title BurseStorage: the state, events and shared rules of a Burse vault.
@@ -43,6 +47,10 @@ abstract contract BurseStorage is PqAuth {
     uint256 internal constant REVOKE_DELAY_DAYS = 30;
     uint256 internal constant MIGRATE_DELAY_DAYS = 7;
     uint256 internal constant UNPAUSE_DELAY_DAYS = 1;
+    /// @dev A child's trust lists a handful of schools. The cap keeps every loop over the list (removal,
+    ///      and the clean-up on entering Q-Day mode) far inside a block, even if a stolen guardian key
+    ///      tries to flood it to block Q-Day mode (QCAI stage 1, the unbounded-loop finding).
+    uint256 internal constant MAX_INSTITUTIONS = 16;
     uint16 internal constant ADULT_AGE = 18;
 
     // ---------- configuration (set once) ----------
@@ -247,6 +255,16 @@ abstract contract BurseStorage is PqAuth {
         return playbookPaidKeys[key] || (predecessor != address(0) && IPredecessor(predecessor).playbookPaid(key));
     }
 
+    /// @notice Float and stipend counters follow the trust across a migration, like spentOf and isPaid,
+    ///         so a successor can't pay the same term's float or the same month's stipend twice.
+    function floatDone(uint32 term) public view returns (bool) {
+        return floatToppedUp[term] || (predecessor != address(0) && IPredecessor(predecessor).floatDone(term));
+    }
+
+    function stipendDone(uint32 month) public view returns (bool) {
+        return stipendPaid[month] || (predecessor != address(0) && IPredecessor(predecessor).stipendDone(month));
+    }
+
     function isActiveInstitution(address a) public view returns (bool) {
         Listing memory l = listings[a];
         return l.listed && block.timestamp >= l.activeFrom;
@@ -281,6 +299,12 @@ abstract contract BurseStorage is PqAuth {
         require(token.transfer(to, amount), "Token transfer failed");
     }
 
+    function _list(address institution, uint64 activeFrom) internal {
+        require(institutionList.length < MAX_INSTITUTIONS, "Too many institutions");
+        listings[institution] = Listing(activeFrom, true);
+        institutionList.push(institution);
+    }
+
     function _remove(address institution) internal {
         require(listings[institution].listed, "Not listed");
         delete listings[institution];
@@ -302,6 +326,18 @@ abstract contract BurseStorage is PqAuth {
         delete pendingRevoke;
         delete pendingMigration;
         migrationAt = 0;
+        // A school still in its waiting period is cancelled: no new listing can take effect in Q-Day mode.
+        // One pass, removing in place: everything after i has been checked, so the last entry can fill i.
+        for (uint256 i = institutionList.length; i > 0; ) {
+            --i;
+            address a = institutionList[i];
+            if (listings[a].activeFrom > block.timestamp) {
+                delete listings[a];
+                institutionList[i] = institutionList[institutionList.length - 1];
+                institutionList.pop();
+                emit InstitutionRemoved(a);
+            }
+        }
         emit ModeChanged(mode, reason);
     }
 

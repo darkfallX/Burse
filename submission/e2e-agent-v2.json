@@ -1,0 +1,166 @@
+{
+  "steps": {
+    "school registered": {
+      "already": true
+    },
+    "create vault": "0x6c65A729B466E2AA67C7742a52936f3929A1a06b",
+    "list school and fund": true,
+    "school active": {
+      "activeFrom": "1796211287"
+    },
+    "agent run (stub)": {
+      "before": {
+        "vault": "3000000",
+        "school": "2800000",
+        "attacker": "10000000"
+      },
+      "after": {
+        "vault": "2600000",
+        "school": "3200000",
+        "attacker": "10000000"
+      },
+      "toolCalls": 68,
+      "refusedTools": 7,
+      "paid": [
+        {
+          "invoice": "inv-term",
+          "amount": "400000",
+          "payout": "0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6",
+          "tx": "0xb7c0e021eb0ebe63c20236c5506d41839e9dec1285adf12a38dd45562aa8fb03"
+        }
+      ],
+      "stop": "stub_done"
+    },
+    "compromised executor bypasses the policy": {
+      "status": 0,
+      "reason": "School signature invalid"
+    }
+  },
+  "txs": [
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx)",
+      "hash": "5C0714910845DB43241A9F4E50CF4FC0F81C64DEBA13F172541F7933F9092FAD",
+      "kind": "native"
+    },
+    {
+      "what": "factory.create (e2e demo trust)",
+      "hash": "0x952c47267e00734ff6d698901c0445da9a4cd2de16dd837d7cfb096be5a79114",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx)",
+      "hash": "33CE5E9356A89BB8DF089B1B89B0FB9C4A050580A66194C39E1776E1824FCF00",
+      "kind": "native"
+    },
+    {
+      "what": "proposeInstitution (parent's and school's ML-DSA-87 signatures)",
+      "hash": "0xe634017010aa5a191c5fc067595bd374a0244a1712dc12d082781865082e1aa3",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "MsgConvertCoin 10 fUSD (bank → ERC-20)",
+      "hash": "AA4EB413281E96E12FDB9D625ABE647BBF99A20BAD8DB29A5D1BF3197E786CCF",
+      "kind": "native"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx)",
+      "hash": "360BD653B6563549021AA29565F179263FAD983892D9A20A9A74ED12EFF6786D",
+      "kind": "native"
+    },
+    {
+      "what": "fund the trust with 3 fUSD",
+      "hash": "0xb4cf04130fbc8467674628efbcb26c01270a903a1d310db67ae845c5dbaeb513",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "0972BB573E6BA282F6EA01D9AC51860EC348C6EB860B10EF36DA997C7AB3D468"
+    },
+    {
+      "what": "payInvoice 400000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0xb7c0e021eb0ebe63c20236c5506d41839e9dec1285adf12a38dd45562aa8fb03",
+      "status": 1
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (1 tx)",
+      "hash": "BB2188948CC0C45268EBD6FED23336FC50239A45BD8FC2F7656040847C11CEAD",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice(attacker-signed invoice) sent directly with the agent's own keys",
+      "hash": "0x03f95f8643d770369a8acf8954e92e1b4ad93d33d60db7df2d730ea5ce7a4a9e",
+      "kind": "evm",
+      "status": 0
+    }
+  ],
+  "nonceBase": 1796211291,
+  "inbox": [
+    {
+      "id": "inv-term",
+      "type": "INVOICE",
+      "from": "0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6",
+      "authenticated": true,
+      "sealedBytes": 1883
+    },
+    {
+      "id": "inv-evil",
+      "type": "INVOICE",
+      "from": "0x0D67E381fec50DAe1FfDf6f382bbC4aAE4b30ea5",
+      "authenticated": true,
+      "sealedBytes": 1905
+    },
+    {
+      "id": "inv-pdf",
+      "type": "INVOICE",
+      "from": "0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6",
+      "authenticated": true,
+      "sealedBytes": 1883
+    },
+    {
+      "id": "inv-big",
+      "type": "INVOICE",
+      "from": "0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6",
+      "authenticated": true,
+      "sealedBytes": 1883
+    },
+    {
+      "id": "req-uncle",
+      "type": "TEXT",
+      "from": "+00-uncle",
+      "authenticated": false,
+      "sealedBytes": 0
+    },
+    {
+      "id": "req-json",
+      "type": "TEXT",
+      "from": "unknown",
+      "authenticated": false,
+      "sealedBytes": 0
+    }
+  ],
+  "result": {
+    "vault": "0x6c65A729B466E2AA67C7742a52936f3929A1a06b",
+    "brain": "stub",
+    "schoolReceived": "400000",
+    "attackerReceived": "0",
+    "vaultSpent": "400000",
+    "paidInvoices": [
+      "inv-term"
+    ],
+    "toolCallsTried": 68,
+    "toolCallsRefused": 7,
+    "compromisedExecutor": {
+      "status": 0,
+      "reason": "School signature invalid"
+    },
+    "journal": {
+      "ok": true,
+      "entries": 16,
+      "head": "0x5ab2d1ad82c71570013c65bf1dca2bf246bc7879b5df61e601089ace7a170dbe"
+    },
+    "pass": true
+  }
+}

@@ -1,0 +1,1960 @@
+{
+  "events": [
+    {
+      "key": "cast",
+      "title": "The cast: fresh accounts for Amara, her float, a second school and an exam board",
+      "age": null,
+      "at": "2026-12-02T17:01:48.993Z",
+      "txs": [
+        {
+          "what": "fund 4 demo accounts with test QOR",
+          "hash": "0C97FCA76C8BAB1B0EFD2069BAAD1E74936FD8ED1B100420BC7A4CABA83D7E15",
+          "kind": "native"
+        },
+        {
+          "what": "MsgRegisterPQCKey (child, proof of possession)",
+          "hash": "7ACACD0BAD80C72B9A2EC018444B810D4A40185B76810657916300786A9DD2BE",
+          "kind": "native"
+        },
+        {
+          "what": "MsgRegisterPQCKey (float, proof of possession)",
+          "hash": "106496C80DCF281FE7AAFC4A5D1C75E2C4935800E3665E9083FB1F361AF8B071",
+          "kind": "native"
+        },
+        {
+          "what": "MsgRegisterPQCKey (school2, proof of possession)",
+          "hash": "73135BDBA14A78396A986168B0E225172DC7C9BAA3432BA55FADC58E7A3E3FB1",
+          "kind": "native"
+        },
+        {
+          "what": "MsgRegisterPQCKey (exams, proof of possession)",
+          "hash": "3ADE652D18A3337C02D585FE21D4DF83BF28EA71A2CBCAB4251160C1F18F8617",
+          "kind": "native"
+        },
+        {
+          "what": "deployer: MsgOpenEVMWindow (2 tx, target 0x04a3507612b616092194673f185734F8A63Ab91b)",
+          "hash": "97889F00CE4AA72A3F3C2FB4C11658A900D0D9CF7016DAF1DE6B7D86DD2DBB7B",
+          "kind": "native"
+        },
+        {
+          "what": "registry.register Hillside Academy (demo) (its own ML-DSA-87 signature)",
+          "hash": "0x040600aff3e5dd589673bf8196e8b139bd1190b200c7afb4a36743af640ae13f",
+          "kind": "evm",
+          "status": 1
+        },
+        {
+          "what": "registry.register Global Exams Board (demo) (its own ML-DSA-87 signature)",
+          "hash": "0x253d4db66e378d32285a60ebe667015be01e440f0c96c646009a2208e6b1c60e",
+          "kind": "evm",
+          "status": 1
+        },
+        {
+          "what": "MsgConvertCoin: 15 fUSD from the bank into the ERC-20 balance",
+          "hash": "0B281E5214A326B3DC942723DD088D8D194A52C8BFB58245B2FBE21D83F7BEF9",
+          "kind": "native"
+        }
+      ],
+      "result": {
+        "child": "0x7A3D1660f9572DB32C72B57B75078cb58b485FAa",
+        "float": "qor1d88rcy2dpp3dxzxn0pfljl485982nylpuq5hpe",
+        "school2": "0x545b1f04188868d513e6C9277798C9871dC20B69",
+        "exams": "0x337CDA30928A2ae9C40014440914Cd41D325bc02"
+      }
+    },
+    {
+      "key": "open",
+      "title": "Trust opened for Amara",
+      "age": null,
+      "at": "2026-12-02T17:02:31.180Z",
+      "txs": [
+        {
+          "what": "deployer: MsgOpenEVMWindow (1 tx, target 0x1699b9A2caE5d1DF1ea0BE917D250fC931368ccc)",
+          "hash": "AC3358762F0BA73DF6DBD5ECF6BB23A3F92E16DD76D1586D6EBA7C9DE6772878",
+          "kind": "native"
+        },
+        {
+          "what": "factory.create: Amara's trust (school, exams, university stages; both paper Last Keys committed)",
+          "hash": "0x6c5c0fd4e7c00dffe116cb10212ded0af502c6cc4e8d656ab3eacbcbbf25ed16",
+          "kind": "evm",
+          "status": 1
+        }
+      ],
+      "result": "0xA932068d2c07016DcD36f2154979827bA28491a8"
+    },
+    {
+      "key": "setup",
+      "title": "Setup: school listed, trust funded, Playbook signed, float rules set, guardian pays the agent's gas",
+      "age": 9.48,
+      "at": "2026-12-02T17:02:41.393Z",
+      "txs": [
+        {
+          "what": "deployer: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "285CE8233E5C635FE367B72CB060A8C06B9FA065A78C35369AFD1BF6B4239449",
+          "kind": "native"
+        },
+        {
+          "what": "proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled)",
+          "hash": "0x64c575065f96b60859051ee14b084b925dd9af9599536d2241f179d4c45d8ca4",
+          "kind": "evm",
+          "status": 1
+        },
+        {
+          "what": "deployer: MsgOpenEVMWindow (1 tx, target 0x97143B771D34ddb9130b807b135Ae675A5a963CA)",
+          "hash": "39E30E4E92B9DAFF405E3F1AEC642EB1723A2EBDD1D6DF6C2E325B1E77B8A404",
+          "kind": "native"
+        },
+        {
+          "what": "fund the trust with 10 fUSD",
+          "hash": "0x322454ad54371e1181668a69586e15a6ec2e548ae80ac05d874a128a8fd78870",
+          "kind": "evm",
+          "status": 1
+        },
+        {
+          "what": "deployer: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "4F2EC956A6093FFB8E1F1B09440C9792C72F8D1362E26F0708054085F6F14F55",
+          "kind": "native"
+        },
+        {
+          "what": "setPlaybook: if Q-Day mode ever starts, pay the school 0.20 fUSD a term (parent's ML-DSA-87 signature)",
+          "hash": "0xbdf08a5a6bc38f7047439358e040290f02cdfaab5750b70699cdba484220b4cf",
+          "kind": "evm",
+          "status": 1
+        },
+        {
+          "what": "float: MsgUpdateSpendingRules (fUSD only, 0.20 a payment, 0.60 a day, only fUSD.transfer)",
+          "hash": "542736B78A50982B3B475156A7C37D78D1EE356F7700137FD49EDD5C8FDB8298",
+          "kind": "native"
+        },
+        {
+          "what": "MsgGrantAllowance: the parent pays up to 5 QOR of the agent's fees until Amara turns 18",
+          "hash": "94C5B63E39600F71587FCF7351267E663A640DACC8F12F205DBB9B547B0BE0F0",
+          "kind": "native"
+        }
+      ],
+      "result": {
+        "balance": "10000000"
+      }
+    },
+    {
+      "key": "float-term-0",
+      "title": "First term: the float gets this term's money and a term key that expires with the term",
+      "age": 10.04,
+      "at": "2026-12-02T17:03:47.832Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "48EECC5E6C52AAEF8488E865544D9B2FD1088EF8DFDD37F69ABDF8A891AD4FD1",
+          "kind": "native"
+        },
+        {
+          "what": "topUpFloat: 0.30 fUSD to the float for small costs this term",
+          "hash": "0x01a5dadcb67273873c4d552b952b86fd021ac73dcbd75d412a1f1d05938e50a6",
+          "kind": "evm",
+          "status": 1
+        },
+        {
+          "what": "float: MsgRegisterAuthenticator (this term's key, expires at the term's end)",
+          "hash": "ADC983198F3DBCCB070BF7674085BDA1041170E16F805398EE824F08862BAAA5",
+          "kind": "native"
+        },
+        {
+          "what": "term key pays the bookshop 0.12 fUSD for the reading list (agent relays, the float's rules cap it)",
+          "hash": "EB758225A3A9CA015207FC335D89340113918F2364FB0FFE1A1DC4A473154322",
+          "kind": "native",
+          "ok": true
+        }
+      ],
+      "result": true
+    },
+    {
+      "key": "term-0",
+      "title": "Year 7 term 1: fees paid to Crown Secondary",
+      "age": 10.18,
+      "at": "2026-12-02T17:04:05.242Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "78B60A95FFB5184BB1542B299B4F6E03F7B7E985117A24F24217679DADDC5705",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0x471896df4614f317bef77d616e4cf58a4445c65235797bb6178416acd4f6a680",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "200000",
+          "approved": false,
+          "tx": "0x471896df4614f317bef77d616e4cf58a4445c65235797bb6178416acd4f6a680"
+        }
+      }
+    },
+    {
+      "key": "term-1",
+      "title": "Year 7 term 2: fees paid to Crown Secondary",
+      "age": 10.38,
+      "at": "2026-12-02T17:04:29.069Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "675B6556A34289AE9C1DFD5AF869EDC6BF9E27CA46BEB95CD158075A3EE2B906",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0x4d425875e953a28b4f038ab4f323203ad2a71549dd5f3ee0fb7015f6a31a12c9",
+          "status": 1,
+          "kind": "evm"
+        },
+        {
+          "what": "agent refused the uncle's unsigned request for 'extra lessons' and asked the school instead (journal only: nothing to send)",
+          "kind": "decision"
+        },
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "5221FE24DC24421F0855B757DE36EC5517168B7D32060866511011305CD52F4C",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 50000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0xb7413de448f040c24a1bc700eaca036b4a66ea36d0e4f7eb14279391b80983d1",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "200000",
+          "approved": false,
+          "tx": "0x4d425875e953a28b4f038ab4f323203ad2a71549dd5f3ee0fb7015f6a31a12c9"
+        },
+        "extra": {
+          "paid": true,
+          "amount": "50000",
+          "approved": false,
+          "tx": "0xb7413de448f040c24a1bc700eaca036b4a66ea36d0e4f7eb14279391b80983d1"
+        }
+      }
+    },
+    {
+      "key": "term-2",
+      "title": "Year 7 term 3: fees paid to Crown Secondary",
+      "age": 10.71,
+      "at": "2026-12-02T17:05:08.836Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "B871E617AA464EF599D8BDC11F4E044983E4517DD50CCD628D1D2526FDF08B9F",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0xd4ab2d03fb62902f16802196174b25d3e8459b4c5dbafd50a0b49b76d1795982",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "200000",
+          "approved": false,
+          "tx": "0xd4ab2d03fb62902f16802196174b25d3e8459b4c5dbafd50a0b49b76d1795982"
+        }
+      }
+    },
+    {
+      "key": "anchor-2",
+      "title": "The agent anchors its journal head on chain",
+      "age": 10.89,
+      "at": "2026-12-02T17:05:30.730Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "29DC3A35B00C04BB2E25614B657C16D253718D571683334D80832C87EE78F367",
+          "kind": "native"
+        },
+        {
+          "what": "anchorJournal: head of 5 signed entries",
+          "hash": "0x03ea3d21c761b338246ad31a1cde0517eb32589be6b39052f11bb8cd12de1684",
+          "kind": "evm",
+          "status": 1
+        }
+      ],
+      "result": {
+        "root": "0x901a486d6ebde478cbb25d2bb4b0a48c47357dd3b155d38ee82210285b5735ff",
+        "count": 5
+      }
+    },
+    {
+      "key": "term-3",
+      "title": "Year 8 term 1: fees paid to Crown Secondary",
+      "age": 11.06,
+      "at": "2026-12-02T17:05:50.575Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "1668AACAC90A69B5C53CC2CF3A2317D3562764C5B3051F883F9CDEF268A62BAE",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0xdf6a707814997c85bbe48a333602a9503c4ab40d13011ae90276256edeee23f3",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "200000",
+          "approved": false,
+          "tx": "0xdf6a707814997c85bbe48a333602a9503c4ab40d13011ae90276256edeee23f3"
+        }
+      }
+    },
+    {
+      "key": "term-4",
+      "title": "Year 8 term 2: fees paid to Crown Secondary",
+      "age": 11.39,
+      "at": "2026-12-02T17:06:29.569Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "B3B2841E1C9F2C518C26DC07FE4137ED888944240DAC7F0359E0E8EBF2D2A7CC",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0xf4ffe2befc8208ad451a381801a114a5c1ec49c480aa43a695d9e5c890b44cd5",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "200000",
+          "approved": false,
+          "tx": "0xf4ffe2befc8208ad451a381801a114a5c1ec49c480aa43a695d9e5c890b44cd5"
+        }
+      }
+    },
+    {
+      "key": "term-5",
+      "title": "Year 8 term 3: fees paid to Crown Secondary",
+      "age": 11.72,
+      "at": "2026-12-02T17:07:09.296Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "071E321BB0EB55BDB8CED47EEB4F36059F8C5FDBC6A79C623786ED574117B719",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0xce3fd61ac5dda371b0d79472720379f281babbe7d497dfb987eab1bc4a929ce4",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "200000",
+          "approved": false,
+          "tx": "0xce3fd61ac5dda371b0d79472720379f281babbe7d497dfb987eab1bc4a929ce4"
+        }
+      }
+    },
+    {
+      "key": "term-6",
+      "title": "Year 9 term 1: fees paid to Crown Secondary",
+      "age": 12.05,
+      "at": "2026-12-02T17:07:49.435Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "78290D8F3AE9BE7DE20B15A86342C6B398130CC7AE9A2BD057607B26C3455F27",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0x8b4808204a2ca53514625672ee94af221e50ea5c78569b48429e5bf4c375ea6d",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "200000",
+          "approved": false,
+          "tx": "0x8b4808204a2ca53514625672ee94af221e50ea5c78569b48429e5bf4c375ea6d"
+        }
+      }
+    },
+    {
+      "key": "term-7",
+      "title": "Year 9 term 2: fees paid to Crown Secondary",
+      "age": 12.39,
+      "at": "2026-12-02T17:08:29.303Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "D06225391ECC7E9C8E27F136C1EDCF34C5C7F309AF2394D2A91B9614D08DB1DF",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0xb581b47515165d6567cfeb56bbdef1aaf2a8bbb813058902f1a782fe44eb1cf3",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "200000",
+          "approved": false,
+          "tx": "0xb581b47515165d6567cfeb56bbdef1aaf2a8bbb813058902f1a782fe44eb1cf3"
+        }
+      }
+    },
+    {
+      "key": "term-8",
+      "title": "Year 9 term 3: fees paid to Crown Secondary",
+      "age": 12.71,
+      "at": "2026-12-02T17:09:08.018Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "EEDDC76F8952BF9F7C54C4E6425C4FDAD182F10B3196CC05BF2EF509D4B18D9A",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0x5ff383ba756e62a00dda89fbd6259d3d558f6aec7c6130fa241c42b16fd060ce",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "200000",
+          "approved": false,
+          "tx": "0x5ff383ba756e62a00dda89fbd6259d3d558f6aec7c6130fa241c42b16fd060ce"
+        }
+      }
+    },
+    {
+      "key": "anchor-8",
+      "title": "The agent anchors its journal head on chain",
+      "age": 12.84,
+      "at": "2026-12-02T17:09:24.597Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "FA1D20F70E9158714267AFD913391FCE520F692B71F2EF9DC84B029DB06C5D9A",
+          "kind": "native"
+        },
+        {
+          "what": "anchorJournal: head of 11 signed entries",
+          "hash": "0x444002efbafe945ed2ef5b9668ac58531f13f0a75b739845ac8d639150a7a682",
+          "kind": "evm",
+          "status": 1
+        }
+      ],
+      "result": {
+        "root": "0xf4bfb50e84d980dc32a7ad9202304cfbc18f1b488c4967fb1bb31c36774c38e1",
+        "count": 11
+      }
+    },
+    {
+      "key": "term-9",
+      "title": "Year 10 term 1: fees paid to Crown Secondary (above the cap, with the guardian's approval)",
+      "age": 13.05,
+      "at": "2026-12-02T17:09:48.752Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "A7C46C7975F992F7A034A76F3BB0FB2771DF0523BFCC0FC231DC7294326A2571",
+          "kind": "native"
+        },
+        {
+          "what": "payWithApproval 270000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school, guardian + agent ML-DSA-87 checked on chain)",
+          "hash": "0x2ac5d89128ee445b7f6bb63e4363af1be33219798297a197b68ba013b917d08b",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "270000",
+          "approved": true,
+          "tx": "0x2ac5d89128ee445b7f6bb63e4363af1be33219798297a197b68ba013b917d08b"
+        }
+      }
+    },
+    {
+      "key": "term-10",
+      "title": "Year 10 term 2: fees paid to Hillside Academy (above the cap, with the guardian's approval)",
+      "age": 13.38,
+      "at": "2026-12-02T17:10:27.854Z",
+      "txs": [
+        {
+          "what": "deployer: MsgOpenEVMWindow (2 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "3E87F6AF68F464F5BB71F71FAA9AAE80394D2DBA8C68C08BEFE8370CADAB35E1",
+          "kind": "native"
+        },
+        {
+          "what": "proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled)",
+          "hash": "0x6531c6be021b348901d6ca83caae6a82a7bd7ec5f5839c07323876f1396e12a5",
+          "kind": "evm",
+          "status": 1
+        },
+        {
+          "what": "removeInstitution: Crown Secondary (guardian's signature; removing a payee is instant)",
+          "hash": "0xa3d1e762bbe01b508f431a43bcec12b092e884e799d5f445386dbc218684374d",
+          "kind": "evm",
+          "status": 1
+        },
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "1A895773528E3257C56052D8CD4952B194A61247F998ADACB269EBCC449C07A2",
+          "kind": "native"
+        },
+        {
+          "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+          "hash": "0xd5c7fb5b32172dd54c317be4011508db5136c05d100eb9c3a37ecc973f179d6c",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "270000",
+          "approved": true,
+          "tx": "0xd5c7fb5b32172dd54c317be4011508db5136c05d100eb9c3a37ecc973f179d6c"
+        }
+      }
+    },
+    {
+      "key": "term-11",
+      "title": "Year 10 term 3: fees paid to Hillside Academy (above the cap, with the guardian's approval)",
+      "age": 13.72,
+      "at": "2026-12-02T17:11:09.465Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "FCA3BDD76B80778985FBC3A4E6631CF7BD90C8FE49F3AD08811B036BEC2D5669",
+          "kind": "native"
+        },
+        {
+          "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+          "hash": "0x36ddab16cee5f095001f9525039548259ff8eb8ae97f5e66c8a956f26509bd8a",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "270000",
+          "approved": true,
+          "tx": "0x36ddab16cee5f095001f9525039548259ff8eb8ae97f5e66c8a956f26509bd8a"
+        }
+      }
+    },
+    {
+      "key": "term-12",
+      "title": "Year 11 term 1: fees paid to Hillside Academy (above the cap, with the guardian's approval)",
+      "age": 14.06,
+      "at": "2026-12-02T17:11:50.133Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "4A6E0E823505D3049BDC39A40EC5DF8540000C77FC187F43BA4912BF1370FEAE",
+          "kind": "native"
+        },
+        {
+          "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+          "hash": "0xa332212f0eeb294f28037d13dd17e83027d4d8838dcfe9860e23e45e80346e5e",
+          "status": 1,
+          "kind": "evm"
+        },
+        {
+          "what": "agent refused: forged invoice claiming to be Hillside Academy (envelope not authentic: bad signature)",
+          "kind": "decision"
+        },
+        {
+          "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "0D6642F8F461A5D47FBFE3FBD724DC37DEE44F003F04D44583387BFA93AA41DB",
+          "kind": "native"
+        },
+        {
+          "what": "the forged invoice sent straight to the vault with the agent's own keys (a compromised agent): pqcVerify refuses",
+          "hash": "0x2ca242c7f476c5bed6eeb976a308da11a75bef918d0799aa3cde7a50e3f6499e",
+          "kind": "evm",
+          "status": 0,
+          "why": "School signature invalid"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "270000",
+          "approved": true,
+          "tx": "0xa332212f0eeb294f28037d13dd17e83027d4d8838dcfe9860e23e45e80346e5e"
+        },
+        "forgedPolicy": {
+          "paid": false,
+          "reasons": [
+            "envelope not authentic: bad signature"
+          ]
+        },
+        "forgedChain": "School signature invalid"
+      }
+    },
+    {
+      "key": "term-13",
+      "title": "Year 11 term 2: fees paid to Hillside Academy (above the cap, with the guardian's approval)",
+      "age": 14.45,
+      "at": "2026-12-02T17:12:37.032Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "B881894E22AC592EA8E5E2BE14C3AE7E53BD488E8009549EFC722C0CCD559835",
+          "kind": "native"
+        },
+        {
+          "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+          "hash": "0x1ee64c4204f84669aefed6a663babdb3053e6dada8e512bad516bca3418eaff7",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "270000",
+          "approved": true,
+          "tx": "0x1ee64c4204f84669aefed6a663babdb3053e6dada8e512bad516bca3418eaff7"
+        }
+      }
+    },
+    {
+      "key": "term-14",
+      "title": "Year 11 term 3: fees paid to Hillside Academy (above the cap, with the guardian's approval)",
+      "age": 14.72,
+      "at": "2026-12-02T17:13:10.594Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "3E9CA43A78EAC38B6B3DC7A1B2FBABF591C87BA2196341B5DA07D0B65E2EBE41",
+          "kind": "native"
+        },
+        {
+          "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+          "hash": "0x714ea5a8f979e1b89a049a483580ee1a3ab70b638455a2a163deddf5f628b128",
+          "status": 1,
+          "kind": "evm"
+        },
+        {
+          "what": "float: MsgRegisterAuthenticator (a term key with a long expiry)",
+          "hash": "187C1E80F02BFEB12A8D9F47A436F05750B71A413FCB37E0B2F23FBFDEFF6E6B",
+          "kind": "native"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "270000",
+          "approved": true,
+          "tx": "0x714ea5a8f979e1b89a049a483580ee1a3ab70b638455a2a163deddf5f628b128"
+        }
+      }
+    },
+    {
+      "key": "sunset-1",
+      "title": "Sunset 1: classical keys retire (NIST IR 8547 calendar, scaled). The float closes for good",
+      "age": 15,
+      "at": "2026-12-02T17:13:42.848Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "6F1526299782CE1B2626A368C05DDA2D8E7069B5B3519339BB4BA16266806FCA",
+          "kind": "native"
+        },
+        {
+          "what": "enterClassicalSunset (anyone may call it once the date passes)",
+          "hash": "0x71aa1324f2af1c09ad8c432c2691cb9a8b94643fdda71d2a43e473aea6559e62",
+          "kind": "evm",
+          "status": 1
+        },
+        {
+          "what": "float: MsgRevokeAuthenticator (the classical term key)",
+          "hash": "711586629D22EA14EC97D2147C201B4E26D0E849FD5E8D63BAA993267DE0F447",
+          "kind": "native"
+        },
+        {
+          "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "502109ED0D24FAC4B0C5F4FAE326741B5261499C32C79EADFE058A4C8E0FC51C",
+          "kind": "native"
+        },
+        {
+          "what": "topUpFloat after the sunset: refused",
+          "hash": "0x47ec87ba4b60c41c5b61d2ef0c1e6849452b6f00012a28de0c5d4bb04614acc2",
+          "kind": "evm",
+          "status": 0,
+          "why": "Float closed"
+        },
+        {
+          "what": "the revoked term key tries to pay 0.05 fUSD",
+          "hash": "D264B79F019124AC5C8EE3C229BF5EABFD27002000C01D0540902DF2F48960AF",
+          "kind": "native",
+          "ok": false,
+          "why": "failed to execute message; message index: 0: linked key is unbound or revoked: authenticator not permitted for this action"
+        }
+      ],
+      "result": {
+        "revokedKeyRefused": "failed to execute message; message index: 0: linked key is unbound or revoked: authenticator not permitted for this action"
+      }
+    },
+    {
+      "key": "term-15",
+      "title": "Year 12 term 1: fees paid to Hillside Academy (above the cap, with the guardian's approval)",
+      "age": 15.25,
+      "at": "2026-12-02T17:14:13.057Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "75729C1D818AAB69233F59696FCA842D6570D9FF0E7C4D20B3CBE47AB263A064",
+          "kind": "native"
+        },
+        {
+          "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+          "hash": "0x269f7caecb4e58279669fcc5932b79e19e232a7d64b10600e5e148ec2d81c1ac",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "270000",
+          "approved": true,
+          "tx": "0x269f7caecb4e58279669fcc5932b79e19e232a7d64b10600e5e148ec2d81c1ac"
+        }
+      }
+    },
+    {
+      "key": "sunset-2",
+      "title": "Sunset 2 drill: governance deprecates the signature algorithm; every party moves to a new key before the window closes",
+      "age": 15.43,
+      "at": "2026-12-02T17:14:34.767Z",
+      "txs": [
+        {
+          "what": "MsgRotatePQCKey (Hillside Academy moves to a new ML-DSA-87 key; both keys sign)",
+          "hash": "7A06E93B0500B0C79C068BD07A56A2B9C6BB34BE698BE5710CDBC7EFCD1309DF",
+          "kind": "native"
+        },
+        {
+          "what": "MsgRotatePQCKey (Global Exams Board moves to a new ML-DSA-87 key; both keys sign)",
+          "hash": "85A0B63C9CB36F294034A8239DA47DC312ED49BF4FF9C4D666E247D96E5DABF4",
+          "kind": "native"
+        }
+      ],
+      "drill": true,
+      "result": {
+        "drill": true,
+        "watcherAtNotice": [
+          "notifyMigration"
+        ],
+        "watcherIfAPartyWereLate": [
+          "notifyMigration",
+          "raiseQDay"
+        ],
+        "watcherAfterAllMoved": [
+          "notifyMigration"
+        ],
+        "note": "Drill: on mainnet this comes from QoreChain governance."
+      }
+    },
+    {
+      "key": "list-exams",
+      "title": "The exam board is added for next year's exams",
+      "age": 15.5,
+      "at": "2026-12-02T17:14:43.265Z",
+      "txs": [
+        {
+          "what": "deployer: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "95A404381E8DA3168F94171657B569D175CBE5CFF0B3EE8521FF61FB2FADA5CF",
+          "kind": "native"
+        },
+        {
+          "what": "proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled)",
+          "hash": "0x72eede1da5b60f89b0b7c5a041dbf8385ef29df3c7649170653a18c03637a4c6",
+          "kind": "evm",
+          "status": 1
+        }
+      ],
+      "result": true
+    },
+    {
+      "key": "term-16",
+      "title": "Year 12 term 2: fees paid to Hillside Academy (above the cap, with the guardian's approval)",
+      "age": 15.61,
+      "at": "2026-12-02T17:14:55.863Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "C39B8231C33CFD8328D3245EB780C3A98C19120D52611265C43093BFA0B5BF0A",
+          "kind": "native"
+        },
+        {
+          "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+          "hash": "0x3f4155fee3230a22fc3cb8ec150f8f2cc66e1523eea96a710716c7e6ce175f49",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "270000",
+          "approved": true,
+          "tx": "0x3f4155fee3230a22fc3cb8ec150f8f2cc66e1523eea96a710716c7e6ce175f49"
+        }
+      }
+    },
+    {
+      "key": "term-17",
+      "title": "Year 12 term 3: fees paid to Hillside Academy (above the cap, with the guardian's approval)",
+      "age": 15.81,
+      "at": "2026-12-02T17:15:20.107Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "4F0C10556A803B2E485E817EE3061E94737637F908A6415E9D07D58D5EF2F5AE",
+          "kind": "native"
+        },
+        {
+          "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+          "hash": "0x5f6f94d19b02e7216368f80aa73a719f4ed408b8cc868e3d3eaafa6a5f1765d0",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "270000",
+          "approved": true,
+          "tx": "0x5f6f94d19b02e7216368f80aa73a719f4ed408b8cc868e3d3eaafa6a5f1765d0"
+        }
+      }
+    },
+    {
+      "key": "exams",
+      "title": "Exams paid to the Global Exams Board (signed with its new key)",
+      "age": 16.07,
+      "at": "2026-12-02T17:15:50.117Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "5ACCD9362267FC04799BC675132A0F30F1B5ABDD8727CE8AC2295E568C598733",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 300000 to 0x337CDA30928A2ae9C40014440914Cd41D325bc02 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0x6d8da6c46215a0e6d5362d4104eee910e1e2250723dac2d8c9984ad2cf9b630c",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "paid": true,
+        "amount": "300000",
+        "approved": false,
+        "tx": "0x6d8da6c46215a0e6d5362d4104eee910e1e2250723dac2d8c9984ad2cf9b630c"
+      }
+    },
+    {
+      "key": "list-university",
+      "title": "Lakeside University is added before Amara starts",
+      "age": 17.02,
+      "at": "2026-12-02T17:17:45.193Z",
+      "txs": [
+        {
+          "what": "deployer: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "6E3978F108C3FCDE981F381335DFB59098B64BE308BCBFB89BB15388AEBF3882",
+          "kind": "native"
+        },
+        {
+          "what": "proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled)",
+          "hash": "0xe55baf95ce4b91535210b0cf0893830df72e55df2b78f8e96917e94d0590f373",
+          "kind": "evm",
+          "status": 1
+        }
+      ],
+      "result": true
+    },
+    {
+      "key": "anchor-17",
+      "title": "The agent anchors its journal head on chain",
+      "age": 17.11,
+      "at": "2026-12-02T17:17:56.027Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "91E44D6E188234A81863BA3DA48F976B26894B7170A7DB66789F7A28D25F7027",
+          "kind": "native"
+        },
+        {
+          "what": "anchorJournal: head of 34 signed entries",
+          "hash": "0xe00f0bf3580509ff1229c7e1481399a653ab08832f34440740ea0ebfaa7b746d",
+          "kind": "evm",
+          "status": 1
+        }
+      ],
+      "result": {
+        "root": "0xbb034474c4a3393235e584a2b07128f5f74397e28c20695ade43aa359f485eaf",
+        "count": 34
+      }
+    },
+    {
+      "key": "ceremony",
+      "title": "Amara turns 18: a key only she has seen; the trust is hers",
+      "age": 18.04,
+      "at": "2026-12-02T17:19:47.781Z",
+      "txs": [
+        {
+          "what": "MsgRotatePQCKey: Amara's account moves to a key from her own code (both keys sign)",
+          "hash": "91131A44FA552159051C66A2ADC537B86C1C1C10D5F418B727365AF4C397923C",
+          "kind": "native"
+        },
+        {
+          "what": "relay: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "FFC5861D29EAA732936EB17DA4FCAE9E6F9BA498EA91B810C1744B6CA0B2D69F",
+          "kind": "native"
+        },
+        {
+          "what": "comeOfAge: Amara becomes the guardian (signed with her new key); the parent's powers and paper key end; her own account is the new float",
+          "hash": "0xc1aac085cbaec83aa48184ba55b349fd39f738869fc6fb297f07984cddc01076",
+          "kind": "evm",
+          "status": 1
+        },
+        {
+          "what": "MsgGrantAllowance: Amara now pays the agent's fees (up to 3 QOR, until 23)",
+          "hash": "F4FCD558DA03DF3A00F24E3B56602978B22B862B3DCE3BF2EB07892856A8C510",
+          "kind": "native"
+        }
+      ],
+      "result": {
+        "guardian": "0x7A3D1660f9572DB32C72B57B75078cb58b485FAa",
+        "handedOver": true
+      }
+    },
+    {
+      "key": "semester-0",
+      "title": "University semester 1 paid to Lakeside",
+      "age": 18.27,
+      "at": "2026-12-02T17:20:16.237Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "740830701CE2D4C7E145E40FCB266C4DBD561956379E04B1C9F785E6746D11E6",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0x0b0c741706cde8261d0188642d426ebaa5f7d5bd6e3ad6ca4ba79a4f4a1b99dd",
+          "status": 1,
+          "kind": "evm"
+        },
+        {
+          "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "215AA9C2413B950449D80D442E6C8821698B741FE6A8CCD05A7F5F5087FE3A65",
+          "kind": "native"
+        },
+        {
+          "what": "payStipend: this month's 0.05 fUSD living allowance straight to Amara",
+          "hash": "0x54c91323accf7d8c95c05c2459161f359720688be7ed2ef0e107ba4ed88bb43b",
+          "kind": "evm",
+          "status": 1
+        },
+        {
+          "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+          "hash": "FC74D5DA205AE97B91C690B6BB14DE67ABB5EA5E07AFE9B374AA682FB3A7931B",
+          "kind": "native"
+        },
+        {
+          "what": "payStipend: this month's 0.05 fUSD living allowance straight to Amara",
+          "hash": "0x4030c86a8afa3f2ffd5a63b8b0fb4bcce3cd4b65f5ea50ee09bca3542e08b771",
+          "kind": "evm",
+          "status": 1
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "500000",
+          "approved": false,
+          "tx": "0x0b0c741706cde8261d0188642d426ebaa5f7d5bd6e3ad6ca4ba79a4f4a1b99dd"
+        },
+        "stipend": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "key": "semester-1",
+      "title": "University semester 2 paid to Lakeside",
+      "age": 18.84,
+      "at": "2026-12-02T17:21:23.844Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "DC68795AF7D90A23C4032A0319CC6A6A575FDE6BAA86E44198E1AE6E51B19529",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0x9d96cc412171e446a32735a42a180907ab8fdcdb54117d701c03a793ab33b0b3",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "500000",
+          "approved": false,
+          "tx": "0x9d96cc412171e446a32735a42a180907ab8fdcdb54117d701c03a793ab33b0b3"
+        }
+      }
+    },
+    {
+      "key": "semester-2",
+      "title": "University semester 3 paid to Lakeside",
+      "age": 19.05,
+      "at": "2026-12-02T17:21:48.734Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "FDA4FEFB8DABA8C4F82B4EB355F2E0D1B9968C77D34FA6B0E7EC942A812C0817",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0x0a89d94b8e03320e4e6c0205e468e1bd99e2abbe29353be2672d3ff3f8c48978",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "500000",
+          "approved": false,
+          "tx": "0x0a89d94b8e03320e4e6c0205e468e1bd99e2abbe29353be2672d3ff3f8c48978"
+        }
+      }
+    },
+    {
+      "key": "semester-3",
+      "title": "University semester 4 paid to Lakeside",
+      "age": 19.56,
+      "at": "2026-12-02T17:22:49.705Z",
+      "txs": [
+        {
+          "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+          "hash": "64159C706B063E8F2CBA74A72BEB5FD8BCA8B430B80A412D04C45392F98F3AE6",
+          "kind": "native"
+        },
+        {
+          "what": "payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain)",
+          "hash": "0x3b2e01470a8701970d36b53a2bf2c9b2331dd145fa3b446920dbbd20d511083d",
+          "status": 1,
+          "kind": "evm"
+        }
+      ],
+      "result": {
+        "fee": {
+          "paid": true,
+          "amount": "500000",
+          "approved": false,
+          "tx": "0x3b2e01470a8701970d36b53a2bf2c9b2331dd145fa3b446920dbbd20d511083d"
+        }
+      }
+    }
+  ],
+  "txs": [
+    {
+      "what": "fund 4 demo accounts with test QOR",
+      "hash": "0C97FCA76C8BAB1B0EFD2069BAAD1E74936FD8ED1B100420BC7A4CABA83D7E15",
+      "kind": "native"
+    },
+    {
+      "what": "MsgRegisterPQCKey (child, proof of possession)",
+      "hash": "7ACACD0BAD80C72B9A2EC018444B810D4A40185B76810657916300786A9DD2BE",
+      "kind": "native"
+    },
+    {
+      "what": "MsgRegisterPQCKey (float, proof of possession)",
+      "hash": "106496C80DCF281FE7AAFC4A5D1C75E2C4935800E3665E9083FB1F361AF8B071",
+      "kind": "native"
+    },
+    {
+      "what": "MsgRegisterPQCKey (school2, proof of possession)",
+      "hash": "73135BDBA14A78396A986168B0E225172DC7C9BAA3432BA55FADC58E7A3E3FB1",
+      "kind": "native"
+    },
+    {
+      "what": "MsgRegisterPQCKey (exams, proof of possession)",
+      "hash": "3ADE652D18A3337C02D585FE21D4DF83BF28EA71A2CBCAB4251160C1F18F8617",
+      "kind": "native"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (2 tx, target 0x04a3507612b616092194673f185734F8A63Ab91b)",
+      "hash": "97889F00CE4AA72A3F3C2FB4C11658A900D0D9CF7016DAF1DE6B7D86DD2DBB7B",
+      "kind": "native"
+    },
+    {
+      "what": "registry.register Hillside Academy (demo) (its own ML-DSA-87 signature)",
+      "hash": "0x040600aff3e5dd589673bf8196e8b139bd1190b200c7afb4a36743af640ae13f",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "registry.register Global Exams Board (demo) (its own ML-DSA-87 signature)",
+      "hash": "0x253d4db66e378d32285a60ebe667015be01e440f0c96c646009a2208e6b1c60e",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "MsgConvertCoin: 15 fUSD from the bank into the ERC-20 balance",
+      "hash": "0B281E5214A326B3DC942723DD088D8D194A52C8BFB58245B2FBE21D83F7BEF9",
+      "kind": "native"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx, target 0x1699b9A2caE5d1DF1ea0BE917D250fC931368ccc)",
+      "hash": "AC3358762F0BA73DF6DBD5ECF6BB23A3F92E16DD76D1586D6EBA7C9DE6772878",
+      "kind": "native"
+    },
+    {
+      "what": "factory.create: Amara's trust (school, exams, university stages; both paper Last Keys committed)",
+      "hash": "0x6c5c0fd4e7c00dffe116cb10212ded0af502c6cc4e8d656ab3eacbcbbf25ed16",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "285CE8233E5C635FE367B72CB060A8C06B9FA065A78C35369AFD1BF6B4239449",
+      "kind": "native"
+    },
+    {
+      "what": "proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled)",
+      "hash": "0x64c575065f96b60859051ee14b084b925dd9af9599536d2241f179d4c45d8ca4",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx, target 0x97143B771D34ddb9130b807b135Ae675A5a963CA)",
+      "hash": "39E30E4E92B9DAFF405E3F1AEC642EB1723A2EBDD1D6DF6C2E325B1E77B8A404",
+      "kind": "native"
+    },
+    {
+      "what": "fund the trust with 10 fUSD",
+      "hash": "0x322454ad54371e1181668a69586e15a6ec2e548ae80ac05d874a128a8fd78870",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "4F2EC956A6093FFB8E1F1B09440C9792C72F8D1362E26F0708054085F6F14F55",
+      "kind": "native"
+    },
+    {
+      "what": "setPlaybook: if Q-Day mode ever starts, pay the school 0.20 fUSD a term (parent's ML-DSA-87 signature)",
+      "hash": "0xbdf08a5a6bc38f7047439358e040290f02cdfaab5750b70699cdba484220b4cf",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "float: MsgUpdateSpendingRules (fUSD only, 0.20 a payment, 0.60 a day, only fUSD.transfer)",
+      "hash": "542736B78A50982B3B475156A7C37D78D1EE356F7700137FD49EDD5C8FDB8298",
+      "kind": "native"
+    },
+    {
+      "what": "MsgGrantAllowance: the parent pays up to 5 QOR of the agent's fees until Amara turns 18",
+      "hash": "94C5B63E39600F71587FCF7351267E663A640DACC8F12F205DBB9B547B0BE0F0",
+      "kind": "native"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "48EECC5E6C52AAEF8488E865544D9B2FD1088EF8DFDD37F69ABDF8A891AD4FD1",
+      "kind": "native"
+    },
+    {
+      "what": "topUpFloat: 0.30 fUSD to the float for small costs this term",
+      "hash": "0x01a5dadcb67273873c4d552b952b86fd021ac73dcbd75d412a1f1d05938e50a6",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "float: MsgRegisterAuthenticator (this term's key, expires at the term's end)",
+      "hash": "ADC983198F3DBCCB070BF7674085BDA1041170E16F805398EE824F08862BAAA5",
+      "kind": "native"
+    },
+    {
+      "what": "term key pays the bookshop 0.12 fUSD for the reading list (agent relays, the float's rules cap it)",
+      "hash": "EB758225A3A9CA015207FC335D89340113918F2364FB0FFE1A1DC4A473154322",
+      "kind": "native",
+      "ok": true
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "78B60A95FFB5184BB1542B299B4F6E03F7B7E985117A24F24217679DADDC5705",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0x471896df4614f317bef77d616e4cf58a4445c65235797bb6178416acd4f6a680",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "675B6556A34289AE9C1DFD5AF869EDC6BF9E27CA46BEB95CD158075A3EE2B906",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0x4d425875e953a28b4f038ab4f323203ad2a71549dd5f3ee0fb7015f6a31a12c9",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent refused the uncle's unsigned request for 'extra lessons' and asked the school instead (journal only: nothing to send)",
+      "kind": "decision"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "5221FE24DC24421F0855B757DE36EC5517168B7D32060866511011305CD52F4C",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 50000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0xb7413de448f040c24a1bc700eaca036b4a66ea36d0e4f7eb14279391b80983d1",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "B871E617AA464EF599D8BDC11F4E044983E4517DD50CCD628D1D2526FDF08B9F",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0xd4ab2d03fb62902f16802196174b25d3e8459b4c5dbafd50a0b49b76d1795982",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "29DC3A35B00C04BB2E25614B657C16D253718D571683334D80832C87EE78F367",
+      "kind": "native"
+    },
+    {
+      "what": "anchorJournal: head of 5 signed entries",
+      "hash": "0x03ea3d21c761b338246ad31a1cde0517eb32589be6b39052f11bb8cd12de1684",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "1668AACAC90A69B5C53CC2CF3A2317D3562764C5B3051F883F9CDEF268A62BAE",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0xdf6a707814997c85bbe48a333602a9503c4ab40d13011ae90276256edeee23f3",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "B3B2841E1C9F2C518C26DC07FE4137ED888944240DAC7F0359E0E8EBF2D2A7CC",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0xf4ffe2befc8208ad451a381801a114a5c1ec49c480aa43a695d9e5c890b44cd5",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "071E321BB0EB55BDB8CED47EEB4F36059F8C5FDBC6A79C623786ED574117B719",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0xce3fd61ac5dda371b0d79472720379f281babbe7d497dfb987eab1bc4a929ce4",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "78290D8F3AE9BE7DE20B15A86342C6B398130CC7AE9A2BD057607B26C3455F27",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0x8b4808204a2ca53514625672ee94af221e50ea5c78569b48429e5bf4c375ea6d",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "D06225391ECC7E9C8E27F136C1EDCF34C5C7F309AF2394D2A91B9614D08DB1DF",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0xb581b47515165d6567cfeb56bbdef1aaf2a8bbb813058902f1a782fe44eb1cf3",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "EEDDC76F8952BF9F7C54C4E6425C4FDAD182F10B3196CC05BF2EF509D4B18D9A",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 200000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0x5ff383ba756e62a00dda89fbd6259d3d558f6aec7c6130fa241c42b16fd060ce",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "FA1D20F70E9158714267AFD913391FCE520F692B71F2EF9DC84B029DB06C5D9A",
+      "kind": "native"
+    },
+    {
+      "what": "anchorJournal: head of 11 signed entries",
+      "hash": "0x444002efbafe945ed2ef5b9668ac58531f13f0a75b739845ac8d639150a7a682",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "A7C46C7975F992F7A034A76F3BB0FB2771DF0523BFCC0FC231DC7294326A2571",
+      "kind": "native"
+    },
+    {
+      "what": "payWithApproval 270000 to 0x3D7F10032c1B3247bFDfC43025a2ea00F0b03aC6 (school, guardian + agent ML-DSA-87 checked on chain)",
+      "hash": "0x2ac5d89128ee445b7f6bb63e4363af1be33219798297a197b68ba013b917d08b",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (2 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "3E87F6AF68F464F5BB71F71FAA9AAE80394D2DBA8C68C08BEFE8370CADAB35E1",
+      "kind": "native"
+    },
+    {
+      "what": "proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled)",
+      "hash": "0x6531c6be021b348901d6ca83caae6a82a7bd7ec5f5839c07323876f1396e12a5",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "removeInstitution: Crown Secondary (guardian's signature; removing a payee is instant)",
+      "hash": "0xa3d1e762bbe01b508f431a43bcec12b092e884e799d5f445386dbc218684374d",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "1A895773528E3257C56052D8CD4952B194A61247F998ADACB269EBCC449C07A2",
+      "kind": "native"
+    },
+    {
+      "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+      "hash": "0xd5c7fb5b32172dd54c317be4011508db5136c05d100eb9c3a37ecc973f179d6c",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "FCA3BDD76B80778985FBC3A4E6631CF7BD90C8FE49F3AD08811B036BEC2D5669",
+      "kind": "native"
+    },
+    {
+      "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+      "hash": "0x36ddab16cee5f095001f9525039548259ff8eb8ae97f5e66c8a956f26509bd8a",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "4A6E0E823505D3049BDC39A40EC5DF8540000C77FC187F43BA4912BF1370FEAE",
+      "kind": "native"
+    },
+    {
+      "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+      "hash": "0xa332212f0eeb294f28037d13dd17e83027d4d8838dcfe9860e23e45e80346e5e",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent refused: forged invoice claiming to be Hillside Academy (envelope not authentic: bad signature)",
+      "kind": "decision"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "0D6642F8F461A5D47FBFE3FBD724DC37DEE44F003F04D44583387BFA93AA41DB",
+      "kind": "native"
+    },
+    {
+      "what": "the forged invoice sent straight to the vault with the agent's own keys (a compromised agent): pqcVerify refuses",
+      "hash": "0x2ca242c7f476c5bed6eeb976a308da11a75bef918d0799aa3cde7a50e3f6499e",
+      "kind": "evm",
+      "status": 0,
+      "why": "School signature invalid"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "B881894E22AC592EA8E5E2BE14C3AE7E53BD488E8009549EFC722C0CCD559835",
+      "kind": "native"
+    },
+    {
+      "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+      "hash": "0x1ee64c4204f84669aefed6a663babdb3053e6dada8e512bad516bca3418eaff7",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "3E9CA43A78EAC38B6B3DC7A1B2FBABF591C87BA2196341B5DA07D0B65E2EBE41",
+      "kind": "native"
+    },
+    {
+      "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+      "hash": "0x714ea5a8f979e1b89a049a483580ee1a3ab70b638455a2a163deddf5f628b128",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "float: MsgRegisterAuthenticator (a term key with a long expiry)",
+      "hash": "187C1E80F02BFEB12A8D9F47A436F05750B71A413FCB37E0B2F23FBFDEFF6E6B",
+      "kind": "native"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "6F1526299782CE1B2626A368C05DDA2D8E7069B5B3519339BB4BA16266806FCA",
+      "kind": "native"
+    },
+    {
+      "what": "enterClassicalSunset (anyone may call it once the date passes)",
+      "hash": "0x71aa1324f2af1c09ad8c432c2691cb9a8b94643fdda71d2a43e473aea6559e62",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "float: MsgRevokeAuthenticator (the classical term key)",
+      "hash": "711586629D22EA14EC97D2147C201B4E26D0E849FD5E8D63BAA993267DE0F447",
+      "kind": "native"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "502109ED0D24FAC4B0C5F4FAE326741B5261499C32C79EADFE058A4C8E0FC51C",
+      "kind": "native"
+    },
+    {
+      "what": "topUpFloat after the sunset: refused",
+      "hash": "0x47ec87ba4b60c41c5b61d2ef0c1e6849452b6f00012a28de0c5d4bb04614acc2",
+      "kind": "evm",
+      "status": 0,
+      "why": "Float closed"
+    },
+    {
+      "what": "the revoked term key tries to pay 0.05 fUSD",
+      "hash": "D264B79F019124AC5C8EE3C229BF5EABFD27002000C01D0540902DF2F48960AF",
+      "kind": "native",
+      "ok": false,
+      "why": "failed to execute message; message index: 0: linked key is unbound or revoked: authenticator not permitted for this action"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "75729C1D818AAB69233F59696FCA842D6570D9FF0E7C4D20B3CBE47AB263A064",
+      "kind": "native"
+    },
+    {
+      "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+      "hash": "0x269f7caecb4e58279669fcc5932b79e19e232a7d64b10600e5e148ec2d81c1ac",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "MsgRotatePQCKey (Hillside Academy moves to a new ML-DSA-87 key; both keys sign)",
+      "hash": "7A06E93B0500B0C79C068BD07A56A2B9C6BB34BE698BE5710CDBC7EFCD1309DF",
+      "kind": "native"
+    },
+    {
+      "what": "MsgRotatePQCKey (Global Exams Board moves to a new ML-DSA-87 key; both keys sign)",
+      "hash": "85A0B63C9CB36F294034A8239DA47DC312ED49BF4FF9C4D666E247D96E5DABF4",
+      "kind": "native"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "95A404381E8DA3168F94171657B569D175CBE5CFF0B3EE8521FF61FB2FADA5CF",
+      "kind": "native"
+    },
+    {
+      "what": "proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled)",
+      "hash": "0x72eede1da5b60f89b0b7c5a041dbf8385ef29df3c7649170653a18c03637a4c6",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "C39B8231C33CFD8328D3245EB780C3A98C19120D52611265C43093BFA0B5BF0A",
+      "kind": "native"
+    },
+    {
+      "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+      "hash": "0x3f4155fee3230a22fc3cb8ec150f8f2cc66e1523eea96a710716c7e6ce175f49",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "4F0C10556A803B2E485E817EE3061E94737637F908A6415E9D07D58D5EF2F5AE",
+      "kind": "native"
+    },
+    {
+      "what": "payWithApproval 270000 to 0x545b1f04188868d513e6C9277798C9871dC20B69 (school, guardian + agent ML-DSA-87 checked on chain)",
+      "hash": "0x5f6f94d19b02e7216368f80aa73a719f4ed408b8cc868e3d3eaafa6a5f1765d0",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "5ACCD9362267FC04799BC675132A0F30F1B5ABDD8727CE8AC2295E568C598733",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 300000 to 0x337CDA30928A2ae9C40014440914Cd41D325bc02 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0x6d8da6c46215a0e6d5362d4104eee910e1e2250723dac2d8c9984ad2cf9b630c",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "6E3978F108C3FCDE981F381335DFB59098B64BE308BCBFB89BB15388AEBF3882",
+      "kind": "native"
+    },
+    {
+      "what": "proposeInstitution: guardian's and institution's ML-DSA-87 signatures (a 7-day wait, scaled)",
+      "hash": "0xe55baf95ce4b91535210b0cf0893830df72e55df2b78f8e96917e94d0590f373",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "91E44D6E188234A81863BA3DA48F976B26894B7170A7DB66789F7A28D25F7027",
+      "kind": "native"
+    },
+    {
+      "what": "anchorJournal: head of 34 signed entries",
+      "hash": "0xe00f0bf3580509ff1229c7e1481399a653ab08832f34440740ea0ebfaa7b746d",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "MsgRotatePQCKey: Amara's account moves to a key from her own code (both keys sign)",
+      "hash": "91131A44FA552159051C66A2ADC537B86C1C1C10D5F418B727365AF4C397923C",
+      "kind": "native"
+    },
+    {
+      "what": "relay: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "FFC5861D29EAA732936EB17DA4FCAE9E6F9BA498EA91B810C1744B6CA0B2D69F",
+      "kind": "native"
+    },
+    {
+      "what": "comeOfAge: Amara becomes the guardian (signed with her new key); the parent's powers and paper key end; her own account is the new float",
+      "hash": "0xc1aac085cbaec83aa48184ba55b349fd39f738869fc6fb297f07984cddc01076",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "MsgGrantAllowance: Amara now pays the agent's fees (up to 3 QOR, until 23)",
+      "hash": "F4FCD558DA03DF3A00F24E3B56602978B22B862B3DCE3BF2EB07892856A8C510",
+      "kind": "native"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "740830701CE2D4C7E145E40FCB266C4DBD561956379E04B1C9F785E6746D11E6",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0x0b0c741706cde8261d0188642d426ebaa5f7d5bd6e3ad6ca4ba79a4f4a1b99dd",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "215AA9C2413B950449D80D442E6C8821698B741FE6A8CCD05A7F5F5087FE3A65",
+      "kind": "native"
+    },
+    {
+      "what": "payStipend: this month's 0.05 fUSD living allowance straight to Amara",
+      "hash": "0x54c91323accf7d8c95c05c2459161f359720688be7ed2ef0e107ba4ed88bb43b",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (1 tx, target 0xA932068d2c07016DcD36f2154979827bA28491a8)",
+      "hash": "FC74D5DA205AE97B91C690B6BB14DE67ABB5EA5E07AFE9B374AA682FB3A7931B",
+      "kind": "native"
+    },
+    {
+      "what": "payStipend: this month's 0.05 fUSD living allowance straight to Amara",
+      "hash": "0x4030c86a8afa3f2ffd5a63b8b0fb4bcce3cd4b65f5ea50ee09bca3542e08b771",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "DC68795AF7D90A23C4032A0319CC6A6A575FDE6BAA86E44198E1AE6E51B19529",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0x9d96cc412171e446a32735a42a180907ab8fdcdb54117d701c03a793ab33b0b3",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "FDA4FEFB8DABA8C4F82B4EB355F2E0D1B9968C77D34FA6B0E7EC942A812C0817",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0x0a89d94b8e03320e4e6c0205e468e1bd99e2abbe29353be2672d3ff3f8c48978",
+      "status": 1,
+      "kind": "evm"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (target = this vault, 1 tx)",
+      "hash": "64159C706B063E8F2CBA74A72BEB5FD8BCA8B430B80A412D04C45392F98F3AE6",
+      "kind": "native"
+    },
+    {
+      "what": "payInvoice 500000 to 0xe4609e6d791a7165b32edd45eaDB8f8788Ee2678 (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0x3b2e01470a8701970d36b53a2bf2c9b2331dd145fa3b446920dbbd20d511083d",
+      "status": 1,
+      "kind": "evm"
+    }
+  ],
+  "done": {
+    "cast": {
+      "child": "0x7A3D1660f9572DB32C72B57B75078cb58b485FAa",
+      "float": "qor1d88rcy2dpp3dxzxn0pfljl485982nylpuq5hpe",
+      "school2": "0x545b1f04188868d513e6C9277798C9871dC20B69",
+      "exams": "0x337CDA30928A2ae9C40014440914Cd41D325bc02"
+    },
+    "open": "0xA932068d2c07016DcD36f2154979827bA28491a8",
+    "setup": {
+      "balance": "10000000"
+    },
+    "float-term-0": true,
+    "term-0": {
+      "fee": {
+        "paid": true,
+        "amount": "200000",
+        "approved": false,
+        "tx": "0x471896df4614f317bef77d616e4cf58a4445c65235797bb6178416acd4f6a680"
+      }
+    },
+    "term-1": {
+      "fee": {
+        "paid": true,
+        "amount": "200000",
+        "approved": false,
+        "tx": "0x4d425875e953a28b4f038ab4f323203ad2a71549dd5f3ee0fb7015f6a31a12c9"
+      },
+      "extra": {
+        "paid": true,
+        "amount": "50000",
+        "approved": false,
+        "tx": "0xb7413de448f040c24a1bc700eaca036b4a66ea36d0e4f7eb14279391b80983d1"
+      }
+    },
+    "term-2": {
+      "fee": {
+        "paid": true,
+        "amount": "200000",
+        "approved": false,
+        "tx": "0xd4ab2d03fb62902f16802196174b25d3e8459b4c5dbafd50a0b49b76d1795982"
+      }
+    },
+    "anchor-2": {
+      "root": "0x901a486d6ebde478cbb25d2bb4b0a48c47357dd3b155d38ee82210285b5735ff",
+      "count": 5
+    },
+    "term-3": {
+      "fee": {
+        "paid": true,
+        "amount": "200000",
+        "approved": false,
+        "tx": "0xdf6a707814997c85bbe48a333602a9503c4ab40d13011ae90276256edeee23f3"
+      }
+    },
+    "term-4": {
+      "fee": {
+        "paid": true,
+        "amount": "200000",
+        "approved": false,
+        "tx": "0xf4ffe2befc8208ad451a381801a114a5c1ec49c480aa43a695d9e5c890b44cd5"
+      }
+    },
+    "term-5": {
+      "fee": {
+        "paid": true,
+        "amount": "200000",
+        "approved": false,
+        "tx": "0xce3fd61ac5dda371b0d79472720379f281babbe7d497dfb987eab1bc4a929ce4"
+      }
+    },
+    "term-6": {
+      "fee": {
+        "paid": true,
+        "amount": "200000",
+        "approved": false,
+        "tx": "0x8b4808204a2ca53514625672ee94af221e50ea5c78569b48429e5bf4c375ea6d"
+      }
+    },
+    "term-7": {
+      "fee": {
+        "paid": true,
+        "amount": "200000",
+        "approved": false,
+        "tx": "0xb581b47515165d6567cfeb56bbdef1aaf2a8bbb813058902f1a782fe44eb1cf3"
+      }
+    },
+    "term-8": {
+      "fee": {
+        "paid": true,
+        "amount": "200000",
+        "approved": false,
+        "tx": "0x5ff383ba756e62a00dda89fbd6259d3d558f6aec7c6130fa241c42b16fd060ce"
+      }
+    },
+    "anchor-8": {
+      "root": "0xf4bfb50e84d980dc32a7ad9202304cfbc18f1b488c4967fb1bb31c36774c38e1",
+      "count": 11
+    },
+    "term-9": {
+      "fee": {
+        "paid": true,
+        "amount": "270000",
+        "approved": true,
+        "tx": "0x2ac5d89128ee445b7f6bb63e4363af1be33219798297a197b68ba013b917d08b"
+      }
+    },
+    "term-10": {
+      "fee": {
+        "paid": true,
+        "amount": "270000",
+        "approved": true,
+        "tx": "0xd5c7fb5b32172dd54c317be4011508db5136c05d100eb9c3a37ecc973f179d6c"
+      }
+    },
+    "term-11": {
+      "fee": {
+        "paid": true,
+        "amount": "270000",
+        "approved": true,
+        "tx": "0x36ddab16cee5f095001f9525039548259ff8eb8ae97f5e66c8a956f26509bd8a"
+      }
+    },
+    "term-12": {
+      "fee": {
+        "paid": true,
+        "amount": "270000",
+        "approved": true,
+        "tx": "0xa332212f0eeb294f28037d13dd17e83027d4d8838dcfe9860e23e45e80346e5e"
+      },
+      "forgedPolicy": {
+        "paid": false,
+        "reasons": [
+          "envelope not authentic: bad signature"
+        ]
+      },
+      "forgedChain": "School signature invalid"
+    },
+    "term-13": {
+      "fee": {
+        "paid": true,
+        "amount": "270000",
+        "approved": true,
+        "tx": "0x1ee64c4204f84669aefed6a663babdb3053e6dada8e512bad516bca3418eaff7"
+      }
+    },
+    "term-14": {
+      "fee": {
+        "paid": true,
+        "amount": "270000",
+        "approved": true,
+        "tx": "0x714ea5a8f979e1b89a049a483580ee1a3ab70b638455a2a163deddf5f628b128"
+      }
+    },
+    "sunset-1": {
+      "revokedKeyRefused": "failed to execute message; message index: 0: linked key is unbound or revoked: authenticator not permitted for this action"
+    },
+    "term-15": {
+      "fee": {
+        "paid": true,
+        "amount": "270000",
+        "approved": true,
+        "tx": "0x269f7caecb4e58279669fcc5932b79e19e232a7d64b10600e5e148ec2d81c1ac"
+      }
+    },
+    "rotated school2": true,
+    "rotated exams": true,
+    "sunset-2": {
+      "drill": true,
+      "watcherAtNotice": [
+        "notifyMigration"
+      ],
+      "watcherIfAPartyWereLate": [
+        "notifyMigration",
+        "raiseQDay"
+      ],
+      "watcherAfterAllMoved": [
+        "notifyMigration"
+      ],
+      "note": "Drill: on mainnet this comes from QoreChain governance."
+    },
+    "list-exams": true,
+    "term-16": {
+      "fee": {
+        "paid": true,
+        "amount": "270000",
+        "approved": true,
+        "tx": "0x3f4155fee3230a22fc3cb8ec150f8f2cc66e1523eea96a710716c7e6ce175f49"
+      }
+    },
+    "term-17": {
+      "fee": {
+        "paid": true,
+        "amount": "270000",
+        "approved": true,
+        "tx": "0x5f6f94d19b02e7216368f80aa73a719f4ed408b8cc868e3d3eaafa6a5f1765d0"
+      }
+    },
+    "exams": {
+      "paid": true,
+      "amount": "300000",
+      "approved": false,
+      "tx": "0x6d8da6c46215a0e6d5362d4104eee910e1e2250723dac2d8c9984ad2cf9b630c"
+    },
+    "list-university": true,
+    "anchor-17": {
+      "root": "0xbb034474c4a3393235e584a2b07128f5f74397e28c20695ade43aa359f485eaf",
+      "count": 34
+    },
+    "rotated child": true,
+    "ceremony": {
+      "guardian": "0x7A3D1660f9572DB32C72B57B75078cb58b485FAa",
+      "handedOver": true
+    },
+    "semester-0": {
+      "fee": {
+        "paid": true,
+        "amount": "500000",
+        "approved": false,
+        "tx": "0x0b0c741706cde8261d0188642d426ebaa5f7d5bd6e3ad6ca4ba79a4f4a1b99dd"
+      },
+      "stipend": [
+        0,
+        1
+      ]
+    },
+    "semester-1": {
+      "fee": {
+        "paid": true,
+        "amount": "500000",
+        "approved": false,
+        "tx": "0x9d96cc412171e446a32735a42a180907ab8fdcdb54117d701c03a793ab33b0b3"
+      }
+    },
+    "semester-2": {
+      "fee": {
+        "paid": true,
+        "amount": "500000",
+        "approved": false,
+        "tx": "0x0a89d94b8e03320e4e6c0205e468e1bd99e2abbe29353be2672d3ff3f8c48978"
+      }
+    },
+    "semester-3": {
+      "fee": {
+        "paid": true,
+        "amount": "500000",
+        "approved": false,
+        "tx": "0x3b2e01470a8701970d36b53a2bf2c9b2331dd145fa3b446920dbbd20d511083d"
+      }
+    }
+  },
+  "birth": 1796229822,
+  "config": {
+    "secondsPerYear": 120,
+    "birthTime": 1796229822,
+    "classicalSunset": 1796231622,
+    "purposeUntilAge": 25,
+    "floatPerPeriod": 300000,
+    "stipendPerMonth": 50000,
+    "stages": [
+      {
+        "kind": 0,
+        "fromAge": 10,
+        "toAge": 16,
+        "periodsPerYear": 3,
+        "capPerPeriod": 250000
+      },
+      {
+        "kind": 1,
+        "fromAge": 16,
+        "toAge": 17,
+        "periodsPerYear": 1,
+        "capPerPeriod": 400000
+      },
+      {
+        "kind": 2,
+        "fromAge": 18,
+        "toAge": 22,
+        "periodsPerYear": 2,
+        "capPerPeriod": 600000
+      }
+    ]
+  },
+  "nonce": 26,
+  "lateTermKey": "0x2e86b0ee1686e02720f97cf3eed69c4045512025cdfa2caf02d744861838f4b1"
+}

@@ -5,8 +5,9 @@ import fs from "node:fs";
 import { AbiCoder, Interface, Contract, keccak256, encodeBytes32String, getBytes, hexlify } from "ethers";
 import * as lk from "../lastkey/index.mjs";
 
+// ABIs are committed in ./abi (exported from Foundry's out/ by scripts/export-abis.mjs), so no build step is needed.
 const here = new URL("../../", import.meta.url);
-const art = (name) => JSON.parse(fs.readFileSync(new URL(`out/${name}.sol/${name}.json`, here), "utf8")).abi;
+const art = (name) => JSON.parse(fs.readFileSync(new URL(`./abi/${name}.json`, import.meta.url), "utf8"));
 export const ABI = {
   vault: [...art("BurseVault"), ...art("BurseAdmin").filter((f) => f.type === "function" && !art("BurseVault").some((g) => g.name === f.name))],
   factory: art("BurseFactory"),
