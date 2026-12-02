@@ -65,8 +65,8 @@ Explorer links use `https://explore.qore.network/tx/<hash>?network=testnet` (the
 
 | Requirement | State |
 |---|---|
-| Public repository, MIT, README, libraries credited | Repo local, not yet public. MIT. README to write |
-| Commits during the fest (from 4 Nov) | Repo started 2 Dec. **Not committed yet: builder to approve the first commit** |
+| Public repository, MIT, README, libraries credited | Public at https://github.com/darkfallX/Burse, MIT. README to write |
+| Commits during the fest (from 4 Nov) | First commit 2 Dec (`24a2dec`), pushed to `main`. Keep committing as work lands |
 | Testnet addresses listed | `submission/diana-deployment.json` |
 | All four track requirements visible on the explorer | Window: yes. Limits: vault caps yes, window limits yes. Spending rules: yes (S5). Authenticated messaging: on-chain ML-DSA checks yes; sealed envelopes yes (S11, agent e2e) |
 | Two-stage QCAI audit, `docs/audit/`, `docs/AUDIT.md` | To do (the builder presses the button) |
