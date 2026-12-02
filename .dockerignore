@@ -1,0 +1,14 @@
+node_modules
+out
+cache
+.env
+.data
+.git
+.claude
+test-results
+docs/audit/*.pdf
+CLAUDE.md
+HACKATHON.md
+BURSE-SPEC.md
+docs/design
+render.yaml
