@@ -2,6 +2,16 @@
 
 Burse uses AI in two places: to build it, and inside the product. Both are listed here.
 
+## How the builder ran the work
+
+AI did a lot of the typing. The builder did the deciding, in this order, before any code:
+
+1. **Problem first.** The idea had to be backed by real, dated incidents (school-fee diversion, the NIST timeline for retiring today's signatures) with sources, and an honest note on what Burse would and wouldn't have stopped.
+2. **A written plan.** A spec listed every QoreChain feature Burse depends on, marked *checked* (tried on Diana) or *spike* (to be proven on Diana before building on it). One feature, the AI precompiles, returned nothing on Diana and was left out.
+3. **Design by choice, not by default.** A picture questionnaire, then three clickable mockups; the builder picked direction "C · Instrument" and its rules were written down before the UI was built.
+4. **Build, then attack it.** Tests, a 54-case hostile eval, mutation testing, a Gemini spec review, an external code review (13 findings) and the two-stage QCAI audit. Every finding was fixed or answered in writing.
+5. **Prove it live.** Every door was rerun on the public link on Diana, and every figure on a judge page links to its transaction.
+
 ## Building Burse
 
 - **Claude Code (Claude Opus 5.5)** wrote most of the code, tests, scripts and docs, under the builder's direction. The builder set the idea, the rules, the design direction (picked from mockups) and every decision recorded in [docs/DECISIONS.md](docs/DECISIONS.md), and reviewed the results.

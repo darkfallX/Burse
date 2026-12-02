@@ -2,14 +2,77 @@
 
 **School fees that reach the school. For eighteen years, and past Q-Day.**
 
-Burse is an education trust on QoreChain with an AI agent that runs it. A family funds a vault for one child. The agent reads invoices sealed to its post-quantum key, checks them, and pays listed schools within each term's cap. It can't pay anyone the vault doesn't list. It can't name an address or an amount: no tool takes one. If the signatures we trust today ever break, a pre-signed **Playbook** keeps paying the school, and a paper **Last Key** (hash-based, keccak256 only) can still move the trust.
+[![Live demo](https://img.shields.io/badge/Live_demo-burse--production.up.railway.app-171717)](https://burse-production.up.railway.app) [![Video](https://img.shields.io/badge/Video-2:40-b07a1f)](https://youtu.be/P20n0x-8dis) [![QoreChain](https://img.shields.io/badge/QoreChain-Diana_testnet-1d7a46)](https://explore.qore.network/?network=testnet)
+
+**Watch the 2:40 demo:** https://youtu.be/P20n0x-8dis · **Try it, no wallet needed:** https://burse-production.up.railway.app · **Launch post:** [on X](https://x.com/Darkfall_x/status/2128274136455839947)
+
+## The problem, in plain words
+
+Families save for a child's school over many years, and the money often doesn't arrive where it should. In May 2026, about **320 university students** paid their fees into a staff member's private account ([AllAfrica](https://allafrica.com/stories/202605260601.html)). Money sent home for school also gets "borrowed" by relatives along the way.
+
+There's a second, slower problem. A child who is 10 today reaches university around 2035. The signatures that protect today's crypto wallets are expected to be retired well before then, because quantum computers may break them. Savings that have to last eighteen years need locks that last eighteen years.
+
+## What Burse does
+
+Burse is a savings trust for **one child's education**, run by an **AI agent** on QoreChain.
+
+- **The family puts money in once.** It sits in a vault on the chain, not with us.
+- **The school sends a signed bill.** The agent checks it and pays the school directly.
+- **Nobody can redirect the money.** Not a relative, not a tricked AI, not even someone who steals the parent's key. The vault only pays schools on the list, only up to each term's limit.
+- **It survives "Q-Day".** If today's signatures ever break, a **Playbook** the parent signed in advance keeps paying the school, and a paper **Last Key** (built only from hashes) can still move the trust.
+
+![Amara's trust: every cell is a payment on Diana](docs/img/trust.jpg)
+
+## How money moves
+
+```mermaid
+flowchart LR
+  P[Parent] -->|funds once| V[(Vault on QoreChain)]
+  S[School] -->|signed bill<br/>ML-DSA-87, sealed with ML-KEM| A[AI agent]
+  A -->|checks: real school? on the list? under the cap?| V
+  V -->|pays only the school's own address| S
+  U[Uncle / scammer / stolen key] -.->|"send it to me"| A
+  U -.->|refused on chain| V
+```
+
+The agent has **no button that takes an address or an amount.** Its only way to pay is to point at a school's signed bill. Even if someone takes over the agent completely, the vault itself refuses anything else.
+
+## What happens on Q-Day
+
+```mermaid
+flowchart TD
+  N[Normal mode<br/>post-quantum signatures checked on chain] -->|signatures broken, or a drill| Q[Q-Day mode]
+  Q --> X[Every new signature stops counting<br/>5 of 5 thefts refused]
+  Q --> PB[Playbook signed before Q-Day<br/>keeps paying the school]
+  Q --> LK[Paper Last Key, hash-based<br/>moves the trust to a new vault]
+```
+
+| Q-Day drill: the attacker holds the parent's own key and gets nothing | The agent's log, checked in your browser |
+|---|---|
+| ![Q-Day drill](docs/img/qday.jpg) | ![Agent log](docs/img/agent.jpg) |
+
+## Try it yourself (about 5 minutes, no wallet)
+
+| Door | You play... | What you'll see |
+|---|---|---|
+| [Be the school](https://burse-production.up.railway.app/try/school) | the school's bursar | Your browser signs a bill; the agent pays on chain. Then forge one: refused twice. |
+| [Be the uncle](https://burse-production.up.railway.app/try/uncle) | a relative with a story | The agent says no. Force it to obey anyway: the vault says no. |
+| [Spend the float](https://burse-production.up.railway.app/try/float) | the child | A small purchase goes through; an over-limit one is refused by QoreChain itself. |
+| [Q-Day drill](https://burse-production.up.railway.app/try/qday) | an attacker with the parent's key | Five thefts, all refused. The school still gets paid. |
+
+| The school door | The uncle door | The float door |
+|---|---|---|
+| ![School](docs/img/school.jpg) | ![Uncle](docs/img/uncle.jpg) | ![Float](docs/img/float.jpg) |
+
+---
+
+## For the technical reader
 
 Entry for QoreChain's *Build Before Q-Day* hackathon, **Post-Quantum AI Agents** track. Everything below runs on the Diana testnet (EVM chain id 9800). Amounts are testnet fUSD at demo scale.
 
-- **Live demo:** https://burse-production.up.railway.app (no key needed; the Try doors act on a live sandbox trust on Diana)
 - **Decisions:** [docs/DECISIONS.md](docs/DECISIONS.md) · **Threat model:** [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) · **QCAI audit:** [docs/AUDIT.md](docs/AUDIT.md) · **Review fixes:** [docs/REVIEW-2-DEC.md](docs/REVIEW-2-DEC.md) · **AI use:** [AI_USAGE.md](AI_USAGE.md)
 
-## The numbers
+### The numbers
 
 | What | Result | Where to check |
 |---|---|---|
