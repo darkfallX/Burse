@@ -56,7 +56,7 @@ export default async function float(app) {
     try {
       const r = await post("/api/try/float", { amount: t.amount, kind: t.kind });
       $("o-body").innerHTML = `<p>${r.ok ? `<span class="badge ok">Paid</span> The chain let it through: ${esc(fusd(r.amount))} fUSD to the bookshop, inside the rules.` : `<span class="badge bad">Refused by the chain</span> QoreChain's spending rules stopped it: <b>${esc(r.why)}</b>. Nothing moved.`}</p>
-        <div class="list wrap" style="margin-top:10px">${r.txs.map((x) => `<div class="item"><div class="what"><p>${esc(x.what)}</p></div><div class="right">${txLink(x.hash)}</div></div>`).join("")}</div>`;
+        <div class="list wrap" style="margin-top:10px">${r.txs.map((x) => `<div class="item tagged"><div class="what"><p>${esc(x.what)}</p></div><div class="right">${txLink(x.hash)}</div></div>`).join("")}</div>`;
       side();
     } catch (e) {
       $("o-body").innerHTML = failed(e.message, false);
