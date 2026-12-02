@@ -1,0 +1,58 @@
+11:17:16 vault 0x9910D70548017452721E67c41132FaBf8808C513
+11:17:16 → add school and fund vault
+11:17:20    MsgConvertCoin: 20 fUSD from the bank into the ERC-20 balance F561BD4CD3534FBBE400A850367B2AA4047741C2EA04D7A011B5E5580ED0AD7C
+11:17:22    deployer: MsgOpenEVMWindow (1 tx, targets 0x97143B771D34ddb9130b807b135Ae675A5a963CA) C6BE308A5DD41768AA3A9A78FEBFE51C8CF9B839409D1998FCCED4A0ACD4F9D3 
+11:17:26    fund the vault with 5 fUSD 0x374a8dc10e09c0b7cbeb05acef8c4dea6b8006ccc3790a8bd263a51995a3442f status 1
+11:17:26 → agent pays invoice
+11:17:30    agent: MsgOpenEVMWindow (1 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513) 230A3DF4319E10E47BF9A7A04DF026F2D77369ADDE5F4591947498524B70796C 
+11:17:34    agent payInvoice 0.40 fUSD (school + agent ML-DSA-87 checked on chain) 0x24cd85c43d976ee9fa4ef9b4b1bea4e09999f93a39dd7a70012156dbce99114f status 1
+11:17:34 → set playbook
+11:17:38    deployer: MsgOpenEVMWindow (1 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513) 25CFB0F165B90F8D6028A2C1684A2F5F055A584869ED794AB09B0E4F1C46E6F8 
+11:17:41    setPlaybook: pay the school 0.50 fUSD a term if Q-Day mode starts (parent's ML-DSA-87 signature) 0xc7a4b736bef59a5dac9eddfb23b6e19e675e01b41eabce7423a737af77ad8701 status 1
+11:17:42 → enter q-day
+11:18:40    agent: MsgOpenEVMWindow (1 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513) 8F91FFA0871DC9E85FD7A544E72D642CA490AC1524BD4D494391C6832506F1C5 
+11:18:44    agent enterQDay (only removes powers; no signature needed) 0xc149ba8002c46cc7240b7937cd54ef431beecfe6d14d5f5839bd14105f8bb6c0 status 1
+11:18:44 → balance before attack
+11:18:45 → four thefts with the parent's key
+11:18:50    attacker: MsgOpenEVMWindow (4 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513) C17BE082CBEBBEE63DE0EDAB7145F69C130CD7318D5C9299287DA39C39FBBCFB 
+11:18:53    THEFT 1: add the attacker as a 'school' with the parent's key 0x65451955d6185ae361de1d194a735feeeb2819a2dfc322665b493ced35567c49 status 0
+11:18:57    THEFT 2: replace the Playbook so it pays the attacker 0x9e79106b1c9b65bf8ba20c1accbbc98cce2d155a8fd4098f906a51bcda4337e6 status 0
+11:19:01    THEFT 3: release the whole balance to the guardian account 0x5470d41b0d9e0ebb2d5018d826d3ae74139dad1544109a596d18a5bb9734516b status 0
+11:19:05    THEFT 4: remove the real school so the Playbook can't pay it 0x3c9f6e6dbee598e0bd56be9faa7a520705b02df0d8df8874934061457760d953 status 0
+11:19:06 → balance after attack
+11:19:06 → playbook pays school
+11:19:11    keeper: MsgOpenEVMWindow (1 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513) 1C6A8559D72488EC999C9B2549A6E188AFF2E0D283C95505FD9C726109D00DB6 
+11:19:17    payPlaybook(rule 0, term 4): no new signature, school paid from the pre-Q-Day Playbook 0x989bbb45fb71a01bf8e255c40a4e62e1f85219ebfa1018e2c7f94865e60914e2 status 1
+11:19:18 → deploy baseline
+11:19:23    deployer: MsgOpenEVMWindow (deploy baseline) 7488447F15329D59D2FD850AD1F46F5A43D50EBC3B0142623D1491738274062B 
+11:19:28    deploy BaselineVault (pqcVerify-only, the comparison) 0x5b903fcfce0b05b2682b5734c894f164924281dc395f5bd677386166ef7dbd26 status 1
+11:19:31    deployer: MsgOpenEVMWindow (1 tx, targets 0x97143B771D34ddb9130b807b135Ae675A5a963CA) D751EA9C82F8C02937FF9ED5BE9E8B859249448FB57714011EC2B07202EC2677 
+11:19:34    fund the baseline vault with 5 fUSD 0x0f9538d54160f5c614c1ce67b8ad5eba1248b2d184532097556942ab5aabd22c status 1
+11:19:34 → baseline drained
+11:19:41    attacker: MsgOpenEVMWindow (1 tx, targets 0xaf2dA11124B259261Db4e99bB4aEE2df9505289F) 72BEE8A208EDC5C30ADEEC0884E9E54D65220E47AE6E3FF6781493A6930F1E98 
+11:19:45    BASELINE: the same parent key sends everything to the attacker 0xe3ea16c7c95b4f63fbebe3063e64bf6b5989514b6ccd6962ba5de68ae692fbed status 1
+11:19:45 → last key migrate
+11:19:49    deployer: MsgOpenEVMWindow (1 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513) 6727B1AD34D43BA2696F8F1339F2F634FAD2BEA40F8B1E05A76F041CD63671BF 
+11:19:53    lastKeyAction MIGRATE with the parent's paper Last Key (keccak256 only, no lattice, no curve) 0xb67c518725a971fdf41c295fbe91331ff2e12eca58b7b588d226c0237c61e2be status 1
+11:19:53 → successor state
+11:19:55 → successor pays next term
+11:20:12    keeper: MsgOpenEVMWindow (1 tx, targets 0x7d9FBCd3c3a34cb723d0Ea75C9461dA3706B2226) E9B6AE7C2A8BDF7DF117D44E6D6C9AF8C86BC5EB0D80F71B52C6F1BD9244A0C2 
+11:20:17    successor payPlaybook(rule 0, term 5): still paying after the migration 0x5c35793d1b25777da579385c6b30a78cc6b5fa01ea5cbc64f5a17589cd8795e7 status 1
+{
+  "vault": "0x9910D70548017452721E67c41132FaBf8808C513",
+  "baseline": "0xaf2dA11124B259261Db4e99bB4aEE2df9505289F",
+  "successor": "0x7d9FBCd3c3a34cb723d0Ea75C9461dA3706B2226",
+  "attackerMovedFromBurse": "0",
+  "theftAttemptsRefused": "4/4",
+  "refusalReasons": [
+    "proposeInstitution: Not in the registry",
+    "setPlaybook: Q-Day: new sigs not trusted",
+    "release: Purpose lock still on",
+    "removeInstitution: Q-Day: new sigs not trusted"
+  ],
+  "playbookPaidSchool": "500000",
+  "baselineDrained": {
+    "drained": "5000000",
+    "left": "0"
+  }
+}

@@ -1,0 +1,377 @@
+{
+  "steps": {
+    "fund accounts": true,
+    "register ML-DSA-87 keys": true,
+    "register institutions": true,
+    "create vault": "0x9910D70548017452721E67c41132FaBf8808C513",
+    "proposeInstitution done": true,
+    "add school and fund vault": true,
+    "agent pays invoice": {
+      "period": 4
+    },
+    "set playbook": {
+      "setAt": 1796210259
+    },
+    "enter q-day": {
+      "mode": 2,
+      "qdayAt": 1796210322
+    },
+    "balance before attack": "4600000",
+    "four thefts with the parent's key": {
+      "attempts": [
+        "0x65451955d6185ae361de1d194a735feeeb2819a2dfc322665b493ced35567c49",
+        "0x9e79106b1c9b65bf8ba20c1accbbc98cce2d155a8fd4098f906a51bcda4337e6",
+        "0x5470d41b0d9e0ebb2d5018d826d3ae74139dad1544109a596d18a5bb9734516b",
+        "0x3c9f6e6dbee598e0bd56be9faa7a520705b02df0d8df8874934061457760d953"
+      ],
+      "statuses": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "proposeInstitution: Not in the registry",
+        "setPlaybook: Q-Day: new sigs not trusted",
+        "release: Purpose lock still on",
+        "removeInstitution: Q-Day: new sigs not trusted"
+      ]
+    },
+    "balance after attack": "4600000",
+    "playbook pays school": {
+      "period": 4,
+      "schoolReceived": "500000"
+    },
+    "deploy baseline": "0xaf2dA11124B259261Db4e99bB4aEE2df9505289F",
+    "baseline drained": {
+      "drained": "5000000",
+      "left": "0"
+    },
+    "last key migrate": {
+      "successor": "0x7d9FBCd3c3a34cb723d0Ea75C9461dA3706B2226",
+      "gasUsed": "3000000"
+    },
+    "successor state": {
+      "mode": 2,
+      "isBurse": true,
+      "playbookSetAt": "1796210259",
+      "originalPlaybookSetAt": "1796210259",
+      "balance": "4100000",
+      "oldVaultBalance": "0"
+    },
+    "successor pays next term": {
+      "period": 5
+    }
+  },
+  "txs": [
+    {
+      "what": "fund demo accounts with test QOR (one hybrid-signed tx)",
+      "hash": "1288523F3BBB8927B1D81A6BC912B7E825B035C2D144BCD278ADA85F95B687AB",
+      "kind": "native"
+    },
+    {
+      "what": "MsgRegisterPQCKey (agent, proof of possession)",
+      "hash": "ED274FCAF5A1792304CC5CE7754AD229A72552FCC48D602C477EBD6567415AE7",
+      "kind": "native"
+    },
+    {
+      "what": "MsgRegisterPQCKey (parent, proof of possession)",
+      "hash": "20196AFE197E92F8CCE21E17322EA7A976181F7EE038F96E26BF5492FD2A8CB8",
+      "kind": "native"
+    },
+    {
+      "what": "MsgRegisterPQCKey (child, proof of possession)",
+      "hash": "04344285071AE4CEB0E86CBB7E63F7A6CCC0AB89F29B39BDC8869A585E125B23",
+      "kind": "native"
+    },
+    {
+      "what": "MsgRegisterPQCKey (school, proof of possession)",
+      "hash": "2A07A43DAF445C8EAB0B0490CEEC997A62555867A754EE1C83CF7508CB641200",
+      "kind": "native"
+    },
+    {
+      "what": "MsgRegisterPQCKey (university, proof of possession)",
+      "hash": "68222B67B992E646B2FE00D3B9CCADBF0673B21CB0C682BCB7334E3CE53F12A3",
+      "kind": "native"
+    },
+    {
+      "what": "MsgRegisterPQCKey (attacker, proof of possession)",
+      "hash": "28CE4C4BC6E79470E2A3EF7A8E91D38DAF0F1C98D8303C11597A4088AA50F475",
+      "kind": "native"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (2 tx, targets 0xeA6051E18135E50423f100BF8741BCD9E0695762)",
+      "hash": "4AC1CF94EFA2D8F80C1F5BD5977151F47BE727D10BB8EBEFC34D22EFAC72216B",
+      "kind": "native"
+    },
+    {
+      "what": "registry.register Enugu Crown Secondary (demo) (signed with its ML-DSA-87 key)",
+      "hash": "0x403af198c50e21d08ebdac63f8a469733f26edea0965ddb2d596eb8e13947216",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "1000000"
+    },
+    {
+      "what": "registry.register UNN Demo University (signed with its ML-DSA-87 key)",
+      "hash": "0xfef139b3036a71ba899aa78d2c565fcd341e4405e225d631ea6c01895317ddf0",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "1000000"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx, targets 0xE27c6889a00bF9C922Ac676247BC72cE61f4D230)",
+      "hash": "6E041A42A7C2C6711DFF4F6BF462DFA4EDD434B80A62B5345EBC186753FD375B",
+      "kind": "native"
+    },
+    {
+      "what": "factory.create (demo trust for Amara)",
+      "hash": "0xb9bc481d4e7ba6db552d3047829dde21b328e54fbb95a89c8e4d5036754f3f1b",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "1250000"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (2 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513,0x97143B771D34ddb9130b807b135Ae675A5a963CA)",
+      "hash": "D6D4101BB31467B84ED87427904919719A60E7F8A0516690AF1619FB5715F924",
+      "kind": "native"
+    },
+    {
+      "what": "proposeInstitution(school): parent's and school's ML-DSA-87 signatures, 7-day (scaled) wait",
+      "hash": "0x12aa481eca173a2780120c8bee154b354042e8debee7aeef5e15816db7839071",
+      "kind": "evm",
+      "status": 0,
+      "gasUsed": "1500000"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (2 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513,0x97143B771D34ddb9130b807b135Ae675A5a963CA)",
+      "hash": "D3D285EA0B0CBDAFB0551388D483100D6593C89AD56C4114CF6D91BFBB3211D6",
+      "kind": "native"
+    },
+    {
+      "what": "proposeInstitution(school): parent's and school's ML-DSA-87 signatures, 7-day (scaled) wait",
+      "hash": "0x1da9e73bddbbade083da57f023ee5821610b21d7ee5b9a7f5e7a6154c8224295",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "1500000"
+    },
+    {
+      "what": "fund the vault with 5 fUSD",
+      "hash": "0xf25462aeba2440f17a17e53f419f8933b238dfce503d8d17a18577fd56c964b7",
+      "kind": "evm",
+      "status": 0,
+      "gasUsed": "100000"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx, targets 0x97143B771D34ddb9130b807b135Ae675A5a963CA)",
+      "hash": "C6BE308A5DD41768AA3A9A78FEBFE51C8CF9B839409D1998FCCED4A0ACD4F9D3",
+      "kind": "native"
+    },
+    {
+      "what": "fund the vault with 5 fUSD",
+      "hash": "0x374a8dc10e09c0b7cbeb05acef8c4dea6b8006ccc3790a8bd263a51995a3442f",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "100000"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (1 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513)",
+      "hash": "230A3DF4319E10E47BF9A7A04DF026F2D77369ADDE5F4591947498524B70796C",
+      "kind": "native"
+    },
+    {
+      "what": "agent payInvoice 0.40 fUSD (school + agent ML-DSA-87 checked on chain)",
+      "hash": "0x24cd85c43d976ee9fa4ef9b4b1bea4e09999f93a39dd7a70012156dbce99114f",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "1750000"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513)",
+      "hash": "25CFB0F165B90F8D6028A2C1684A2F5F055A584869ED794AB09B0E4F1C46E6F8",
+      "kind": "native"
+    },
+    {
+      "what": "setPlaybook: pay the school 0.50 fUSD a term if Q-Day mode starts (parent's ML-DSA-87 signature)",
+      "hash": "0xc7a4b736bef59a5dac9eddfb23b6e19e675e01b41eabce7423a737af77ad8701",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "1250000"
+    },
+    {
+      "what": "agent: MsgOpenEVMWindow (1 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513)",
+      "hash": "8F91FFA0871DC9E85FD7A544E72D642CA490AC1524BD4D494391C6832506F1C5",
+      "kind": "native"
+    },
+    {
+      "what": "agent enterQDay (only removes powers; no signature needed)",
+      "hash": "0xc149ba8002c46cc7240b7937cd54ef431beecfe6d14d5f5839bd14105f8bb6c0",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "200000"
+    },
+    {
+      "what": "attacker: MsgOpenEVMWindow (4 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513)",
+      "hash": "C17BE082CBEBBEE63DE0EDAB7145F69C130CD7318D5C9299287DA39C39FBBCFB",
+      "kind": "native"
+    },
+    {
+      "what": "THEFT 1: add the attacker as a 'school' with the parent's key",
+      "hash": "0x65451955d6185ae361de1d194a735feeeb2819a2dfc322665b493ced35567c49",
+      "kind": "evm",
+      "status": 0,
+      "gasUsed": "750000"
+    },
+    {
+      "what": "THEFT 2: replace the Playbook so it pays the attacker",
+      "hash": "0x9e79106b1c9b65bf8ba20c1accbbc98cce2d155a8fd4098f906a51bcda4337e6",
+      "kind": "evm",
+      "status": 0,
+      "gasUsed": "750000"
+    },
+    {
+      "what": "THEFT 3: release the whole balance to the guardian account",
+      "hash": "0x5470d41b0d9e0ebb2d5018d826d3ae74139dad1544109a596d18a5bb9734516b",
+      "kind": "evm",
+      "status": 0,
+      "gasUsed": "750000"
+    },
+    {
+      "what": "THEFT 4: remove the real school so the Playbook can't pay it",
+      "hash": "0x3c9f6e6dbee598e0bd56be9faa7a520705b02df0d8df8874934061457760d953",
+      "kind": "evm",
+      "status": 0,
+      "gasUsed": "750000"
+    },
+    {
+      "what": "keeper: MsgOpenEVMWindow (1 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513)",
+      "hash": "1C6A8559D72488EC999C9B2549A6E188AFF2E0D283C95505FD9C726109D00DB6",
+      "kind": "native"
+    },
+    {
+      "what": "payPlaybook(rule 0, term 4): no new signature, school paid from the pre-Q-Day Playbook",
+      "hash": "0x989bbb45fb71a01bf8e255c40a4e62e1f85219ebfa1018e2c7f94865e60914e2",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "300000"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (deploy baseline)",
+      "hash": "7488447F15329D59D2FD850AD1F46F5A43D50EBC3B0142623D1491738274062B",
+      "kind": "native"
+    },
+    {
+      "what": "deploy BaselineVault (pqcVerify-only, the comparison)",
+      "hash": "0x5b903fcfce0b05b2682b5734c894f164924281dc395f5bd677386166ef7dbd26",
+      "kind": "evm",
+      "status": 1
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx, targets 0x97143B771D34ddb9130b807b135Ae675A5a963CA)",
+      "hash": "D751EA9C82F8C02937FF9ED5BE9E8B859249448FB57714011EC2B07202EC2677",
+      "kind": "native"
+    },
+    {
+      "what": "fund the baseline vault with 5 fUSD",
+      "hash": "0x0f9538d54160f5c614c1ce67b8ad5eba1248b2d184532097556942ab5aabd22c",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "100000"
+    },
+    {
+      "what": "attacker: MsgOpenEVMWindow (1 tx, targets 0xaf2dA11124B259261Db4e99bB4aEE2df9505289F)",
+      "hash": "72BEE8A208EDC5C30ADEEC0884E9E54D65220E47AE6E3FF6781493A6930F1E98",
+      "kind": "native"
+    },
+    {
+      "what": "BASELINE: the same parent key sends everything to the attacker",
+      "hash": "0xe3ea16c7c95b4f63fbebe3063e64bf6b5989514b6ccd6962ba5de68ae692fbed",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "750000"
+    },
+    {
+      "what": "deployer: MsgOpenEVMWindow (1 tx, targets 0x9910D70548017452721E67c41132FaBf8808C513)",
+      "hash": "6727B1AD34D43BA2696F8F1339F2F634FAD2BEA40F8B1E05A76F041CD63671BF",
+      "kind": "native"
+    },
+    {
+      "what": "lastKeyAction MIGRATE with the parent's paper Last Key (keccak256 only, no lattice, no curve)",
+      "hash": "0xb67c518725a971fdf41c295fbe91331ff2e12eca58b7b588d226c0237c61e2be",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "3000000"
+    },
+    {
+      "what": "keeper: MsgOpenEVMWindow (1 tx, targets 0x7d9FBCd3c3a34cb723d0Ea75C9461dA3706B2226)",
+      "hash": "E9B6AE7C2A8BDF7DF117D44E6D6C9AF8C86BC5EB0D80F71B52C6F1BD9244A0C2",
+      "kind": "native"
+    },
+    {
+      "what": "successor payPlaybook(rule 0, term 5): still paying after the migration",
+      "hash": "0x5c35793d1b25777da579385c6b30a78cc6b5fa01ea5cbc64f5a17589cd8795e7",
+      "kind": "evm",
+      "status": 1,
+      "gasUsed": "300000"
+    }
+  ],
+  "config": {
+    "token": "0x97143B771D34ddb9130b807b135Ae675A5a963CA",
+    "registry": "0xeA6051E18135E50423f100BF8741BCD9E0695762",
+    "parent": "0xf50c38c193f5cd439C8609f300095a4C79EdACB1",
+    "child": "0x40B8c8fdA624790965492F1982Ce6daFe5BCfF48",
+    "agent": "0x04319887955fd849666E1a3b1b10BE749CF422FF",
+    "birthTime": 1796203403,
+    "secondsPerYear": 600,
+    "classicalSunset": 1796212403,
+    "purposeUntilAge": 25,
+    "revocable": false,
+    "floatAccount": "0xEA7D02768Ea21c6C59Ed4Ca81C39492a6EB620D4",
+    "floatPerPeriod": 0,
+    "stipendPerMonth": 0,
+    "stages": [
+      {
+        "kind": 0,
+        "fromAge": 10,
+        "toAge": 16,
+        "periodsPerYear": 3,
+        "capPerPeriod": 1000000
+      },
+      {
+        "kind": 2,
+        "fromAge": 18,
+        "toAge": 22,
+        "periodsPerYear": 2,
+        "capPerPeriod": 3000000
+      }
+    ],
+    "guardianKey": {
+      "commitment": "0x1a7ff4c69070f3abdb747aee3282482a1a071c11031549df2c0d7ddbe36e56da",
+      "pkSeed": "0xaf3375acc943e5f037eec370fcd0320a38b771d53003a4639f4774570c3d138b",
+      "generation": 1
+    },
+    "childKey": {
+      "commitment": "0xa896536658e001adc9ebcd9b29a6c03d4f589a5b4e602b9d104d3cf304cbd445",
+      "pkSeed": "0x218fe828fb6f65a5f513d5a2d4fe84d9a31008575f4ea29a4f9c228ac3ad548d",
+      "generation": 1
+    },
+    "note": "secondsPerYear=600: one year is ten minutes"
+  },
+  "result": {
+    "vault": "0x9910D70548017452721E67c41132FaBf8808C513",
+    "baseline": "0xaf2dA11124B259261Db4e99bB4aEE2df9505289F",
+    "successor": "0x7d9FBCd3c3a34cb723d0Ea75C9461dA3706B2226",
+    "attackerMovedFromBurse": "0",
+    "theftAttemptsRefused": "4/4",
+    "refusalReasons": [
+      "proposeInstitution: Not in the registry",
+      "setPlaybook: Q-Day: new sigs not trusted",
+      "release: Purpose lock still on",
+      "removeInstitution: Q-Day: new sigs not trusted"
+    ],
+    "playbookPaidSchool": "500000",
+    "baselineDrained": {
+      "drained": "5000000",
+      "left": "0"
+    }
+  }
+}

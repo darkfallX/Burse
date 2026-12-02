@@ -1,0 +1,31 @@
+{
+  "spike": "S11",
+  "at": "2026-12-02T11:22:02.279Z",
+  "txs": [
+    {
+      "what": "MsgRegisterKEMKey (agent)",
+      "hash": "A1DAE1E7D4DC0B378466CB99D1ADFBC01FCEF2CCFF91B061A6CA87D264B20580",
+      "explorer": "https://explore.qore.network/tx/A1DAE1E7D4DC0B378466CB99D1ADFBC01FCEF2CCFF91B061A6CA87D264B20580?network=testnet"
+    },
+    {
+      "what": "MsgRegisterKEMKey (parent)",
+      "hash": "6C60BC2C4952F5B1594B367A339991283271C90EB7A2814C2BE8363FEC581EAE",
+      "explorer": "https://explore.qore.network/tx/6C60BC2C4952F5B1594B367A339991283271C90EB7A2814C2BE8363FEC581EAE?network=testnet"
+    }
+  ],
+  "checks": {
+    "agentKeyFromChainMatches": true,
+    "signatureVerifies": true,
+    "agentOpens": true,
+    "amountCheck": [],
+    "deployerCannotOpen": "NOT_A_RECIPIENT",
+    "parentCannotOpen": "NOT_A_RECIPIENT"
+  },
+  "envelope": {
+    "type": "INVOICE",
+    "bytes": 23159,
+    "sealBytes": 1932,
+    "sigBytes": 4627
+  },
+  "pass": true
+}

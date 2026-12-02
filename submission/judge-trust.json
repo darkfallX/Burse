@@ -1,0 +1,67 @@
+{
+  "txs": [
+    {
+      "what": "fund the sandbox school with test QOR",
+      "hash": "58FA38F460E37C7874508AA033CA9B8092F93C01D3FA7035BD25C294D5150B99"
+    },
+    {
+      "what": "MsgRegisterPQCKey (the published sandbox key)",
+      "hash": "B6690D9F385EBE2B66956CF53B5D42E76E32F3ACA8783C3B12FAE1FD876E056F"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "9919C0CCE0C23DF5BA4AAF3AFB2436B764CBBE55B96783C516B34F57A9F49D26"
+    },
+    {
+      "what": "registry.register the sandbox school",
+      "hash": "0x14a9b5c4eba879fdd753f24a40c07021cca9c59851a7d6f71cffe1a515b1cdb6"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "A8A51C2DD492051ACF7F1D02261E7B5DBE4F8C58C01AFB91B13D22CE29ADC635"
+    },
+    {
+      "what": "factory.create the judges' sandbox trust",
+      "hash": "0x1565f2e64dff7ac14915f689868679a5acdb805d0365151df091cf2774fa029a"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "BEE50FA7BE4EB91763E12CDDEDD4E2425BC199EE4F372420DD922344FD435B1F"
+    },
+    {
+      "what": "proposeInstitution: the sandbox school (parent's and school's ML-DSA-87 signatures)",
+      "hash": "0x5b185f6f24947da1fd00cdfc61e7511ac84bfb3a48285048fbf70b7e52c26632"
+    },
+    {
+      "what": "MsgConvertCoin 20 fUSD",
+      "hash": "DD9DB87D41699B1ED4EB4A2242DA00066CDF845D88179A1E4E4A88CB93B5805E"
+    },
+    {
+      "what": "MsgOpenEVMWindow",
+      "hash": "2B0D257E111BAF6CBCDFB7D6B51C8E73CC870A9DC5F49AE7521C21E4001D4801"
+    },
+    {
+      "what": "fund the sandbox trust with 15 fUSD",
+      "hash": "0x28aa88baa1fb8d88cdf37b4c3eb086e19c1283d2c7b3f3640fa80575ad85781e"
+    }
+  ],
+  "school": {
+    "evm": "0x4C6a9865877f5406daBF2857b911bad58F851EC5",
+    "qor": "qor1f34fsev80a2qdk4l9ptmjyd66k8c28k96gs224",
+    "name": "Sandbox School (judges' demo)",
+    "pqSeed": "0xd7799ea31241ab99104f9b20d899294146db5a7aa6a5cb2f390381cf19c086a1"
+  },
+  "vault": "0x29f9F5F678864645f09a03d9789De195249fbD78",
+  "fromBlock": 11149641,
+  "config": {
+    "secondsPerYear": 3600,
+    "birthTime": 1796175289,
+    "child": "0x00000000000000000000000000000000000005a4",
+    "capPerTerm": "2000000",
+    "stage": "school, ages 10 to 1000 (sandbox), 3 terms a year"
+  },
+  "ready": {
+    "balance": "15000000",
+    "activeFrom": "1796219219"
+  }
+}

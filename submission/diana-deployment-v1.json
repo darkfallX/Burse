@@ -1,0 +1,63 @@
+{
+  "chain": "qorechain-diana",
+  "evmChainId": 9800,
+  "contracts": {
+    "BurseAdmin": {
+      "address": "0x9754E0Bceb3ce9D1757441e96EdaFeAE697beDC7",
+      "tx": "0x1a68bd4ea02f78b5b60094ca6f04250e17c22c64b4844248b9c9520dbd56fb94",
+      "gasUsed": "3227401",
+      "runtimeHash": "0xc06b81829ec6cde2e513441ff29ebfa095729854975945c718038b8c886870ab",
+      "args": []
+    },
+    "BurseFactory": {
+      "address": "0xE27c6889a00bF9C922Ac676247BC72cE61f4D230",
+      "tx": "0x88b3bee7b028f8f4cc9656e25d477cbd6f4561a48672baa83cfcb1b170faddcd",
+      "gasUsed": "6640957",
+      "runtimeHash": "0x82e77f7b511b5390b9ed672917d24d02f51cde204e2fcfd13645f3a07151ae60",
+      "args": [
+        "0x9754E0Bceb3ce9D1757441e96EdaFeAE697beDC7"
+      ]
+    },
+    "BurseRegistry": {
+      "address": "0xeA6051E18135E50423f100BF8741BCD9E0695762",
+      "tx": "0x123accc4a8059e3352dc402431ce7a37b9bdd5360eb42d9a51606f7a34f7fdf2",
+      "gasUsed": "1500000",
+      "runtimeHash": "0xfb249917f02362b8b5f6185f792a47cc66f8d057601b7859c9e46b4c568353ca",
+      "args": [
+        "0xE27c6889a00bF9C922Ac676247BC72cE61f4D230"
+      ]
+    },
+    "BurseVaultImplementation": {
+      "address": "0xae173Ca279a4923dcE2922a51D2D048e9E2F0b3c"
+    },
+    "LastKeyVerifier": {
+      "address": "0x2D8Aaf8D29a9fFb111C3Bf89a296035f66D3ffA2"
+    }
+  },
+  "txs": [
+    {
+      "what": "MsgOpenEVMWindow for 3 deployments",
+      "hash": "45493A5F29313A126ED913AA08CEA17144EBF8813D564DAB3207DB5FAC9C7624",
+      "kind": "native"
+    },
+    {
+      "what": "deploy BurseAdmin",
+      "hash": "0x1a68bd4ea02f78b5b60094ca6f04250e17c22c64b4844248b9c9520dbd56fb94",
+      "kind": "evm",
+      "gasUsed": "3227401"
+    },
+    {
+      "what": "deploy BurseFactory",
+      "hash": "0x88b3bee7b028f8f4cc9656e25d477cbd6f4561a48672baa83cfcb1b170faddcd",
+      "kind": "evm",
+      "gasUsed": "6640957"
+    },
+    {
+      "what": "deploy BurseRegistry",
+      "hash": "0x123accc4a8059e3352dc402431ce7a37b9bdd5360eb42d9a51606f7a34f7fdf2",
+      "kind": "evm",
+      "gasUsed": "1500000"
+    }
+  ],
+  "deployer": "0xEA7D02768Ea21c6C59Ed4Ca81C39492a6EB620D4"
+}

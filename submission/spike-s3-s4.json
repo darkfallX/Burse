@@ -1,0 +1,28 @@
+{
+  "spike": "S3+S4",
+  "at": "2026-12-02T11:21:46.511Z",
+  "verifier": "0x2D8Aaf8D29a9fFb111C3Bf89a296035f66D3ffA2",
+  "s3": {
+    "worst case (all-zero digits)": {
+      "verifies": true,
+      "gas": "277580",
+      "keccakCalls": 991
+    },
+    "typical message": {
+      "verifies": true,
+      "gas": "185156",
+      "keccakCalls": 481
+    }
+  },
+  "s4": {
+    "pqcVerify": {
+      "verifies": true,
+      "gas": "312200",
+      "calldataBytes": 7460
+    },
+    "pqcKeyStatus": {
+      "gas": "24026"
+    }
+  },
+  "pass": true
+}

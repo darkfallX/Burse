@@ -1,0 +1,321 @@
+<title>Burse Taste Interview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,700&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@500;800&family=Archivo+Black&display=swap">
+<style>
+/* Layout: one calm column of questions; each answer is a card holding a small visual sample. Neutral on purpose, so it doesn't steer the answers. */
+:root {
+  --bg: #f6f6f3; --surface: #ffffff; --ink: #17181a; --muted: #5d6066; --line: #dcdcd6;
+  --pick: #1c4fd8; --pick-soft: #e7edff; --ok: #157347;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121315; --surface: #1b1c1f; --ink: #ececea; --muted: #a2a5ab; --line: #2e3034;
+  --pick: #8aa8ff; --pick-soft: #1e2a4a; --ok: #5cc98e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121315; --surface: #1b1c1f; --ink: #ececea; --muted: #a2a5ab; --line: #2e3034;
+  --pick: #8aa8ff; --pick-soft: #1e2a4a; --ok: #5cc98e; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 96px }
+.wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 28px }
+header h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 8px; text-wrap: balance; letter-spacing: -0.01em }
+header p { margin: 0; color: var(--muted); max-width: 65ch }
+.status { font-size: .85rem; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 12px }
+.status b { color: var(--ok); font-weight: 600 }
+section.q { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 14px; min-width: 0 }
+.q h2 { margin: 0; font-size: 1.08rem; text-wrap: balance }
+.q h2 small { font-weight: 500; color: var(--muted); font-size: .8rem; margin-left: 6px; letter-spacing: .02em }
+.q .help { margin: -8px 0 0; color: var(--muted); font-size: .9rem; max-width: 65ch }
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px }
+.opt { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); min-width: 0 }
+.opt:hover { border-color: var(--muted) }
+.opt:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px }
+.opt[aria-pressed="true"] { border-color: var(--pick); box-shadow: 0 0 0 2px var(--pick); background: var(--pick-soft) }
+.opt .s { height: 104px; position: relative; overflow: hidden; border-bottom: 1px solid var(--line) }
+.opt .t { padding: 10px 12px 12px; display: grid; gap: 2px }
+.opt .t strong { font-size: .92rem; font-weight: 600 }
+.opt .t span { font-size: .8rem; color: var(--muted) }
+.opt .t a { font-size: .78rem; color: var(--pick); width: fit-content }
+.note { width: 100%; min-height: 44px; resize: vertical; font: inherit; font-size: .9rem; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink) }
+.none { all: unset; cursor: pointer; font-size: .85rem; color: var(--muted); border: 1px dashed var(--line); padding: 6px 10px; border-radius: 6px; width: fit-content }
+.none[aria-pressed="true"] { color: var(--ink); border-style: solid; border-color: var(--pick) }
+.none:focus-visible { outline: 2px solid var(--pick) }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line);
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; z-index: 5 }
+.btn { all: unset; cursor: pointer; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: .92rem; border: 1px solid var(--line) }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.btn:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px }
+#count { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums }
+textarea#copybox { width: 100%; min-height: 160px; font: 12px/1.4 var(--mono); }
+
+/* ---- visual samples (fixed colours on purpose: each one is a picture of a choice) ---- */
+.fill { position: absolute; inset: 0 }
+.c { position: absolute; border-radius: 4px }
+.txt { position: absolute; font-family: var(--sans) }
+@keyframes rise { from { transform: translateY(14px); opacity: .2 } to { transform: none; opacity: 1 } }
+@keyframes slide { 0%,100% { transform: translateX(0) } 50% { transform: translateX(70px) } }
+@keyframes pulse { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+@keyframes sweep { from { transform: translateX(-100%) } to { transform: translateX(260%) } }
+@keyframes tick { 0%,70% { width: 0 } 100% { width: 72% } }
+@media (prefers-reduced-motion: reduce) { .anim * { animation-duration: 6s !important } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Burse: how should it look and feel?</h1>
+    <p>Pick what you like under each question. Every card shows a small sample. You can pick more than one where it says so, add a note, or press "None of these". Answers save as you go, and I read them back before designing anything.</p>
+    <div class="status"><span id="saveState">Not saved yet</span><span id="countTop"></span></div>
+  </header>
+  <div id="qs" class="wrap" style="gap:20px"></div>
+  <section class="q" id="copyArea" hidden>
+    <h2>Your answers as text</h2>
+    <p class="help">If saving didn't work, copy this and paste it into the chat.</p>
+    <textarea id="copybox" readonly></textarea>
+  </section>
+</div>
+<div class="bar">
+  <span id="count"></span>
+  <button class="btn" id="copyBtn" type="button">Copy as text</button>
+  <button class="btn primary" id="doneBtn" type="button">I'm done</button>
+</div>
+
+<script>
+const S = {
+  // small helpers for sample pictures
+  box: (bg, inner = "") => `<div class="fill" style="background:${bg}">${inner}</div>`,
+  t: (x, y, txt, css) => `<div class="txt" style="left:${x}px;top:${y}px;${css}">${txt}</div>`,
+  r: (x, y, w, h, bg, extra = "") => `<div class="c" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};${extra}"></div>`,
+};
+const sw = (cols) => S.box(cols[0], cols.slice(1).map((c, i) => S.r(14 + i * 40, 30, 32, 44, c, "border-radius:6px")).join(""));
+
+const QUESTIONS = [
+  { id: "first", title: "What does a visitor see first?", help: "A judge has about two minutes. A parent has longer.", max: 1, options: [
+    { id: "story", label: "The story first", desc: "Ngozi in Houston, Amara in Enugu, one screen, then the doors.",
+      sample: S.box("#f4f1ea", S.t(12, 12, "Ngozi pays Amara's school<br>from 10,000 km away.", "font:700 13px/1.25 Georgia,serif;color:#222") + S.r(12, 62, 60, 18, "#1f3d2b") + S.r(78, 62, 60, 18, "#ddd")) },
+    { id: "doors", label: "The three doors straight away", desc: "Be the uncle · Be the school · Q-Day drill, as the first thing.",
+      sample: S.box("#fff", S.r(10, 18, 54, 68, "#eef1f6", "border:1px solid #ccd") + S.r(70, 18, 54, 68, "#eef1f6", "border:1px solid #ccd") + S.r(130, 18, 54, 68, "#1b2440") + S.t(16, 40, "Uncle", "font:600 11px var(--sans);color:#333") + S.t(76, 40, "School", "font:600 11px var(--sans);color:#333") + S.t(134, 40, "Q-Day", "font:600 11px var(--sans);color:#fff")) },
+    { id: "guided", label: "A guided demo", desc: "The page plays the 18 years for you, step by step, with pauses.",
+      sample: S.box("#111", S.r(12, 74, 170, 4, "#333") + `<div class="anim"><div class="c" style="left:12px;top:74px;height:4px;background:#e8b04a;animation:tick 4s infinite"></div></div>` + S.t(12, 20, "Age 11 · JSS1 term 2", "font:600 12px var(--sans);color:#eee") + S.t(12, 42, "Paid ₦310,000 to Crown Sec.", "font:12px var(--mono);color:#9a9")) },
+    { id: "app", label: "The app itself", desc: "Open on a live demo trust: balance, next payment, agent log.",
+      sample: S.box("#fafafa", S.t(12, 10, "Amara's Burse", "font:600 11px var(--sans);color:#666") + S.t(12, 26, "$18,420", "font:700 22px var(--sans);color:#111") + S.r(12, 64, 80, 10, "#cfe8d6") + S.r(12, 80, 120, 10, "#e5e5e5")) },
+  ]},
+  { id: "mood", title: "Overall mood", help: "Pick up to two.", max: 2, options: [
+    { id: "bright", label: "Clean and bright", desc: "White, lots of air, calm type.", sample: S.box("#fff", S.r(14, 20, 100, 8, "#222") + S.r(14, 36, 140, 5, "#ccc") + S.r(14, 46, 120, 5, "#ccc") + S.r(14, 66, 50, 18, "#2563eb", "border-radius:9px")) },
+    { id: "darkprecise", label: "Dark and precise", desc: "Near-black, thin lines, exact numbers.", sample: S.box("#0d0f12", S.r(14, 20, 100, 8, "#e6e6e6") + S.r(14, 40, 170, 1, "#2b2f36") + S.r(14, 56, 170, 1, "#2b2f36") + S.t(14, 66, "0 fUSD moved", "font:12px var(--mono);color:#8fd18f")) },
+    { id: "bold", label: "Bold and colourful", desc: "Big blocks of colour, confident.", sample: S.box("#ffd23f", S.r(0, 0, 90, 104, "#ff5a36", "border-radius:0") + S.t(100, 30, "Fees<br>paid.", "font:900 20px/1 var(--sans);color:#111")) },
+    { id: "warm", label: "Warm and human", desc: "Soft tones, people, handwriting-like warmth.", sample: S.box("#f6ede3", `<div class="c" style="left:16px;top:18px;width:52px;height:52px;border-radius:50%;background:#d9a27a"></div>` + S.t(80, 24, "For Amara,<br>from Mum.", "font:italic 15px/1.2 Georgia,serif;color:#5a3a26")) },
+    { id: "glow", label: "Futuristic glow", desc: "Dark with light trails, gradients, a bit sci-fi.", sample: S.box("radial-gradient(circle at 70% 40%, #1fd1c1 0%, #0b2e4a 45%, #050914 80%)", S.t(14, 64, "Post-quantum", "font:600 13px var(--sans);color:#bff")) },
+    { id: "playful", label: "Playful and loud", desc: "Stickers, wobbly shapes, jokes.", sample: S.box("#c7f0ff", S.r(18, 18, 50, 50, "#ff7ab6", "border-radius:40% 60% 55% 45%;transform:rotate(-8deg)") + S.r(90, 40, 70, 34, "#ffe14d", "border-radius:18px;transform:rotate(6deg)")) },
+    { id: "luxury", label: "Quiet luxury", desc: "Restrained, expensive paper, small serif.", sample: S.box("#efece6", S.t(14, 34, "BURSE", "font:400 18px Georgia,serif;letter-spacing:.35em;color:#2b2a28") + S.r(14, 66, 40, 1, "#2b2a28")) },
+    { id: "official", label: "Official paper", desc: "Certificates, receipts, school ledgers, stamps.", sample: S.box("#fbf8ef", S.r(10, 10, 174, 84, "transparent", "border:2px double #6b5b3a;border-radius:2px") + S.t(20, 20, "RECEIPT No. 0417", "font:600 10px var(--mono);color:#6b5b3a") + `<div class="c" style="left:120px;top:44px;width:44px;height:44px;border-radius:50%;border:2px solid #b33a3a;transform:rotate(-14deg)"></div>` + S.t(126, 58, "PAID", "font:800 11px var(--sans);color:#b33a3a;transform:rotate(-14deg)")) },
+  ]},
+  { id: "refs", title: "Sites you like the feel of", help: "Pick any. Open them to compare. The one-line descriptions are from my memory, so check the real site.", max: 99, options: [
+    { id: "linear", label: "Linear", url: "https://linear.app", desc: "Dark, precise, product shots, fine gradients.", sample: S.box("#08090a", S.r(20, 24, 150, 60, "#16171a", "border:1px solid #2a2b30")) },
+    { id: "stripe", label: "Stripe", url: "https://stripe.com", desc: "Bright, colourful waves, very polished docs.", sample: S.box("linear-gradient(120deg,#ff7a59,#ffcb57 40%,#80e9ff)", S.r(14, 50, 120, 30, "#fff", "opacity:.9")) },
+    { id: "vercel", label: "Vercel", url: "https://vercel.com", desc: "Black and white, sharp grid, minimal.", sample: S.box("#000", S.r(80, 30, 0, 0, "transparent", "border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:34px solid #fff;border-radius:0")) },
+    { id: "raycast", label: "Raycast", url: "https://raycast.com", desc: "Dark, glossy, keyboard-tool feel.", sample: S.box("#0b0b0d", S.r(30, 24, 134, 56, "#1d1d21", "border-radius:10px;box-shadow:0 0 30px #ff636366")) },
+    { id: "apple", label: "Apple", url: "https://apple.com", desc: "Huge product photos, big short headlines.", sample: S.box("#f5f5f7", S.t(30, 18, "Pro.", "font:700 28px var(--sans);color:#111") + S.r(60, 62, 70, 30, "#ccc", "border-radius:14px 14px 0 0")) },
+    { id: "paystack", label: "Paystack", url: "https://paystack.com", desc: "Nigerian fintech: friendly, blue, clear.", sample: S.box("#fff", S.r(14, 18, 90, 10, "#011b33") + S.r(14, 60, 70, 20, "#0ba4db", "border-radius:6px")) },
+    { id: "wise", label: "Wise", url: "https://wise.com", desc: "Money abroad; bright green, plain words.", sample: S.box("#9fe870", S.t(14, 30, "Send money<br>home.", "font:900 17px/1 var(--sans);color:#163300")) },
+    { id: "mercury", label: "Mercury", url: "https://mercury.com", desc: "Banking: calm, soft, premium.", sample: S.box("#f0eee9", S.r(30, 20, 134, 64, "#fff", "border-radius:12px;box-shadow:0 6px 18px #0001")) },
+    { id: "gumroad", label: "Gumroad", url: "https://gumroad.com", desc: "Loud, pink, thick black outlines.", sample: S.box("#ff90e8", S.r(26, 24, 120, 50, "#fff", "border:3px solid #000;box-shadow:5px 5px 0 #000;border-radius:4px")) },
+    { id: "arc", label: "Arc", url: "https://arc.net", desc: "Playful colour, soft shapes, personality.", sample: S.box("linear-gradient(135deg,#ffb3c7,#b3c7ff)", S.r(30, 26, 120, 50, "#fff8", "border-radius:16px")) },
+    { id: "framer", label: "Framer", url: "https://framer.com", desc: "Dark, motion-heavy, showy.", sample: S.box("#000", S.r(60, 22, 60, 60, "#0099ff", "border-radius:0 50% 50% 50%")) },
+    { id: "antigravity", label: "Antigravity", url: "https://antigravity.google", desc: "Google's agent IDE site; I haven't seen it recently, so judge it yourself.", sample: S.box("#fff", S.t(14, 40, "?", "font:700 26px var(--sans);color:#999")) },
+  ]},
+  { id: "theme", title: "Light or dark?", max: 1, options: [
+    { id: "light", label: "Light only", sample: S.box("#fff", S.r(14, 20, 120, 8, "#222") + S.r(14, 36, 160, 5, "#ccc")) },
+    { id: "lightfirst", label: "Both, light first", sample: S.box("linear-gradient(90deg,#fff 60%,#111 60%)") },
+    { id: "darkfirst", label: "Both, dark first", sample: S.box("linear-gradient(90deg,#111 60%,#fff 60%)") },
+    { id: "dark", label: "Dark only", sample: S.box("#111", S.r(14, 20, 120, 8, "#eee") + S.r(14, 36, 160, 5, "#444")) },
+  ]},
+  { id: "colourAmount", title: "How much colour?", max: 1, options: [
+    { id: "mono", label: "Almost none", desc: "Black, white, greys; colour only for meaning.", sample: S.box("#fff", S.r(14, 30, 160, 6, "#222") + S.r(14, 44, 130, 6, "#999") + S.r(14, 70, 8, 8, "#1a7f37", "border-radius:50%")) },
+    { id: "accent", label: "One accent", desc: "Neutral page, one colour for actions.", sample: S.box("#fff", S.r(14, 30, 160, 6, "#222") + S.r(14, 60, 70, 22, "#1f5f3a", "border-radius:6px")) },
+    { id: "rich", label: "Rich", desc: "Coloured sections and backgrounds.", sample: S.box("#1f5f3a", S.r(0, 60, 194, 44, "#e8b04a", "border-radius:0")) },
+  ]},
+  { id: "colour", title: "Main colour", help: "Pick one, or say in the note.", max: 1, options: [
+    { id: "green", label: "School-uniform green", desc: "Deep green, like a crest or the flag.", sample: sw(["#f3f5f1", "#1f5f3a", "#2f7d4f", "#cfe3d4"]) },
+    { id: "ink", label: "Ink blue", desc: "Fountain-pen and exercise-book blue.", sample: sw(["#f2f4f8", "#1b2a6b", "#3048a8", "#d4dbf2"]) },
+    { id: "maroon", label: "Ledger maroon", desc: "Old bank books, school ties.", sample: sw(["#f7f2f1", "#6b1f2a", "#9a3442", "#ead3d6"]) },
+    { id: "brass", label: "Brass and gold", desc: "Keys, seals, prize medals.", sample: sw(["#f6f2e8", "#8a6a1f", "#c99a2e", "#efe0b8"]) },
+    { id: "teal", label: "Deep teal", desc: "Calm, a bit technical.", sample: sw(["#eef5f4", "#0f4c4a", "#167370", "#c8e3e1"]) },
+    { id: "neutral", label: "No main colour", desc: "Ink on paper; red and green only for meaning.", sample: sw(["#ffffff", "#111111", "#666666", "#d8d8d8"]) },
+  ]},
+  { id: "type", title: "Lettering", max: 2, help: "Pick up to two (headings and body can differ).", options: [
+    { id: "light", label: "Light and thin", sample: S.box("#fff", S.t(12, 30, "School fees", "font:300 24px var(--sans);color:#222")) },
+    { id: "heavy", label: "Heavy and loud", sample: S.box("#fff", S.t(12, 30, "School fees", "font:400 22px 'Archivo Black',var(--sans);color:#111")) },
+    { id: "serif", label: "Serif", sample: S.box("#fff", S.t(12, 30, "School fees", "font:700 24px Fraunces,Georgia,serif;color:#222")) },
+    { id: "round", label: "Round and friendly", sample: S.box("#fff", S.t(12, 30, "School fees", "font:800 24px Nunito,var(--sans);color:#222")) },
+    { id: "code", label: "Code style", sample: S.box("#fff", S.t(12, 34, "school_fees", "font:600 19px var(--mono);color:#222")) },
+  ]},
+  { id: "shape", title: "Corners and shapes", max: 1, options: [
+    { id: "sharp", label: "Sharp", sample: S.box("#fff", S.r(30, 24, 130, 56, "#e9ecef", "border-radius:0;border:1px solid #999")) },
+    { id: "slight", label: "Slightly rounded", sample: S.box("#fff", S.r(30, 24, 130, 56, "#e9ecef", "border-radius:6px;border:1px solid #999")) },
+    { id: "soft", label: "Soft and pill-shaped", sample: S.box("#fff", S.r(30, 24, 130, 56, "#e9ecef", "border-radius:28px;border:1px solid #999")) },
+    { id: "paper", label: "Paper: tickets, tear-offs, stamps", sample: S.box("#fff", S.r(30, 24, 130, 56, "#fbf6e6", "border-radius:0;border:1px dashed #a08a50;-webkit-mask:radial-gradient(circle 6px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat")) },
+  ]},
+  { id: "density", title: "How full is the screen?", max: 1, options: [
+    { id: "airy", label: "Airy", desc: "Few things, lots of space.", sample: S.box("#fff", S.r(60, 40, 74, 8, "#333")) },
+    { id: "balanced", label: "Balanced", sample: S.box("#fff", S.r(14, 16, 80, 8, "#333") + S.r(14, 34, 166, 5, "#bbb") + S.r(14, 46, 140, 5, "#bbb") + S.r(14, 70, 70, 18, "#ddd")) },
+    { id: "dense", label: "Dense, like a dashboard", sample: S.box("#fff", Array.from({ length: 6 }, (_, i) => S.r(8 + (i % 3) * 62, 10 + Math.floor(i / 3) * 46, 56, 40, "#eceff3")).join("")) },
+  ]},
+  { id: "motion", title: "How much motion?", help: "The samples move.", max: 1, options: [
+    { id: "none", label: "None", desc: "Nothing moves.", sample: S.box("#fff", S.r(30, 40, 60, 24, "#c9d3df")) },
+    { id: "subtle", label: "Subtle", desc: "Things settle in gently.", sample: S.box("#fff", `<div class="anim">${S.r(30, 40, 60, 24, "#c9d3df", "animation:rise 2.4s ease-out infinite alternate")}</div>`) },
+    { id: "expressive", label: "Expressive", desc: "Movement that explains: money flowing to the school.", sample: S.box("#fff", S.r(12, 46, 26, 26, "#ddd") + S.r(156, 46, 26, 26, "#ddd") + `<div class="anim">${S.r(40, 54, 10, 10, "#1f5f3a", "border-radius:50%;animation:slide 2s ease-in-out infinite")}</div>`) },
+    { id: "cinematic", label: "Cinematic", desc: "Big scenes, light sweeps, scroll stories.", sample: S.box("#0b1020", `<div class="anim"><div class="c" style="left:0;top:0;width:60px;height:104px;background:linear-gradient(90deg,#0000,#fff3,#0000);animation:sweep 2.6s linear infinite"></div></div>` + S.t(14, 60, "Q-Day.", "font:700 20px var(--sans);color:#fff")) },
+  ]},
+  { id: "pictures", title: "Kinds of pictures", max: 99, help: "Pick any.", options: [
+    { id: "none", label: "None", sample: S.box("#fff", S.r(14, 30, 160, 6, "#222") + S.r(14, 44, 130, 6, "#bbb")) },
+    { id: "product", label: "Product visuals", desc: "Real invoices, receipts, the paper key, the timeline.", sample: S.box("#eef0f3", S.r(20, 14, 70, 80, "#fff", "box-shadow:0 2px 8px #0002") + S.r(100, 24, 76, 60, "#fff", "box-shadow:0 2px 8px #0002;transform:rotate(4deg)")) },
+    { id: "photos", label: "Real photos", desc: "Students, schools in Enugu, a nurse's shift.", sample: S.box("linear-gradient(160deg,#7b5a3c,#c79a6b 50%,#3c4f2e)") },
+    { id: "illus", label: "Illustrations", desc: "Drawn people and places.", sample: S.box("#fdf3e7", `<div class="c" style="left:70px;top:22px;width:40px;height:40px;border-radius:50%;background:#e2a06b"></div>` + S.r(60, 62, 60, 40, "#2f7d4f", "border-radius:20px 20px 0 0")) },
+    { id: "3d", label: "3D", desc: "A rendered vault, key or seal.", sample: S.box("radial-gradient(circle at 40% 35%,#fff,#c9b27a 30%,#6b5320 70%)") },
+  ]},
+  { id: "nav", title: "Navigation layout", max: 1, options: [
+    { id: "top", label: "Top bar", sample: S.box("#fff", S.r(0, 0, 194, 18, "#e4e7eb", "border-radius:0")) },
+    { id: "side", label: "Side bar", sample: S.box("#fff", S.r(0, 0, 46, 104, "#e4e7eb", "border-radius:0")) },
+    { id: "long", label: "One long page", sample: S.box("#fff", Array.from({ length: 4 }, (_, i) => S.r(40, 6 + i * 25, 114, 18, "#e4e7eb")).join("")) },
+    { id: "phone", label: "Phone first, bottom tabs", sample: S.box("#fff", S.r(64, 6, 66, 92, "#f3f4f6", "border:2px solid #333;border-radius:10px") + S.r(66, 82, 62, 14, "#d0d4da", "border-radius:0 0 8px 8px")) },
+  ]},
+  { id: "culture", title: "How strongly should Nigeria and the family story show?", max: 1, options: [
+    { id: "invisible", label: "Not at all", desc: "Neutral and global.", sample: S.box("#fff", S.t(14, 40, "Education trust", "font:600 15px var(--sans);color:#222")) },
+    { id: "light", label: "Light touches", desc: "₦ amounts, real place names, real school terms (JSS1, WAEC).", sample: S.box("#fff", S.t(14, 30, "JSS1 · Term 2", "font:600 13px var(--sans);color:#555") + S.t(14, 50, "₦310,000", "font:700 20px var(--sans);color:#1f5f3a")) },
+    { id: "strong", label: "Strong", desc: "Patterns, uniform colours, crest-like marks, local photos.", sample: S.box("repeating-linear-gradient(45deg,#1f5f3a 0 10px,#e8b04a 10px 20px,#f5efe2 20px 30px)") },
+  ]},
+  { id: "hero", title: "Which object should carry the brand?", help: "The one thing people remember.", max: 2, options: [
+    { id: "lastkey", label: "The paper Last Key", desc: "A printed sheet with a QR code, kept in a drawer for Q-Day.", sample: S.box("#fbf8ef", S.r(30, 12, 80, 80, "#fff", "border:1px solid #bbb") + S.r(44, 26, 40, 40, "repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/10px 10px", "border-radius:0")) },
+    { id: "receipt", label: "The school receipt", desc: "Every payment as a signed receipt.", sample: S.box("#eee", S.r(54, 6, 86, 98, "#fff", "border-radius:0") + S.r(64, 20, 60, 4, "#bbb") + S.r(64, 30, 46, 4, "#bbb") + S.t(66, 70, "PAID", "font:800 12px var(--sans);color:#1f5f3a")) },
+    { id: "timeline", label: "The 18-year timeline", desc: "From JSS1 to graduation, every term a mark.", sample: S.box("#fff", S.r(10, 52, 174, 2, "#333") + Array.from({ length: 9 }, (_, i) => S.r(10 + i * 21, 46, 2, 14, i < 5 ? "#1f5f3a" : "#bbb", "border-radius:0")).join("")) },
+    { id: "vault", label: "The vault and its modes", desc: "Normal, sunset, Q-Day: a switch or dial.", sample: S.box("#14171c", `<div class="c" style="left:62px;top:18px;width:68px;height:68px;border-radius:50%;border:6px solid #3a4250"></div>` + S.r(94, 26, 4, 26, "#e8b04a")) },
+    { id: "agent", label: "The agent's journal", desc: "Every decision written down and signed.", sample: S.box("#0f1115", S.t(10, 14, "09:14 paid inv#41", "font:11px var(--mono);color:#8fd18f") + S.t(10, 34, "09:20 refused uncle", "font:11px var(--mono);color:#e0a0a0") + S.t(10, 54, "09:21 signed ✓", "font:11px var(--mono);color:#aaa")) },
+  ]},
+  { id: "clainova", title: "Burse and Clainova", help: "Your other entry. Should they look related?", max: 1, options: [
+    { id: "family", label: "Same family", desc: "Clearly from the same builder.", sample: S.box("#fff", S.r(20, 30, 70, 44, "#eee") + S.r(104, 30, 70, 44, "#eee")) },
+    { id: "distinct", label: "Completely different", desc: "Its own identity.", sample: S.box("#fff", S.r(20, 30, 70, 44, "#eee") + S.r(104, 30, 70, 44, "#1f5f3a", "border-radius:22px")) },
+    { id: "dontcare", label: "Doesn't matter", sample: S.box("#fff", S.t(70, 36, "—", "font:600 24px var(--sans);color:#999")) },
+  ]},
+];
+
+const FREE = { id: "anything", title: "Anything else?", help: "In your own words: likes, hates, links, a site you saw, a feeling you want a parent to have." };
+
+let answers = {};      // { qid: { picks: [], none: false, note: "" } }
+let db = null, docRef = null, saveTimer = null;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const get = (id) => (answers[id] ||= { picks: [], none: false, note: "" });
+
+function render() {
+  const root = $("#qs");
+  root.innerHTML = "";
+  [...QUESTIONS, FREE].forEach((q, n) => {
+    const a = get(q.id);
+    const sec = document.createElement("section");
+    sec.className = "q";
+    const limit = q.max === 99 ? "pick any" : q.max === 1 ? "pick one" : `pick up to ${q.max}`;
+    sec.innerHTML = `<h2>${n + 1}. ${esc(q.title)}${q.options ? `<small>${limit}</small>` : ""}</h2>` + (q.help ? `<p class="help">${esc(q.help)}</p>` : "");
+    if (q.options) {
+      const grid = document.createElement("div");
+      grid.className = "opts";
+      q.options.forEach((o) => {
+        const b = document.createElement("div");
+        b.className = "opt";
+        b.tabIndex = 0;
+        b.setAttribute("role", "button");
+        b.setAttribute("aria-pressed", a.picks.includes(o.id));
+        b.innerHTML = `<div class="s" aria-hidden="true">${o.sample || ""}</div><div class="t"><strong>${esc(o.label)}</strong>${o.desc ? `<span>${esc(o.desc)}</span>` : ""}${o.url ? `<a href="${o.url}" target="_blank" rel="noopener">Open ${esc(o.label)} ↗</a>` : ""}</div>`;
+        const toggle = (e) => { if (e.target.closest("a")) return; pick(q, o.id); };
+        b.addEventListener("click", toggle);
+        b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(e); } });
+        grid.append(b);
+      });
+      sec.append(grid);
+      const none = document.createElement("button");
+      none.type = "button"; none.className = "none"; none.textContent = "None of these";
+      none.setAttribute("aria-pressed", a.none);
+      none.onclick = () => { a.none = !a.none; if (a.none) a.picks = []; changed(true); };
+      sec.append(none);
+    }
+    const note = document.createElement("textarea");
+    note.className = "note"; note.id = "note-" + q.id;
+    note.placeholder = q.options ? "Add a note (optional)" : "Write anything here";
+    if (!q.options) note.style.minHeight = "110px";
+    note.value = a.note;
+    note.addEventListener("input", () => { a.note = note.value; changed(false); });
+    sec.append(note);
+    root.append(sec);
+  });
+  updateCount();
+}
+
+function pick(q, id) {
+  const a = get(q.id);
+  a.none = false;
+  if (a.picks.includes(id)) a.picks = a.picks.filter((x) => x !== id);
+  else if (q.max === 1) a.picks = [id];
+  else if (a.picks.length < q.max) a.picks.push(id);
+  else { a.picks.shift(); a.picks.push(id); }
+  changed(true);
+}
+
+function answered() { return QUESTIONS.filter((q) => { const a = get(q.id); return a.picks.length || a.none || a.note.trim(); }).length; }
+function updateCount() { const t = `${answered()} of ${QUESTIONS.length} answered`; $("#count").textContent = t; $("#countTop").textContent = t; }
+
+function changed(rerender) {
+  if (rerender) { const y = scrollY; render(); scrollTo(0, y); } else updateCount();
+  try { localStorage.setItem("burse-taste", JSON.stringify(answers)); } catch {}
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(save, 700);
+  $("#saveState").textContent = "Saving…";
+}
+
+async function save(done = false) {
+  if (!docRef) { $("#saveState").textContent = "Saved in this browser only. Use Copy as text."; return; }
+  try {
+    await docRef.set({ answers, text: asText(), done, updatedAt: new Date().toISOString() });
+    $("#saveState").innerHTML = done ? "<b>Sent.</b> Tell me in the chat that you're done." : "<b>Saved.</b> Claude can read these answers.";
+  } catch (e) {
+    $("#saveState").textContent = "Couldn't save (" + (e?.code || "error") + "). Use Copy as text.";
+  }
+}
+
+function asText() {
+  const lines = [];
+  [...QUESTIONS, FREE].forEach((q, n) => {
+    const a = get(q.id);
+    const labels = (q.options || []).filter((o) => a.picks.includes(o.id)).map((o) => o.label);
+    let line = `${n + 1}. ${q.title}: ` + (a.none ? "None of these" : labels.join(", ") || "(no pick)");
+    if (a.note.trim()) line += ` | Note: ${a.note.trim()}`;
+    lines.push(line);
+  });
+  return lines.join("\n");
+}
+
+$("#copyBtn").onclick = async () => {
+  const text = asText();
+  $("#copyArea").hidden = false;
+  $("#copybox").value = text;
+  try { await navigator.clipboard.writeText(text); $("#copyBtn").textContent = "Copied"; }
+  catch { $("#copybox").select(); $("#copyBtn").textContent = "Select and copy below"; }
+};
+$("#doneBtn").onclick = () => { clearTimeout(saveTimer); save(true); };
+
+try { answers = JSON.parse(localStorage.getItem("burse-taste") || "{}") || {}; } catch { answers = {}; }
+render();
+
+(async () => {
+  try {
+    db = await window.claude?.use?.("db");
+    if (!db) { $("#saveState").textContent = "Saving isn't available here. Use Copy as text when you finish."; return; }
+    docRef = db.doc("answers/latest");
+    const snap = await docRef.get();
+    if (snap.exists && !Object.keys(answers).length) { answers = snap.data().answers || {}; render(); }
+    $("#saveState").textContent = snap.exists ? "Loaded your saved answers." : "Ready. Answers save as you pick.";
+  } catch (e) {
+    $("#saveState").textContent = "Saving isn't available here. Use Copy as text when you finish.";
+  }
+})();
+</script>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Burse · school fees that reach the school</title>
+<meta name="description" content="An education trust on QoreChain. An AI agent pays the school, every term, for eighteen years, with post-quantum signatures and a hash-based fallback.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Varela+Round&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script>
+  // Theme before first paint: the saved choice, else the system's.
+  try { const t = localStorage.getItem("burse-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+</script>
+<script type="importmap">
+{ "imports": {
+  "ethers": "/vendor/ethers/ethers.min.js",
+  "@qorechain/pqc": "/vendor/@qorechain/pqc/index.js",
+  "@noble/post-quantum/": "/vendor/@noble/post-quantum/",
+  "@noble/hashes/": "/vendor/@noble/hashes/",
+  "@noble/curves/": "/vendor/@noble/curves/"
+} }
+</script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="sr" href="#app">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/" data-link><i aria-hidden="true"></i>Burse</a>
+    <nav class="seg" aria-label="Sections">
+      <a href="/" data-link data-nav="trust">Trust</a>
+      <a href="/payments" data-link data-nav="payments">Payments</a>
+      <a href="/playbook" data-link data-nav="playbook">Playbook</a>
+      <a href="/agent" data-link data-nav="agent">Agent</a>
+      <a href="/try" data-link data-nav="try">Try</a>
+    </nav>
+    <div class="top-right">
+      <span class="mode" id="mode" data-state="normal" role="status" aria-live="polite"><span class="led" aria-hidden="true"></span><span id="mode-text">Normal mode<span class="label-long"> · testnet</span></span></span>
+      <button class="theme" id="theme" type="button" aria-label="Theme: system"></button>
+    </div>
+  </div>
+</header>
+<main id="app" tabindex="-1"><div class="skel" style="height:240px"></div></main>
+<footer>
+  <div class="in">
+    <span>Burse on QoreChain's Diana testnet. Testnet amounts at demo scale; no real money.</span>
+    <span class="roles">Views for <a href="/parent" data-link>Parent</a><a href="/school" data-link>School</a><a href="/child" data-link>Amara</a></span>
+    <a href="/replay" data-link>Play 18 years</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<title>Burse Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Nunito:wght@500;700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600&family=Varela+Round&family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a chooser bar, then one full working app screen per direction. Each direction has its own layout, type and accent; all three show the same live demo trust. */
+:root {
+  --chrome-bg: #ffffff; --chrome-fg: #16171a; --chrome-muted: #6a6d73; --chrome-line: #e3e3df; --chrome-pick: #16171a;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+  --ok: #1d7a46; --bad: #b3261e;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chrome-bg: #111214; --chrome-fg: #efefed; --chrome-muted: #a3a6ac; --chrome-line: #2b2d31; --chrome-pick: #efefed; --ok: #5fcf8f; --bad: #ff8a80; color-scheme: dark } }
+:root[data-theme="dark"] { --chrome-bg: #111214; --chrome-fg: #efefed; --chrome-muted: #a3a6ac; --chrome-line: #2b2d31; --chrome-pick: #efefed; --ok: #5fcf8f; --bad: #ff8a80; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--chrome-bg); color: var(--chrome-fg); font: 15px/1.5 Inter, system-ui, sans-serif }
+.chooser { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--chrome-bg); border-bottom: 1px solid var(--chrome-line);
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--chrome-bg) }
+.chooser .lbl { font-size: .8rem; color: var(--chrome-muted); margin-right: 4px }
+.tab { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--chrome-line); font-size: .88rem; font-weight: 600 }
+.tab[aria-selected="true"] { background: var(--chrome-pick); color: var(--chrome-bg); border-color: var(--chrome-pick) }
+.tab:focus-visible, .pick:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px }
+.pick { all: unset; cursor: pointer; margin-left: auto; padding: 8px 16px; border-radius: 999px; background: var(--ok); color: #fff; font-weight: 700; font-size: .88rem }
+.pickstate { font-size: .8rem; color: var(--chrome-muted); width: 100% }
+.why { padding-block: 14px 4px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 980px; margin: 0 auto; color: var(--chrome-muted); font-size: .9rem }
+.why b { color: var(--chrome-fg) }
+.stage { padding-block: 12px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.frame { max-width: 1180px; margin: 0 auto; border-radius: 22px; overflow: hidden; border: 1px solid var(--chrome-line) }
+.fig { font-variant-numeric: tabular-nums }
+@media (prefers-reduced-motion: reduce) { .frame *, .frame *::before { animation: none !important; transition: none !important } }
+
+/* ================= A · Paper Key ================= */
+.A { --bg: #fbfbf9; --panel: #ffffff; --ink: #141414; --muted: #6d6d6a; --line: #e7e6e1; --accent: #141414; --soft: #f2f1ec; --paper: #fffdf8;
+  font-family: "M PLUS Rounded 1c", "Nunito", system-ui, sans-serif; background: var(--bg); color: var(--ink) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .A { --bg: #121212; --panel: #1a1a1a; --ink: #f1f0ec; --muted: #a09f9a; --line: #2a2a28; --accent: #f1f0ec; --soft: #1f1f1d; --paper: #f5f2ea } }
+:root[data-theme="dark"] .A { --bg: #121212; --panel: #1a1a1a; --ink: #f1f0ec; --muted: #a09f9a; --line: #2a2a28; --accent: #f1f0ec; --soft: #1f1f1d; --paper: #f5f2ea }
+.A .top { display: flex; align-items: center; gap: 22px; padding: 18px 28px; border-bottom: 1px solid var(--line); flex-wrap: wrap }
+.A .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: -.01em }
+.A .nav { display: flex; gap: 18px; font-size: .9rem; color: var(--muted); flex-wrap: wrap }
+.A .nav span:first-child { color: var(--ink); font-weight: 700 }
+.A .try { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap }
+.A .pill { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: .85rem; background: var(--panel); cursor: pointer }
+.A .pill.dark { background: var(--accent); color: var(--bg); border-color: var(--accent) }
+.A .main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 28px; padding: 36px 28px }
+.A h1 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.08; margin: 0 0 10px; font-weight: 800; letter-spacing: -.02em; text-wrap: balance }
+.A .sub { color: var(--muted); max-width: 46ch; margin: 0 0 26px }
+.A .kpis { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px }
+.A .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 14px 18px; min-width: 150px }
+.A .kpi small { color: var(--muted); font-size: .78rem; display: block }
+.A .kpi b { font-size: 1.45rem; font-weight: 800 }
+.A .tl { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 20px 20px 16px }
+.A .tl h3, .A .card h3 { margin: 0 0 12px; font-size: .95rem; font-weight: 700 }
+.A .rail { position: relative; height: 56px; margin: 6px 4px 4px }
+.A .rail .line { position: absolute; left: 0; right: 0; top: 26px; height: 3px; border-radius: 3px; background: var(--soft) }
+.A .rail .done { position: absolute; left: 0; top: 26px; height: 3px; border-radius: 3px; background: var(--accent); width: 0; transition: width 1.6s cubic-bezier(.2,.7,.2,1) }
+.A .rail .dot { position: absolute; top: 20px; width: 15px; height: 15px; border-radius: 50%; background: var(--panel); border: 2px solid var(--line); transform: translateX(-50%) }
+.A .rail .dot.on { border-color: var(--accent); background: var(--accent) }
+.A .rail .lab { position: absolute; top: 0; font-size: .7rem; color: var(--muted); transform: translateX(-50%); white-space: nowrap }
+.A .side { display: grid; gap: 16px; align-content: start }
+.A .sheet-wrap { perspective: 900px; display: grid; place-items: center; padding: 10px 0 4px }
+.A .sheet { width: min(300px, 100%); aspect-ratio: 210 / 260; background: var(--paper); color: #1a1a1a; border-radius: 14px; padding: 18px;
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.35), 0 2px 0 rgba(0,0,0,.04); transform: rotateX(14deg) rotateY(-16deg) rotateZ(2deg); transition: transform .8s cubic-bezier(.2,.7,.2,1); display: grid; grid-template-rows: auto 1fr auto; gap: 10px }
+.A .sheet:hover { transform: rotateX(4deg) rotateY(-4deg) }
+.A .sheet .hd { display: flex; justify-content: space-between; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #6b6b66 }
+.A .qr { width: 104px; height: 104px; border-radius: 10px; background: repeating-conic-gradient(#1a1a1a 0 25%, #fffdf8 0 50%) 0 0 / 13px 13px; justify-self: start; align-self: end }
+.A .sheet .ft { font-size: .72rem; color: #55554f; font-family: var(--mono) }
+.A .card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 18px }
+.A .row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .88rem }
+.A .row:first-of-type { border-top: 0 }
+.A .ok { color: var(--ok); font-weight: 700 } .A .no { color: var(--bad); font-weight: 700 }
+@media (max-width: 760px) { .A .main { grid-template-columns: 1fr; padding: 22px 16px } .A .top { padding: 14px 16px } .A .try { margin-left: 0 } }
+
+/* ================= B · Keynote ================= */
+.B { --bg: #f5f5f7; --panel: #ffffff; --ink: #1d1d1f; --muted: #6e6e73; --line: #e2e2e7; --accent: #0a7a5a; --accent-soft: #e3f3ec;
+  font-family: "Nunito Sans", "Nunito", system-ui, sans-serif; background: var(--bg); color: var(--ink) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .B { --bg: #000; --panel: #1c1c1e; --ink: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; --accent: #34c38f; --accent-soft: #10291f } }
+:root[data-theme="dark"] .B { --bg: #000; --panel: #1c1c1e; --ink: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; --accent: #34c38f; --accent-soft: #10291f }
+.B .top { display: flex; justify-content: center; gap: 26px; padding: 12px 20px; font-size: .8rem; color: var(--muted); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 85%, transparent); flex-wrap: wrap }
+.B .top b { color: var(--ink) }
+.B .hero { text-align: center; padding: 56px 20px 18px }
+.B .eyebrow { color: var(--accent); font-weight: 700; font-size: .95rem }
+.B h1 { font-family: Nunito, sans-serif; font-weight: 900; font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.02; letter-spacing: -.03em; margin: 8px auto 12px; max-width: 14ch; text-wrap: balance }
+.B .sub { color: var(--muted); font-size: 1.15rem; max-width: 44ch; margin: 0 auto 24px }
+.B .cta { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center }
+.B .btn { border-radius: 999px; padding: 11px 20px; font-weight: 700; background: var(--accent); color: #fff; cursor: pointer }
+.B .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent) }
+.B .years { margin: 44px auto 0; max-width: 980px; padding: 0 20px }
+.B .scrub { background: var(--panel); border-radius: 28px; padding: 26px; border: 1px solid var(--line) }
+.B .age { font-family: Nunito, sans-serif; font-weight: 900; font-size: 4.4rem; line-height: 1; letter-spacing: -.04em }
+.B .age small { font-size: 1rem; color: var(--muted); font-weight: 700; letter-spacing: 0; margin-left: 6px }
+.B input[type=range] { width: 100%; accent-color: var(--accent); margin: 18px 0 8px }
+.B .event { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: var(--accent-soft); min-height: 64px }
+.B .event .ic { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 900; flex: none }
+.B .event p { margin: 0; font-size: .95rem }
+.B .event small { color: var(--muted); font-family: var(--mono); font-size: .72rem; display: block; overflow-wrap: anywhere }
+.B .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 980px; margin: 18px auto 56px; padding: 0 20px }
+.B .tile { background: var(--panel); border-radius: 28px; padding: 22px; border: 1px solid var(--line); min-height: 210px; display: grid; align-content: space-between; gap: 14px; overflow: hidden; position: relative }
+.B .tile h3 { margin: 0; font-family: Nunito, sans-serif; font-weight: 800; font-size: 1.2rem }
+.B .tile p { margin: 0; color: var(--muted); font-size: .9rem }
+.B .key3d { height: 90px; position: relative }
+.B .key3d i { position: absolute; left: 50%; top: 50%; width: 120px; height: 76px; border-radius: 12px; background: linear-gradient(135deg, #fff, #e9e9ee); box-shadow: 0 18px 30px -16px rgba(0,0,0,.4); transform: translate(-50%, -50%) rotate(-10deg) skewX(-6deg); animation: float 5s ease-in-out infinite }
+.B .key3d i::after { content: ""; position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; background: repeating-conic-gradient(#1d1d1f 0 25%, #fff 0 50%) 0 0 / 8.5px 8.5px; border-radius: 4px }
+@keyframes float { 50% { transform: translate(-50%, -58%) rotate(-7deg) skewX(-6deg) } }
+.B .big { font-family: Nunito, sans-serif; font-weight: 900; font-size: 2.4rem; letter-spacing: -.03em }
+@media (max-width: 760px) { .B .tiles { grid-template-columns: 1fr } .B .hero { padding-top: 34px } }
+
+/* ================= C · Instrument ================= */
+.C { --bg: #ffffff; --panel: #f6f6f4; --ink: #171717; --muted: #707070; --line: #e8e8e5; --accent: #b07a1f; --accent-soft: #f6ecda; --chip: #fff;
+  font-family: Figtree, system-ui, sans-serif; background: var(--bg); color: var(--ink) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .C { --bg: #0e0e0e; --panel: #171717; --ink: #f0f0ee; --muted: #9b9b98; --line: #262626; --accent: #e0a94b; --accent-soft: #2a2114; --chip: #1e1e1e } }
+:root[data-theme="dark"] .C { --bg: #0e0e0e; --panel: #171717; --ink: #f0f0ee; --muted: #9b9b98; --line: #262626; --accent: #e0a94b; --accent-soft: #2a2114; --chip: #1e1e1e }
+.C .top { display: flex; align-items: center; gap: 16px; padding: 14px 22px; flex-wrap: wrap; border-bottom: 1px solid var(--line) }
+.C .brand { font-family: "Varela Round", sans-serif; font-size: 1.25rem; display: flex; align-items: center; gap: 8px }
+.C .brand i { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); display: inline-block }
+.C .seg { display: flex; background: var(--panel); border-radius: 999px; padding: 4px; gap: 2px; flex-wrap: wrap }
+.C .seg span { padding: 6px 14px; border-radius: 999px; font-size: .85rem; color: var(--muted); cursor: pointer }
+.C .seg span.on { background: var(--chip); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.08) }
+.C .mode { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: .85rem }
+.C .led { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent) }
+.C .grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; padding: 22px }
+.C .keycard { background: var(--panel); border-radius: 26px; padding: 20px; display: grid; gap: 14px; align-content: start }
+.C .keycard h3, .C .panel h3 { margin: 0; font-family: "Varela Round", sans-serif; font-weight: 400; font-size: 1.05rem }
+.C .slip { background: var(--chip); border-radius: 18px; padding: 16px; border: 1px dashed var(--line); display: grid; gap: 8px; position: relative; overflow: hidden }
+.C .slip .gen { font-family: var(--mono); font-size: .72rem; color: var(--muted) }
+.C .slip .status { display: inline-flex; gap: 6px; align-items: center; font-size: .82rem; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 4px 10px; width: fit-content; font-weight: 600 }
+.C .chains { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px }
+.C .chains b { height: 14px; border-radius: 4px; background: var(--line); transition: background .3s }
+.C .chains b.lit { background: var(--accent) }
+.C .btn { border-radius: 999px; padding: 10px 16px; font-weight: 600; background: var(--ink); color: var(--bg); text-align: center; cursor: pointer; font-size: .9rem }
+.C .btn.sec { background: var(--chip); color: var(--ink); border: 1px solid var(--line) }
+.C .right { display: grid; gap: 18px; min-width: 0 }
+.C .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.C .stat { background: var(--panel); border-radius: 20px; padding: 14px 16px }
+.C .stat small { color: var(--muted); font-size: .75rem }
+.C .stat b { display: block; font-size: 1.35rem; font-weight: 700 }
+.C .panel { background: var(--panel); border-radius: 26px; padding: 20px; min-width: 0 }
+.C .lanes { display: grid; gap: 8px; margin-top: 14px; overflow-x: auto }
+.C .lane { display: grid; grid-template-columns: 92px repeat(18, minmax(18px, 1fr)); gap: 3px; align-items: center; font-size: .75rem; color: var(--muted); min-width: 520px }
+.C .lane i { height: 22px; border-radius: 6px; background: var(--line) }
+.C .lane i.p { background: var(--ink) } .C .lane i.u { background: var(--accent) } .C .lane i.n { background: transparent; border: 1px dashed var(--line) }
+.C .journal { font-family: var(--mono); font-size: .78rem; display: grid; gap: 6px; margin-top: 12px }
+.C .journal div { display: flex; gap: 10px; min-width: 0 }
+.C .journal span:first-child { color: var(--muted); flex: none }
+.C .journal span:last-child { overflow-wrap: anywhere }
+@media (max-width: 860px) { .C .grid { grid-template-columns: 1fr; padding: 14px } .C .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) } .C .mode { margin-left: 0 } }
+</style>
+
+<div class="chooser" role="tablist" aria-label="Design directions">
+  <span class="lbl">Direction</span>
+  <button class="tab" role="tab" data-d="A" id="tabA">A · Paper Key</button>
+  <button class="tab" role="tab" data-d="B" id="tabB">B · Keynote</button>
+  <button class="tab" role="tab" data-d="C" id="tabC">C · Instrument</button>
+  <button class="pick" id="pickBtn" type="button">Pick this one</button>
+  <span class="pickstate" id="pickState">Look at all three, then pick one. Your pick saves for Claude to read.</span>
+</div>
+<p class="why" id="why"></p>
+<div class="stage"><div class="frame" id="frame"></div></div>
+
+<script>
+const WHY = {
+  A: "<b>Paper Key.</b> Opens on the trust itself. The printed Last Key sits beside it as a real object you can tilt. Ink on near-white, no colour except meaning (green paid, red refused). Rounded, heavy headings. Motion: the timeline fills as the years pass.",
+  B: "<b>Keynote.</b> Apple-style: one huge idea per screen, the 18-year timeline as a scrubber you drag, a floating 3D key card. Soft grey ground, one green accent for money that reached a school. Biggest type, most theatre.",
+  C: "<b>Instrument.</b> A calm control panel: the Last Key's 67 hash chains as a live strip, lanes for each school year, the agent's journal in mono. Brass accent only for the key. Densest of the three, closest to a real app parents return to.",
+};
+const years = [
+  ["JSS1", "Age 11"], ["JSS3", "13"], ["SSS2", "15"], ["Exams", "16"], ["18", "Handover"], ["Uni", "19–22"], ["Release", "22"]
+];
+const events = [
+  [10, "S", "Trust opened. Parent signs the Playbook and prints two Last Keys.", "setPlaybook · 0x7c1e…41a0"],
+  [11, "✓", "Term 1 fees paid straight to the school. School-signed invoice, checked on chain.", "payInvoice · 0x3b90…de22"],
+  [12, "✕", "A relative asked for $200 for \"extra lessons\". The agent asked the school for a signed invoice instead.", "refused · journal #41"],
+  [14, "↑", "Fees rose 35%. Over the cap, so the parent approved it with one tap.", "payWithApproval · 0x91ac…07f3"],
+  [15, "☼", "Classical keys retire on NIST's calendar. The float's term key is revoked.", "enterClassicalSunset · 0x55d2…a9e1"],
+  [18, "★", "Amara turns 18. A new key only she has seen. She is in charge now.", "comeOfAge · 0xe401…5bb8"],
+  [20, "Q", "Q-Day drill. New signatures are worthless; the Playbook keeps paying the university.", "payPlaybook · 0x0f6d…c331"],
+  [22, "✓", "Graduated. The rest is hers. The agent retires itself.", "release · retireAgent"],
+];
+const eventAt = (age) => events.reduce((best, e) => (e[0] <= age ? e : best), events[0]);
+
+function A() {
+  return `<div class="A">
+  <div class="top"><span class="brand">Burse</span>
+    <div class="nav"><span>Amara's trust</span><span>Payments</span><span>Playbook</span><span>Last Keys</span><span>Agent</span></div>
+    <div class="try"><span class="pill">Be the relative</span><span class="pill">Be the school</span><span class="pill dark">Q-Day drill</span></div></div>
+  <div class="main"><div>
+    <h1>School fees that reach the school. For eighteen years, and past Q-Day.</h1>
+    <p class="sub">A demo trust on QoreChain's testnet. Every number below is read from the chain.</p>
+    <div class="kpis fig">
+      <div class="kpi"><small>In the trust</small><b>$18,420</b></div>
+      <div class="kpi"><small>Next payment</small><b>$1,150</b><small>Term 2 · in 9 days</small></div>
+      <div class="kpi"><small>Paid to schools</small><b>$6,900</b><small>14 payments</small></div>
+    </div>
+    <div class="tl"><h3>Amara's eighteen years</h3>
+      <div class="rail" id="railA"><div class="line"></div><div class="done" id="doneA"></div>
+        ${years.map((y, i) => `<span class="lab" style="left:${(i / (years.length - 1)) * 100}%">${y[0]}</span><span class="dot ${i < 3 ? "on" : ""}" style="left:${(i / (years.length - 1)) * 100}%"></span>`).join("")}
+      </div>
+      <div class="row"><span>Term 1, JSS2</span><span class="ok fig">Paid $1,150</span></div>
+      <div class="row"><span>"Extra lessons", from a relative</span><span class="no">Asked school to sign</span></div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="sheet-wrap"><div class="sheet" title="Tilt">
+      <div class="hd"><span>Burse · Last Key</span><span>Guardian · Gen 1</span></div>
+      <div style="font-weight:800;font-size:1.15rem;line-height:1.2">If signatures ever break, this sheet still moves the trust.</div>
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:10px"><div class="qr"></div><div class="ft">keccak256 only<br>67 chains · unused</div></div>
+    </div></div>
+    <div class="card"><h3>If something goes badly wrong</h3>
+      <div class="row"><span>Playbook</span><span class="fig">Signed 212 days ago</span></div>
+      <div class="row"><span>Pays in Q-Day mode</span><span class="ok">Yes</span></div>
+      <div class="row"><span>Mode</span><span>Normal</span></div>
+    </div>
+  </div></div></div>`;
+}
+
+function Bv() {
+  const e = eventAt(11);
+  return `<div class="B">
+  <div class="top"><b>Burse</b><span>Overview</span><span>Timeline</span><span>Playbook</span><span>Last Keys</span><span>Try it</span></div>
+  <div class="hero">
+    <div class="eyebrow">Amara's trust · live on testnet</div>
+    <h1>Eighteen years of school fees. Paid.</h1>
+    <p class="sub">An agent pays the school directly, every term, until graduation. Even if the signatures we trust today break.</p>
+    <div class="cta"><span class="btn">Try the Q-Day drill</span><span class="btn ghost">Be the school</span></div>
+  </div>
+  <div class="years"><div class="scrub">
+    <div class="age fig" id="ageB">11<small>years old</small></div>
+    <input type="range" id="rangeB" min="10" max="22" step="1" value="11" aria-label="Amara's age">
+    <div class="event" id="evB"><span class="ic">${e[1]}</span><p>${e[2]}<small>${e[3]}</small></p></div>
+  </div></div>
+  <div class="tiles">
+    <div class="tile"><h3>The Last Key</h3><div class="key3d"><i></i></div><p>Printed once. Hash-based. The only key that still works if lattices fall.</p></div>
+    <div class="tile"><h3>Attacker with the parent's key</h3><div class="big fig">$0</div><p>moved after Q-Day mode. A pqcVerify-only vault: 100% drained.</p></div>
+    <div class="tile"><h3>Every payment</h3><div class="big fig">3 signatures</div><p>School, agent and chain-registered keys, checked on chain before money moves.</p></div>
+  </div></div>`;
+}
+
+function C() {
+  const lane = (label, cells) => `<div class="lane"><span>${label}</span>${cells.map((c) => `<i class="${c}"></i>`).join("")}</div>`;
+  const row = (from, n, cls) => Array.from({ length: 18 }, (_, i) => (i >= from && i < from + n ? cls : "n"));
+  return `<div class="C">
+  <div class="top"><span class="brand"><i></i>Burse</span>
+    <div class="seg"><span class="on">Trust</span><span>Payments</span><span>Playbook</span><span>Agent</span><span>Try</span></div>
+    <div class="mode"><span class="led"></span>Normal mode · testnet</div></div>
+  <div class="grid">
+    <div class="keycard"><h3>Last Keys</h3>
+      <div class="slip"><span class="gen">GUARDIAN · GENERATION 1</span><b>Parent's sheet</b><span class="status">Unused · in a drawer</span>
+        <div class="chains" id="chainsC">${Array.from({ length: 67 }, () => "<b></b>").join("")}</div>
+        <span class="gen">67 hash chains · 0 revealed</span></div>
+      <div class="slip"><span class="gen">CHILD · GENERATION 1</span><b>Amara's sheet</b><span class="status">Sealed until 18</span></div>
+      <span class="btn" id="signC">Watch a Last Key sign</span><span class="btn sec">Print a new sheet</span>
+    </div>
+    <div class="right">
+      <div class="stats fig">
+        <div class="stat"><small>Balance</small><b>$18,420</b></div><div class="stat"><small>This term's cap</small><b>$1,200</b></div>
+        <div class="stat"><small>Spent this term</small><b>$1,150</b></div><div class="stat"><small>Playbook</small><b>Eligible</b></div>
+      </div>
+      <div class="panel"><h3>Ages 10 to 27</h3>
+        <div class="lanes">${lane("School", row(0, 3, "p").map((c, i) => (i >= 3 && i < 6 ? "u" : c)))}${lane("Exams", row(5, 1, "u"))}${lane("University", row(8, 4, "u"))}${lane("Stipend", row(8, 4, "u"))}${lane("Float", row(0, 5, "u"))}</div>
+      </div>
+      <div class="panel"><h3>Agent journal · signed and hash-chained</h3>
+        <div class="journal">
+          <div><span>09:14</span><span>paid term 2 · $1,150 · invoice signed by school · decision 0x3b90…</span></div>
+          <div><span>09:20</span><span>refused "laptop" request (unauthenticated) · asked parent</span></div>
+          <div><span>09:21</span><span>journal head anchored on chain · 42 entries</span></div>
+        </div></div>
+    </div></div></div>`;
+}
+
+const RENDER = { A, B: Bv, C };
+let current = "A", picked = null, docRef = null;
+function show(d) {
+  current = d;
+  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.d === d));
+  document.getElementById("why").innerHTML = WHY[d];
+  document.getElementById("frame").innerHTML = RENDER[d]();
+  document.getElementById("pickBtn").textContent = picked === d ? "Picked ✓" : "Pick " + d;
+  if (d === "A") requestAnimationFrame(() => setTimeout(() => { const el = document.getElementById("doneA"); if (el) el.style.width = "36%"; }, 120));
+  if (d === "B") {
+    const r = document.getElementById("rangeB");
+    r.addEventListener("input", () => {
+      const e = eventAt(+r.value);
+      document.getElementById("ageB").innerHTML = r.value + "<small>years old</small>";
+      document.getElementById("evB").innerHTML = `<span class="ic">${e[1]}</span><p>${e[2]}<small>${e[3]}</small></p>`;
+    });
+  }
+  if (d === "C") {
+    document.getElementById("signC").addEventListener("click", () => {
+      const bs = [...document.querySelectorAll("#chainsC b")];
+      bs.forEach((b) => b.classList.remove("lit"));
+      bs.forEach((b, i) => setTimeout(() => b.classList.add("lit"), i * 28));
+    });
+  }
+}
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => show(t.dataset.d)));
+document.getElementById("pickBtn").addEventListener("click", async () => {
+  picked = current;
+  show(current);
+  const st = document.getElementById("pickState");
+  try { localStorage.setItem("burse-pick", picked); } catch {}
+  if (!docRef) { st.textContent = `Picked ${picked}. Saving isn't available here: tell Claude "${picked}" in the chat.`; return; }
+  try { await docRef.set({ pick: picked, at: new Date().toISOString() }); st.textContent = `Picked ${picked}. Saved. Tell Claude in the chat when you're ready.`; }
+  catch (e) { st.textContent = `Picked ${picked}, but saving failed. Tell Claude "${picked}" in the chat.`; }
+});
+try { picked = localStorage.getItem("burse-pick"); } catch {}
+show(picked || "A");
+(async () => {
+  try {
+    const db = await window.claude?.use?.("db");
+    if (!db) return;
+    docRef = db.doc("picks/latest");
+    const s = await docRef.get();
+    if (s.exists) { picked = s.data().pick; show(picked); document.getElementById("pickState").textContent = `Your saved pick: ${picked}.`; }
+  } catch {}
+})();
+</script>

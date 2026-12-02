@@ -1,0 +1,12 @@
+11:37:58   ok  fund the float with test QOR for its own setup tx B3F6CA9F16AAD561DE6F29829CC911DD11E15C379830A3AB0740DB7D6A1725AA 
+11:38:06   ok  top up the float with 1 fUSD (what topUpFloat does each term) 0xaa5a9eb356e86b355072a3c63b09916dcadfb9fb3ee58f10c370dc2d4dfb6181 
+11:38:10   ok  MsgUpdateSpendingRules (fUSD only, 300000/tx, 500000/day, only fUSD.transfer) + MsgRegisterAuthenticator (term key, expires 1796211665) 00DA63D67E0356C2C4E89140AD52AB7D9DDE816B16F61C7A09D2DFCE0CA607E7 
+11:38:15   ok  term key pays the bookshop 0.20 fUSD (within the cap) 9F611DD2018D15A36C3D7A92091333F76CC9A341276997E20290194520DFBFA6 
+11:38:19   REFUSED term key tries 0.40 fUSD (over the 0.30 per-payment cap) D370EA532BD9D88B24788B5A2B77DD3E64430F403BBD041EEB6608E3E2B50384 — per-tx limit 300000erc20/0x97143B771D34ddb9130b807b135Ae675A5a963CA exceeded (attempted 400000): spending limit exceeded
+11:38:21   REFUSED term key tries a call the rules don't list (fUSD.approve) EA8A32DF62A75C95E81AB46AF943F46631105E7D418FA1E0AA8DC016FB68D3C6 — per-tx limit 300000erc20/0x97143B771D34ddb9130b807b135Ae675A5a963CA exceeded (attempted 900000): spending limit exceeded
+11:38:24   REFUSED term key tries 0.30 fUSD more today (would pass the 0.50 daily cap) 5A9700F32BAB8627729C7FE1B6FC18109CE663F3BC01D6F36E44D6172988C829 — daily limit 500000erc20/0x97143B771D34ddb9130b807b135Ae675A5a963CA exceeded: spent 400000, remaining 100000, attempted 300000: spending limit exceeded
+11:38:29   ok  link a second term key F4724396FC4B3B61793B7A53577F6062B8B83204DB25ED53A9079E87B049B2C5 
+11:38:31   ok  MsgRevokeAuthenticator (Sunset 1: classical keys retire) B0A8C2E68C65296425E046ACF3F7EDA2AA18EBD580A7781F1A0268F9414DE378 
+11:38:35   REFUSED revoked key tries 0.05 fUSD EB98FF4DD28C9573520B4504595F53AD55D44CDBB315D2F7C1E58515A9838AEA — failed to execute message; message index: 0: linked key is unbound or revoked: authenticator not permitted for this action
+11:41:16   REFUSED expired term key tries 0.05 fUSD 8DCBD37FDC016C49230D2FAF8318307764E53DC560B83BC633C29660C06AC6FF — failed to execute message; message index: 0: linked key has expired; re-link required: session key expired
+11:41:16 S5 PASS {"withinCap":true,"bookshopReceived":"200000","overPerTxRefused":true,"unlistedCallRefused":true,"dailyCapRefused":true,"revokedRefused":true,"expiredRefused":true}

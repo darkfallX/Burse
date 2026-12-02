@@ -1,0 +1,33 @@
+{
+  "name": "burse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test tests/unit/lastkey.test.mjs tests/unit/journal.test.mjs tests/unit/envelope.test.mjs tests/unit/agent-gate.test.mjs tests/unit/watch.test.mjs && node agent/evals/run.mjs --brain stub",
+    "test:sol": "forge test",
+    "eval:agent": "node agent/evals/run.mjs --brain stub",
+    "eval:agent:claude": "node agent/evals/run.mjs --brain claude",
+    "life": "node --env-file=.env scripts/demo-life.mjs --fresh",
+    "verify:life": "node scripts/verify-life.mjs",
+    "start": "node server/index.mjs",
+    "dev": "node --env-file=.env server/index.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@qorechain/pqc": "0.2.3",
+    "@qorechain/qoreseal": "0.1.0",
+    "@qorechain/qoresign": "^0.2.0",
+    "@qorechain/sdk": "0.14.0",
+    "@qorechain/wallet-adapter": "^0.6.0",
+    "cosmjs-types": "0.9.0",
+    "ethers": "^6.16.0"
+  },
+  "devDependencies": {
+    "solc": "0.8.28"
+  }
+}

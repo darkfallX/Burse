@@ -1,0 +1,56 @@
+{
+  "spike": "S9+S10",
+  "at": "2026-12-02T11:38:39.417Z",
+  "s9": {
+    "txs": [
+      {
+        "what": "fund throwaway institution",
+        "hash": "BFEC284026BDB2577684FA61081444D31E6D7AC71EE2E861BBA27C5EA1996339"
+      },
+      {
+        "what": "MsgRegisterPQCKey (key 1)",
+        "hash": "46CF2BD0FCB397F6CB1FAAEE1BAC547C45509EB6525BFE3CDBBB6CC178BAA532"
+      },
+      {
+        "what": "registry.register signed with key 1",
+        "hash": "0x228c238270f5c538fa4f9bc78f9428bae70865597deaf4c625878726da75031c",
+        "status": 1
+      },
+      {
+        "what": "MsgRotatePQCKey (key 1 → key 2, both sign)",
+        "hash": "32EB127AD8DBBC2AB3F58790CF48969B2FEFC9874D5CDA7094F5F290B507757B"
+      }
+    ],
+    "institution": "0x48381126F12391958d60C9A616e3b75C515caad3",
+    "keyBefore": true,
+    "keyAfterIsKey2": true,
+    "signedWithKey2": "accepted",
+    "signedWithKey1": "refused: Institution signature invalid",
+    "pass": true,
+    "note": "Rotation tested. MsgMigratePQCKey needs a governance-started algorithm migration, which a normal account can't start on Diana; the vault reads keys through pqcKeyStatus at verification time either way."
+  },
+  "s10": {
+    "pqcParams": {
+      "pqc_primary": true,
+      "allow_classical_fallback": false,
+      "min_security_level": 5,
+      "default_migration_blocks": "1000000",
+      "default_signature_algo": 1,
+      "default_signature_algo_name": "dilithium5",
+      "hybrid_signature_mode": 2,
+      "hybrid_signature_mode_name": "required"
+    },
+    "proposalsRead": 65,
+    "pqcProposals": [
+      {
+        "id": "4",
+        "status": "PROPOSAL_STATUS_REJECTED",
+        "types": [
+          "/qorechain.pqc.v1.MsgDeprecateAlgorithm"
+        ]
+      }
+    ],
+    "algorithmsEndpoint": "501 Not Implemented",
+    "pass": true
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+out/
+cache/
+.env
+.data/
+*.log
+test-results/
+!submission/*.log
+.claude/settings.local.json

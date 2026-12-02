@@ -1,0 +1,64 @@
+{
+  "spike": "S8",
+  "at": "2026-12-02T11:42:35.021Z",
+  "granter": "qor175xr3svn7hx588yxp8esqz26f3u7mt938duwuh",
+  "grantee": "qor1qsce3pu4tlvyjenwrga3ky97wjw0gghljmpymn",
+  "txs": [
+    {
+      "what": "MsgGrantAllowance: guardian pays up to 0.08 QOR of the agent's fees until 1796211878",
+      "hash": "463F1D6683EB76B94EE4937BFC72A804FAB718C5B470A4CF3AEAB6F75030FF9A",
+      "ok": true
+    },
+    {
+      "what": "agent tx #1 with fee granter = guardian (fee 0.0375 QOR)",
+      "hash": "C519D2442924745C077444A360CC3B9FA4CDB4B69F9ED2F469BF0B0C36E13435",
+      "ok": true
+    },
+    {
+      "what": "agent tx #2 (fee 0.0375 QOR, total 0.075 of 0.08)",
+      "hash": "4928495AEB124D9E47BCFA880D4CC2651D614BC825DF1E604705E0B83C3CE0FA",
+      "ok": true
+    },
+    {
+      "what": "agent tx #3 with a 0.05 QOR fee (would pass the 0.08 limit)",
+      "ok": false,
+      "why": "Diana refused the transaction: �\f8����C��\t�\u0000\tZLy��� does not allow to pay fees for \u00041���_�Ifn\u001a;\u001b\u0010�t��\"�: basic allowance: fee limit exceeded"
+    },
+    {
+      "what": "MsgGrantAllowance (expires in 20 s)",
+      "hash": "B5F86D235E5AC6A78001A316A77B16C1610D56D77F673251EE505E13C376C619",
+      "ok": true
+    },
+    {
+      "what": "agent tx after the grant expired",
+      "ok": false,
+      "why": "Diana refused the transaction: �\f8����C��\t�\u0000\tZLy��� does not allow to pay fees for \u00041���_�Ifn\u001a;\u001b\u0010�t��\"�: fee-grant not found: not found"
+    }
+  ],
+  "checks": {
+    "paidByGrant": true,
+    "balances": {
+      "guardianPaid": "37500",
+      "agentPaid": "0"
+    },
+    "overLimitRefused": true,
+    "expiredRefused": true
+  },
+  "allowance": {
+    "allowance": {
+      "granter": "qor175xr3svn7hx588yxp8esqz26f3u7mt938duwuh",
+      "grantee": "qor1qsce3pu4tlvyjenwrga3ky97wjw0gghljmpymn",
+      "allowance": {
+        "@type": "/cosmos.feegrant.v1beta1.BasicAllowance",
+        "spend_limit": [
+          {
+            "denom": "uqor",
+            "amount": "80000"
+          }
+        ],
+        "expiration": "2026-12-02T11:44:38Z"
+      }
+    }
+  },
+  "pass": true
+}
