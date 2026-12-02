@@ -15,7 +15,7 @@ cd "$TMP/space"
 git rm -q docs/audit/*.pdf
 {
   printf '%s\n' '---' 'title: Burse' 'emoji: 🗝️' 'colorFrom: yellow' 'colorTo: gray' 'sdk: docker' 'app_port: 7860' \
-    'pinned: false' 'license: mit' 'short_description: School fees that reach the school, past Q-Day. On QoreChain.' '---' ''
+    'pinned: false' 'license: mit' 'short_description: School fees that reach the school, even past Q-Day' '---' ''
   cat README.md
 } > README.space.md
 mv README.space.md README.md
