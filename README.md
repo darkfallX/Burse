@@ -7,8 +7,7 @@ Burse is an education trust on QoreChain with an AI agent that runs it. A family
 Entry for QoreChain's *Build Before Q-Day* hackathon, **Post-Quantum AI Agents** track. Everything below runs on the Diana testnet (EVM chain id 9800). Amounts are testnet fUSD at demo scale.
 
 - **Live demo:** _public link to be added_ (run it locally in two commands, below)
-- **Contest state, numbers and spike results:** [HACKATHON.md](HACKATHON.md)
-- **Spec:** [BURSE-SPEC.md](BURSE-SPEC.md) · **Decisions:** [docs/DECISIONS.md](docs/DECISIONS.md) · **Threat model:** [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) · **QCAI audit:** [docs/AUDIT.md](docs/AUDIT.md) · **Review fixes:** [docs/REVIEW-2-DEC.md](docs/REVIEW-2-DEC.md) · **AI use:** [AI_USAGE.md](AI_USAGE.md)
+- **Decisions:** [docs/DECISIONS.md](docs/DECISIONS.md) · **Threat model:** [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) · **QCAI audit:** [docs/AUDIT.md](docs/AUDIT.md) · **Review fixes:** [docs/REVIEW-2-DEC.md](docs/REVIEW-2-DEC.md) · **AI use:** [AI_USAGE.md](AI_USAGE.md)
 
 ## The numbers
 

@@ -1,6 +1,6 @@
 // Spike S2 on Diana: does a stolen ML-DSA-87 key get nothing in Q-Day mode while the Playbook still
 // pays the school, and does the same key drain a pqcVerify-only baseline vault?
-// Pass mark (BURSE-SPEC.md section 17): 5/5 theft attempts refused (each by the Q-Day check) on chain; payPlaybook pays;
+// Pass mark (from the spec): 5/5 theft attempts refused (each by the Q-Day check) on chain; payPlaybook pays;
 // the baseline loses its funds in the same script. Plus: the guardian's paper Last Key (hash-based)
 // migrates the trust to a successor that stays in Q-Day mode and keeps paying.
 //

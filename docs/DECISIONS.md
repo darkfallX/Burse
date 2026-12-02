@@ -1,6 +1,6 @@
 # Decisions log
 
-## 2 Dec 2026: the Gemini review of BURSE-SPEC.md
+## 2 Dec 2026: the Gemini review of the spec
 
 Each point was checked against the spec and the sibling Clainova code before deciding.
 

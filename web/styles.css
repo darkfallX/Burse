@@ -1,5 +1,5 @@
 /* Burse · direction C "Instrument": a calm control panel for an eighteen-year trust.
-   Tokens and rules: CLAUDE.md. Brass is only for keys and key state; green/red only for paid/refused. */
+   Brass is only for keys and key state; green/red only for paid/refused. */
 :root {
   --bg: #ffffff; --panel: #f6f6f4; --chip: #ffffff; --ink: #171717; --muted: #707070; --line: #e8e8e5;
   --accent: #b07a1f; --accent-soft: #f6ecda; --ok: #1d7a46; --ok-soft: #e6f2ea; --bad: #b3261e; --bad-soft: #f8e7e5;

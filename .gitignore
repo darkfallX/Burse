@@ -7,3 +7,11 @@ cache/
 test-results/
 !submission/*.log
 .claude/settings.local.json
+# Ours alone: working notes, contest state, the concept, design interviews, local tooling
+CLAUDE.md
+HACKATHON.md
+BURSE-SPEC.md
+docs/design/
+.claude/
+render.yaml
+scripts/diag/_*.mjs
