@@ -155,9 +155,6 @@ Full lists: `submission/diana-deployment.json`, `submission/judge-trust.json`. T
 
 ## Credits
 
-- **QoreChain** packages: `@qorechain/pqc` (ML-DSA-87, ML-KEM-1024), `@qorechain/qoreseal` (sealing), `@qorechain/qoresign`, `@qorechain/sdk`, `@qorechain/wallet-adapter` (EVM window messages).
-- **ethers** v6, **cosmjs-types**, **@anthropic-ai/sdk**, **solc**. Fonts: Varela Round, Figtree, JetBrains Mono (Google Fonts).
-- Diana plumbing adapted from the builder's own earlier QoreChain project, **Clainova**: hybrid transactions and EVM windows (`packages/chain/diana.mjs`), the float encoders (`packages/chain/float.mjs`), key rotation (`packages/chain/keys.mjs`), and the Foundry ML-DSA-87 `ffi` helper (`tests/foundry/Helpers.sol`, `tests/foundry/pqc.mjs`). Each file says so at the top.
 - Built with AI help: see [AI_USAGE.md](AI_USAGE.md).
 
 MIT licence.

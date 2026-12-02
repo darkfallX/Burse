@@ -21,7 +21,7 @@ AI did a lot of the typing. The builder did the deciding, in this order, before 
 
 ## Inside the product
 
-**The agent's model.** The agent talks and decides with a language model through a fixed set of tools (`agent/tools.mjs`). On the public demo that is **Gemini 3.5 Flash-Lite** (Google's free tier, through its OpenAI-compatible endpoint, `BURSE_LLM_*` in `.env`). Anthropic's Claude is supported too (`ANTHROPIC_API_KEY`).
+**The agent's model.** The agent talks and decides with a language model through a fixed set of tools (`agent/tools.mjs`). On the public demo it tries **Gemini 3.8 Flash** first, then **Gemini 4 Hydrogen**, then **Gemini 3.5 Flash-Lite**, skipping any that is busy (Google's free tier, through its OpenAI-compatible endpoint, `BURSE_LLM_*` in `.env`). The recorded 54-case live eval used Gemini 3.5 Flash-Lite. Anthropic's Claude is supported too (`ANTHROPIC_API_KEY`).
 
 What the model can do: read the trust's state and the inbox, propose paying an invoice by its id, ask the guardian for approval, ask a school for an invoice, refuse, and reply.
 
